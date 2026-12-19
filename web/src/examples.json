@@ -1,0 +1,116 @@
+{
+  "documents": [
+    {
+      "title": "ABCs of Housing",
+      "edition": "2021",
+      "url": "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/abcs-of-housing.pdf"
+    },
+    {
+      "title": "Residential Tenants' Rights Guide",
+      "edition": "2021",
+      "url": "https://ag.ny.gov/sites/default/files/tenants_rights.pdf"
+    },
+    {
+      "title": "Fact Sheet 1: Rent Stabilization and Rent Control",
+      "edition": "01/2024",
+      "url": "https://hcr.ny.gov/system/files/documents/2024/01/fact-sheet-01-01-2024_0.pdf"
+    },
+    {
+      "title": "Fact Sheet 2: New York City Lease Rider and ETPA Standard Lease Addenda",
+      "edition": "10/2020",
+      "url": "https://hcr.ny.gov/system/files/documents/2020/10/fact-sheet-02-10-2020_0.pdf"
+    },
+    {
+      "title": "Fact Sheet 3: Required and Essential Services",
+      "edition": "11/2024",
+      "url": "https://hcr.ny.gov/system/files/documents/2024/11/fact-sheet-03-11-2024.pdf"
+    },
+    {
+      "title": "Fact Sheet 4: Lease Renewal in Rent Stabilized Apartments",
+      "edition": "04/2023",
+      "url": "https://hcr.ny.gov/system/files/documents/2023/04/fact-sheet-04-04-2023.pdf"
+    },
+    {
+      "title": "Fact Sheet 5: Vacancy Leases in Rent Stabilized Apartments",
+      "edition": "11/2024",
+      "url": "https://hcr.ny.gov/system/files/documents/2024/11/fact-sheet-05-11-2024.pdf"
+    },
+    {
+      "title": "Fact Sheet 9: Renting an Apartment, Security Deposits and Other Charges",
+      "edition": "11/2025",
+      "url": "https://hcr.ny.gov/system/files/documents/2025/11/fact-sheet-09-11-2025.pdf"
+    }
+  ],
+  "examples": [
+    {
+      "id": "tenant-06",
+      "question": "I paid my rent three days late and got charged seventy five dollars. Can they do that?",
+      "saved": true,
+      "status": "answered",
+      "answer": "No, your landlord cannot charge you seventy-five dollars for a late fee. The most they can charge is $50 or 5% of your monthly rent, whichever is less.",
+      "sources": [
+        {
+          "title": "Residential Tenants' Rights Guide",
+          "publisher": "New York State Attorney General",
+          "edition": "2021",
+          "page": 17,
+          "url": "https://ag.ny.gov/sites/default/files/tenants_rights.pdf#page=17",
+          "quote": "The most your landlord can charge as a late fee is $50 or 5% of your monthly rent, whichever is less."
+        }
+      ],
+      "notice": "This is not legal advice. It points to the official documents and their editions."
+    },
+    {
+      "id": "tenant-10",
+      "question": "Can my landlord change the locks on me if I am behind on rent?",
+      "saved": true,
+      "status": "answered",
+      "answer": "No, your landlord cannot change the locks or evict you by unlawful means if you are behind on rent. Landlords may not take the law into their own hands and evict a tenant by use of force or unlawful means.",
+      "sources": [
+        {
+          "title": "Residential Tenants' Rights Guide",
+          "publisher": "New York State Attorney General",
+          "edition": "2021",
+          "page": 36,
+          "url": "https://ag.ny.gov/sites/default/files/tenants_rights.pdf#page=36",
+          "quote": "a landlord cannot use threats of violence, remove a tenant’s possessions, lock the tenant out of the apartment, or willfully discontinue essential services such as water or heat."
+        }
+      ],
+      "notice": "This is not legal advice. It points to the official documents and their editions."
+    },
+    {
+      "id": "tenant-02",
+      "question": "My landlord wants two months of rent upfront on top of the first month. Is that legal?",
+      "saved": true,
+      "status": "answered",
+      "answer": "No, it is unlawful for the landlord to ask for an additional amount of money beyond one month's rent as a security deposit. The Housing Stability and Tenant Protection Act (HSTPA) of 2019 limits the amount of a security deposit for any apartment to one month’s rent.",
+      "sources": [
+        {
+          "title": "Fact Sheet 9: Renting an Apartment, Security Deposits and Other Charges",
+          "publisher": "NYS Homes and Community Renewal",
+          "edition": "11/2025",
+          "page": 1,
+          "url": "https://hcr.ny.gov/system/files/documents/2025/11/fact-sheet-09-11-2025.pdf#page=1",
+          "quote": "The Housing Stability and Tenant Protection Act (HSTPA) of 2019 limits the amount of a security deposit for any apartment to one month’s rent."
+        },
+        {
+          "title": "Fact Sheet 9: Renting an Apartment, Security Deposits and Other Charges",
+          "publisher": "NYS Homes and Community Renewal",
+          "edition": "11/2025",
+          "page": 1,
+          "url": "https://hcr.ny.gov/system/files/documents/2025/11/fact-sheet-09-11-2025.pdf#page=1",
+          "quote": "It is unlawful for the owner to ask for an additional amount of money from the tenant, guarantor or third party."
+        }
+      ],
+      "notice": "This is not legal advice. It points to the official documents and their editions."
+    },
+    {
+      "id": "unanswerable-05",
+      "question": "What is the average rent for a one bedroom in Brooklyn?",
+      "saved": true,
+      "status": "refused",
+      "message": "The documents do not say.",
+      "notice": "This is not legal advice. It points to the official documents and their editions."
+    }
+  ]
+}
