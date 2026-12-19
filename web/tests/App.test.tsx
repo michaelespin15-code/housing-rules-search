@@ -44,6 +44,28 @@ function neverFinishes(): Promise<AskResult> {
   return new Promise(() => undefined)
 }
 
+function later() {
+  let finish: (result: AskResult) => void = () => undefined
+  const result = new Promise<AskResult>((resolve) => {
+    finish = resolve
+  })
+  return { result, finish }
+}
+
+function useScreenWidth(phone: boolean) {
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: phone,
+    media: query,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+  }))
+}
+
+afterEach(() => {
+  useScreenWidth(false)
+  vi.restoreAllMocks()
+})
+
 describe('before anything is asked', () => {
   it('opens on the late fee saved answer with an empty box and sends nothing', () => {
     const { ask } = openApp()
@@ -88,9 +110,9 @@ describe('before anything is asked', () => {
     expect(screen.getByLabelText('Your question')).not.toHaveAttribute('maxlength')
   })
 
-  it('makes the result area a polite live region', () => {
+  it('keeps the result area silent while a saved answer is on show', () => {
     openApp()
-    expect(screen.getByRole('region', { name: 'Answer' })).toHaveAttribute('aria-live', 'polite')
+    expect(screen.getByRole('region', { name: 'Answer' })).toHaveAttribute('aria-live', 'off')
   })
 })
 
@@ -121,6 +143,19 @@ describe('the saved answers', () => {
     expect(screen.queryByRole('blockquote')).not.toBeInTheDocument()
   })
 
+  it('scrolls the opened answer to the top on a phone and to the nearest edge on a wide screen', async () => {
+    const scroll = vi.spyOn(Element.prototype, 'scrollIntoView')
+    useScreenWidth(true)
+    const phone = openApp()
+    await phone.user.click(screen.getByRole('link', { name: /change the locks/ }))
+    expect(scroll).toHaveBeenLastCalledWith({ block: 'start' })
+    phone.unmount()
+    useScreenWidth(false)
+    const wide = openApp()
+    await wide.user.click(screen.getByRole('link', { name: /change the locks/ }))
+    expect(scroll).toHaveBeenLastCalledWith({ block: 'nearest' })
+  })
+
   it('leaves what was typed in the box', async () => {
     const { user } = openApp()
     await user.type(screen.getByLabelText('Your question'), 'my own words')
@@ -135,7 +170,7 @@ describe('asking', () => {
     await askQuestion(user, HEAT)
     expect(ask).toHaveBeenCalledWith(HEAT)
     expect(await screen.findByText('Heat answer.')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: HEAT })).toHaveFocus()
+    expect(screen.getByRole('heading', { level: 2, name: HEAT })).not.toHaveFocus()
     expect(screen.queryByText('Saved answer from the test run')).not.toBeInTheDocument()
     expect(screen.getByRole('blockquote')).toHaveTextContent(guidePage17.quote)
     expect(screen.getByText("Residential Tenants’ Rights Guide", { selector: '.doc' })).toBeInTheDocument()
@@ -200,7 +235,7 @@ describe('asking', () => {
   it('shows the waiting state with the button disabled and the question above it', async () => {
     const { user } = openApp(neverFinishes())
     await askQuestion(user, HEAT)
-    expect(screen.getByText('Looking for the page. This can take up to 10 seconds.')).toBeInTheDocument()
+    expect(screen.getByText('Looking for the page. This usually takes a few seconds.')).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: HEAT })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Looking' })).toHaveAttribute('aria-disabled', 'true')
   })
@@ -229,7 +264,7 @@ describe('refused, limited and error', () => {
     const { user } = openApp({ kind: 'refused' })
     await askQuestion(user, 'What is the average rent for a one bedroom in Brooklyn?')
     expect(await screen.findByText('The documents do not say.')).toBeInTheDocument()
-    expect(screen.getByText('Nothing in the 8 documents could be quoted to answer this, so there is no answer here. Try other words, or ask about one thing at a time.')).toBeInTheDocument()
+    expect(screen.getByText('Nothing on the pages it found could be quoted to answer this, so there is no answer here. Try other words, or ask about one thing at a time.')).toBeInTheDocument()
     expect(screen.queryByText('Saved answer from the test run')).not.toBeInTheDocument()
     expect(screen.queryByRole('blockquote')).not.toBeInTheDocument()
   })
@@ -332,5 +367,162 @@ describe('the box', () => {
     await user.type(screen.getByLabelText('Your question'), 'a')
     expect(screen.queryByText('Type a question first.')).not.toBeInTheDocument()
     expect(screen.getByText('1 of 300 characters')).toBeInTheDocument()
+  })
+})
+
+describe('where the page scrolls and who gets focus', () => {
+  it('scrolls the question to the top of a phone when it starts waiting and again when the answer arrives', async () => {
+    const scroll = vi.spyOn(Element.prototype, 'scrollIntoView')
+    useScreenWidth(true)
+    const pending = later()
+    const { user } = openApp(pending.result)
+    await askQuestion(user, HEAT)
+    expect(scroll).toHaveBeenLastCalledWith({ block: 'start' })
+    scroll.mockClear()
+    pending.finish(answered(guidePage17))
+    await screen.findByText('Heat answer.')
+    expect(scroll).toHaveBeenCalledWith({ block: 'start' })
+  })
+
+  it('on a wide screen does not scroll for a wait and uses the nearest edge for the answer', async () => {
+    const scroll = vi.spyOn(Element.prototype, 'scrollIntoView')
+    const pending = later()
+    const { user } = openApp(pending.result)
+    await askQuestion(user, HEAT)
+    expect(scroll).not.toHaveBeenCalled()
+    pending.finish(answered(guidePage17))
+    await screen.findByText('Heat answer.')
+    expect(scroll).toHaveBeenCalledWith({ block: 'nearest' })
+  })
+
+  it('takes the cursor out of the box when a question is sent', async () => {
+    const { user } = openApp(neverFinishes())
+    await user.type(screen.getByLabelText('Your question'), HEAT)
+    fireEvent.submit(screen.getByLabelText('Your question'))
+    expect(screen.getByLabelText('Your question')).not.toHaveFocus()
+  })
+
+  it('does not scroll or move focus when the answer lands while the person is typing again', async () => {
+    const scroll = vi.spyOn(Element.prototype, 'scrollIntoView')
+    useScreenWidth(true)
+    const pending = later()
+    const { user } = openApp(pending.result)
+    await askQuestion(user, HEAT)
+    scroll.mockClear()
+    await user.click(screen.getByLabelText('Your question'))
+    await user.keyboard(' more')
+    pending.finish(answered(guidePage17))
+    await screen.findByText('Heat answer.')
+    await user.keyboard(' words')
+    expect(screen.getByLabelText('Your question')).toHaveFocus()
+    expect(screen.getByLabelText('Your question')).toHaveValue(`${HEAT} more words`)
+    expect(scroll).not.toHaveBeenCalled()
+  })
+
+  it('leaves the result area polite while waiting and for a live answer', async () => {
+    const pending = later()
+    const { user } = openApp(pending.result)
+    await askQuestion(user, HEAT)
+    expect(screen.getByRole('region', { name: 'Answer' })).toHaveAttribute('aria-live', 'polite')
+    pending.finish(answered(guidePage17))
+    await screen.findByText('Heat answer.')
+    expect(screen.getByRole('region', { name: 'Answer' })).toHaveAttribute('aria-live', 'polite')
+  })
+
+  it('goes silent when a saved answer is opened and moves focus to its heading', async () => {
+    const { user } = openApp({ kind: 'refused' })
+    await askQuestion(user, HEAT)
+    await screen.findByText('The documents do not say.')
+    await user.click(screen.getByRole('link', { name: LATE }))
+    expect(screen.getByRole('region', { name: 'Answer' })).toHaveAttribute('aria-live', 'off')
+    expect(screen.getByRole('heading', { level: 2, name: LATE })).toHaveFocus()
+  })
+})
+
+describe('a saved answer opened while a question is being looked up', () => {
+  async function openSavedDuringWait() {
+    const pending = later()
+    const app = openApp(pending.result)
+    await askQuestion(app.user, HEAT)
+    await app.user.click(screen.getByRole('link', { name: /change the locks/ }))
+    return { ...app, pending }
+  }
+
+  it('keeps saying Looking, sends nothing on another click and keeps the saved answer', async () => {
+    const { ask, user } = await openSavedDuringWait()
+    const button = screen.getByRole('button', { name: 'Looking' })
+    expect(button).toHaveAttribute('aria-disabled', 'true')
+    await user.click(button)
+    expect(ask).toHaveBeenCalledTimes(1)
+    expect(screen.getByRole('heading', { level: 2, name: /change the locks/ })).toBeInTheDocument()
+    expect(screen.getByText('Saved answer from the test run')).toBeInTheDocument()
+  })
+
+  it('leaves the saved answer open when the reply lands and offers a button for it', async () => {
+    const { pending } = await openSavedDuringWait()
+    expect(screen.queryByRole('button', { name: 'Your answer is ready. Show it' })).not.toBeInTheDocument()
+    pending.finish(answered(guidePage17))
+    expect(await screen.findByRole('button', { name: 'Your answer is ready. Show it' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Ask' })).not.toHaveAttribute('aria-disabled')
+    expect(screen.getByText('Saved answer from the test run')).toBeInTheDocument()
+    expect(screen.queryByText('Heat answer.')).not.toBeInTheDocument()
+  })
+
+  it('announces the button from a status element that is on the page before the reply lands', async () => {
+    const { pending } = await openSavedDuringWait()
+    const status = screen.getByRole('status')
+    expect(status).toBeEmptyDOMElement()
+    pending.finish(answered(guidePage17))
+    const button = await screen.findByRole('button', { name: 'Your answer is ready. Show it' })
+    expect(screen.getByRole('status')).toBe(status)
+    expect(status).toContainElement(button)
+  })
+
+  it('keeps the button while another saved answer is opened', async () => {
+    const { pending, user } = await openSavedDuringWait()
+    pending.finish(answered(guidePage17))
+    await screen.findByRole('button', { name: 'Your answer is ready. Show it' })
+    await user.click(screen.getByRole('link', { name: /two months of rent upfront/ }))
+    expect(screen.getByRole('button', { name: 'Your answer is ready. Show it' })).toBeInTheDocument()
+  })
+
+  it('shows the live result and moves focus to its heading when the button is pressed', async () => {
+    const { pending, user } = await openSavedDuringWait()
+    pending.finish(answered(guidePage17))
+    await user.click(await screen.findByRole('button', { name: 'Your answer is ready. Show it' }))
+    expect(screen.getByText('Heat answer.')).toBeInTheDocument()
+    expect(screen.queryByText('Saved answer from the test run')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Your answer is ready. Show it' })).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: HEAT })).toHaveFocus()
+  })
+
+  it('shows a result that landed while the wait was on show without any button', async () => {
+    const pending = later()
+    const { user } = openApp(pending.result)
+    await askQuestion(user, HEAT)
+    pending.finish(answered(guidePage17))
+    await screen.findByText('Heat answer.')
+    expect(screen.queryByRole('button', { name: 'Your answer is ready. Show it' })).not.toBeInTheDocument()
+  })
+})
+
+describe('the error state tells the truth', () => {
+  it('says the question is still in the box only while it is', async () => {
+    const { user } = openApp({ kind: 'error' })
+    await askQuestion(user, HEAT)
+    await screen.findByText('No answer came back. Your question is still in the box.')
+    await user.type(screen.getByLabelText('Your question'), ' and more')
+    expect(screen.queryByText(/Your question is still in the box/)).not.toBeInTheDocument()
+    expect(screen.getByText('No answer came back.')).toBeInTheDocument()
+  })
+
+  it('sends the question that failed when Try again is pressed, not what is in the box now', async () => {
+    const { ask, user } = openApp({ kind: 'error' })
+    await askQuestion(user, HEAT)
+    await screen.findByText('That did not go through.')
+    await user.clear(screen.getByLabelText('Your question'))
+    await user.type(screen.getByLabelText('Your question'), 'something else entirely')
+    await user.click(screen.getByRole('button', { name: 'Try again' }))
+    expect(ask).toHaveBeenLastCalledWith(HEAT)
   })
 })

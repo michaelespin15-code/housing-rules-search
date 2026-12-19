@@ -24,7 +24,9 @@ body {
 }
 ::selection { background: var(--ink); color: var(--paper); }
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-a:hover { text-decoration-thickness: 4px; }
+@media (hover: hover) {
+  a:hover { text-decoration-thickness: 4px; }
+}
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 h2:focus { outline: none; }
 h1, h2, h3, .big { text-wrap: balance; }
@@ -69,12 +71,16 @@ textarea {
   font: 700 18px/1 "Overpass", Verdana, sans-serif;
   cursor: pointer;
 }
-.btn:hover { background: transparent; color: var(--ink); }
+@media (hover: hover) {
+  .btn:hover { background: transparent; color: var(--ink); }
+}
 .btn[aria-disabled] { background: transparent; color: var(--ink); cursor: progress; }
 .notice { margin-top: 20px; font-size: 16px; }
 
 .result { padding: 28px 0 40px; border-top: 2px solid var(--ink); }
-.state > * { margin-left: var(--gutter); margin-right: var(--gutter); }
+.state > *, .ready { margin-left: var(--gutter); margin-right: var(--gutter); }
+.ready .btn { margin-bottom: 20px; }
+.state h2 { scroll-margin-top: 12px; }
 .state h2 { font-size: 20px; line-height: 1.3; font-weight: 700; max-width: 34em; }
 .saved-mark { margin-top: 6px; font-size: 16px; }
 .answer { margin-top: 16px; max-width: 36em; }
@@ -108,7 +114,9 @@ figcaption a { justify-self: start; margin-top: 8px; padding: 8px 0; font-size: 
 .saved ul { margin-top: 8px; padding: 0; list-style: none; }
 .saved li { border-top: 1px solid var(--ink); }
 .saved a { display: block; padding: 12px 0; line-height: 1.35; text-decoration: none; }
-.saved a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+@media (hover: hover) {
+  .saved a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+}
 .saved a[aria-current] { margin: 0 calc(var(--gutter) * -1); padding: 12px var(--gutter); background: var(--ink); color: var(--paper); }
 
 footer { padding: 24px var(--gutter) 32px; background: var(--ink); color: var(--paper); font-size: 16px; }
@@ -132,7 +140,7 @@ footer a { display: inline-block; margin-right: 28px; padding: 8px 0; font-size:
   header { display: flex; justify-content: space-between; gap: 32px; }
   .top-links { display: flex; gap: 28px; }
   h1 { font-size: clamp(38px, 3.05vw, 46px); }
-  .state > * { margin-left: 40px; margin-right: var(--gutter); }
+  .state > *, .ready { margin-left: 40px; margin-right: var(--gutter); }
   .state h2 { font-size: 22px; }
   .answer { font-size: 20px; }
   .state > .sheet { margin: 28px 0 0; padding: 40px var(--gutter) 36px 40px; }
