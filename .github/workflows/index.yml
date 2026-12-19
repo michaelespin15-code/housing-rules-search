@@ -38,7 +38,9 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
-      - run: pip install --no-deps -e . numpy
+      - name: Install the one wheel the index needs
+        run: |
+          pip install --no-deps --only-binary :all: numpy==2.2.6
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: pages
@@ -53,6 +55,6 @@ jobs:
           OPENAI_API_KEY=$(aws ssm get-parameter --name /housing-search/openai-key --with-decryption --query Parameter.Value --output text)
           echo "::add-mask::$OPENAI_API_KEY"
           export OPENAI_API_KEY
-          housing-search index
+          python -m housing_search index
       - name: Upload the index
         run: aws s3 cp "$HOUSING_SEARCH_DATA/index_0" "s3://$BUCKET/index/index_0/" --recursive

@@ -338,12 +338,14 @@ def test_deploy_runs_on_main_and_by_hand_one_at_a_time_and_never_cancels_halfway
     assert document["concurrency"]["cancel-in-progress"] is False
     assert document["permissions"] == {"contents": "read"}
     assert document["jobs"]["deploy"]["permissions"] == {"contents": "read", "id-token": "write"}
-    assert document["jobs"]["deploy"]["needs"] == "tests"
+    assert document["jobs"]["page"]["needs"] == "tests"
+    assert document["jobs"]["deploy"]["needs"] == "page"
     assert document["jobs"]["tests"]["uses"] == "./.github/workflows/ci.yml"
 
 
 def test_deploy_does_nothing_while_the_bucket_variable_is_unset():
-    assert workflow("deploy.yml")["jobs"]["deploy"]["if"] == "${{ vars.AWS_BUCKET != '' }}"
+    jobs = workflow("deploy.yml")["jobs"]
+    assert jobs["page"]["if"] == jobs["deploy"]["if"] == "${{ vars.AWS_BUCKET != '' }}"
 
 
 def test_workflow_inputs_reach_the_shell_only_through_env():
@@ -374,7 +376,8 @@ def test_the_account_id_stays_out_of_public_logs():
 def test_deploy_follows_the_planned_order():
     steps = workflow("deploy.yml")["jobs"]["deploy"]["steps"]
     order = [step["id"] for step in steps if "id" in step]
-    assert order == ["limit", "build", "credentials", "index", "package", "init", "plan", "apply", "upload", "invalidate"]
+    assert order == ["limit", "page", "credentials", "index", "package", "init", "plan", "apply", "upload", "invalidate"]
+    assert [step["id"] for step in workflow("deploy.yml")["jobs"]["page"]["steps"] if "id" in step] == ["build"]
 
 
 def test_hashed_files_are_cached_for_a_year_and_the_front_page_is_not_cached():

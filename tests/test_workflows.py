@@ -1,8 +1,12 @@
+import re
 from pathlib import Path
 
 import yaml
 
-WORKFLOWS = Path(__file__).resolve().parent.parent / ".github" / "workflows"
+ROOT = Path(__file__).resolve().parent.parent
+WORKFLOWS = ROOT / ".github" / "workflows"
+PIP_OPTIONS_WITH_A_VALUE = {"--only-binary", "--target", "--platform", "--implementation", "--python-version", "--abi"}
+NODE_WORDS = r"\b(npm|npx|node|yarn|pnpm|corepack)\b"
 
 
 def load(name):
@@ -42,9 +46,12 @@ def test_the_role_is_a_secret_and_the_account_id_is_masked():
     assert credentials["mask-aws-account-id"] is True
 
 
-def test_the_embedding_job_installs_numpy_without_the_pdf_reader():
+def test_the_embedding_job_installs_one_pinned_wheel_and_runs_the_checkout():
     commands = " ".join(step.get("run", "") for step in load("index.yml")["jobs"]["index"]["steps"])
-    assert "--no-deps" in commands and "numpy" in commands and "pypdf" not in commands
+    assert "pip install --no-deps --only-binary :all: numpy==2.2.6" in commands
+    assert "python -m housing_search index" in commands
+    assert "pip install -e" not in commands and "pip install ." not in commands and "pypdf" not in commands
+    assert not any(step.get("uses", "").startswith("actions/setup-node@") for step in load("index.yml")["jobs"]["index"]["steps"])
 
 
 def test_every_action_is_pinned_to_a_full_commit_hash():
@@ -53,3 +60,88 @@ def test_every_action_is_pinned_to_a_full_commit_hash():
             for step in job["steps"]:
                 if "uses" in step:
                     assert len(step["uses"].split("@")[1]) == 40, step["uses"]
+
+
+def every_workflow():
+    return [(path.name, yaml.safe_load(path.read_text())) for path in sorted(WORKFLOWS.glob("*.yml"))]
+
+
+def token_jobs():
+    found = []
+    for name, document in every_workflow():
+        for job_name, job in document["jobs"].items():
+            permissions = job.get("permissions")
+            if isinstance(permissions, dict) and "id-token" in permissions:
+                found.append((name, job_name, job))
+    return found
+
+
+def pip_requirements(text):
+    found = []
+    for line in text.replace("\\\n", " ").splitlines():
+        if "pip install" not in line:
+            continue
+        words = line.split("pip install", 1)[1].split()
+        skip = False
+        for word in words:
+            if skip:
+                skip = False
+            elif word in PIP_OPTIONS_WITH_A_VALUE:
+                skip = True
+            elif not word.startswith("-"):
+                found.append((line, word.strip("\"'")))
+    return found
+
+
+def pip_lines(text):
+    return [line for line in text.replace("\\\n", " ").splitlines() if "pip install" in line]
+
+
+def test_there_are_two_jobs_that_ask_for_an_identity_token():
+    assert {(name, job_name) for name, job_name, _ in token_jobs()} == {("deploy.yml", "deploy"), ("index.yml", "index")}
+
+
+def test_no_job_with_an_identity_token_runs_node_npm_or_a_node_setup():
+    for name, job_name, job in token_jobs():
+        for step in job["steps"]:
+            assert not step.get("uses", "").startswith("actions/setup-node@"), (name, job_name)
+            assert not re.search(NODE_WORDS, step.get("run", "")), (name, job_name, step.get("run"))
+
+
+def test_a_job_with_an_identity_token_installs_only_pinned_wheels():
+    checked = 0
+    for name, job_name, job in token_jobs():
+        for step in job["steps"]:
+            for line in pip_lines(step.get("run", "")):
+                checked += 1
+                assert "--only-binary" in line and "--no-deps" in line, (name, job_name, line)
+            for line, requirement in pip_requirements(step.get("run", "")):
+                assert re.fullmatch(r"[A-Za-z0-9_.-]+==[A-Za-z0-9_.$]+", requirement), (name, job_name, line)
+    assert checked >= 1
+
+
+def test_the_package_script_that_the_deploy_job_runs_installs_only_pinned_wheels():
+    text = (ROOT / "scripts" / "package.sh").read_text()
+    assert pip_lines(text)
+    for line in pip_lines(text):
+        assert "--only-binary" in line and "--no-deps" in line, line
+    requirements = pip_requirements(text)
+    assert requirements
+    for line, requirement in requirements:
+        assert re.fullmatch(r"[A-Za-z0-9_.-]+==[A-Za-z0-9_.$]+", requirement), line
+
+
+def test_the_page_is_built_in_a_job_that_holds_no_identity_token_and_handed_over_as_an_artifact():
+    jobs = load("deploy.yml")["jobs"]
+    page, deploy = jobs["page"], jobs["deploy"]
+    assert page["permissions"] == {"contents": "read"}
+    assert page["needs"] == "tests" and page["if"] == deploy["if"] == "${{ vars.AWS_BUCKET != '' }}"
+    commands = " ".join(step.get("run", "") for step in page["steps"])
+    assert "npm ci" in commands and "npm run build" in commands
+    assert not any("id-token" in str(step) or "aws" in str(step).lower() for step in page["steps"])
+    (upload,) = steps_using(page, "actions/upload-artifact@")
+    assert upload["with"]["path"] == "web/dist" and upload["with"]["if-no-files-found"] == "error"
+    (download,) = steps_using(deploy, "actions/download-artifact@")
+    assert download["with"]["name"] == upload["with"]["name"] and download["with"]["path"] == "web/dist"
+    assert download["uses"] == steps_using(load("index.yml")["jobs"]["index"], "actions/download-artifact@")[0]["uses"]
+    assert upload["uses"] == steps_using(load("index.yml")["jobs"]["prepare"], "actions/upload-artifact@")[0]["uses"]
