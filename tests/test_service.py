@@ -63,3 +63,12 @@ def test_search_imports_without_pypdf():
     code = "import sys; sys.modules['pypdf'] = None; import housing_search.search, housing_search.service"
     done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60)
     assert done.returncode == 0, done.stderr
+
+
+def test_blank_answer_is_refused(pages, fake_sources):
+    index = build_index(pages)
+    raw = json.dumps({"supported": True, "answer": "   ",
+                      "citations": [{"passage": label_for(index, "guide-a", 2), "quote": DEPOSIT_QUOTE}]})
+    result = ask(QUESTION, index, FakeClient([raw]), fake_sources)
+    assert result["status"] == "refused" and result["message"] == REFUSAL
+    assert "sources" not in result and "answer" not in result

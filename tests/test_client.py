@@ -53,3 +53,19 @@ def test_client_uses_given_timeout_and_attempts(tmp_path, monkeypatch):
     client = OpenAIClient(Ledger(tmp_path / "s.json"), key="test-key", timeout=12, attempts=2)
     client.embed(["x"])
     assert seen == [{"timeout": 12, "attempts": 2}]
+
+
+@pytest.mark.parametrize("call", ["embed", "chat"])
+def test_request_timeout_and_retry_count_reach_the_network_call(tmp_path, monkeypatch, call):
+    seen = []
+
+    def fake_urlopen(request, timeout):
+        seen.append(timeout)
+        raise TimeoutError()
+
+    monkeypatch.setattr(openai_client.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(openai_client.time, "sleep", lambda seconds: None)
+    client = OpenAIClient(Ledger(tmp_path / "s.json"), key="test-key", timeout=6, attempts=2)
+    with pytest.raises(ApiError):
+        client.embed(["x"]) if call == "embed" else client.chat([{"role": "user", "content": "hello"}])
+    assert seen == [6, 6]
