@@ -522,7 +522,7 @@ def test_the_readme_explains_the_hosting_without_a_live_link():
     text = (ROOT / "README.md").read_text()
     assert "## Hosting" in text
     assert "cloudfront.net" not in text
-    assert "validated, not applied" in text and "no web interface" in text
+    assert "validated, not applied" in text and "is not online yet" in text
 
 
 def test_the_readme_lists_the_deploy_steps_in_order_and_says_why_the_index_comes_first():

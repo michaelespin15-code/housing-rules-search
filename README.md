@@ -51,19 +51,21 @@ What reading the answers showed (all 89 given on the test questions, and vector'
 - All 9 answers to dev questions that should have been refused say the exact figure is not given, or send the reader to the board that sets it. They still count as failures, because the program should have refused.
 - 9 of the 15 wrong refusals came from the code, which turned down the model's reply, and 6 from the model.
 
+The 47 questions were asked once more through the web handler, on my machine and not on AWS (`evals/results/web.json`). On the test questions 80% of answers cite an expected page, against 90% in the saved vector runs: the bedbug question, answered in all 9 saved runs, was refused. Correct refusals stayed at 100%. That run was made before the number rule below, and it keeps no quotes, so it was not re-checked; all 409 quotes in the saved runs pass the rule.
+
 ## How it works
 
 1. `download` fetches 8 official PDFs listed in `sources.json` with URL, edition and checksum. The documents are not in the repo.
 2. `ingest` extracts text page by page. A chunk never crosses a page, so every hit has an exact page number. Whole page, 250 words and 120 words were compared on the dev questions only (`evals/results/chunk-sweep.json`); whole page won for all three methods.
 3. `search` is BM25 (own code, light stemming, stop words), cosine on text-embedding-3-small vectors held in a numpy array, and reciprocal rank fusion of the two. Top 5 means 5 different pages.
-4. `answer` gives the top 5 pages to gpt-4o-mini as numbered passages. Code then checks that every cited passage was retrieved and every quoted phrase appears in it. Any failure returns "The documents do not say."
+4. `answer` gives the top 5 pages to gpt-4o-mini as numbered passages. Code then checks that every cited passage was retrieved and every quoted phrase appears in it; a quote may not cut a number, so "5 days" does not match a page that says "15 days". Any failure returns "The documents do not say."
 5. A hard ceiling of $0.50 is enforced in code before every paid call, from a ledger kept on disk.
 
 ## Run it
 
 ```
 pip install -e ".[test]"
-python -m pytest -q                     # offline: fake model, small fixtures
+python -m pytest -q                     # fake model, small fixtures; the package tests download two wheels
 export OPENAI_API_KEY=...               # only for the commands below
 housing-search download && housing-search ingest && housing-search index
 housing-search ask "How many days does a landlord have to return a security deposit?"
@@ -86,4 +88,5 @@ docker build -t housing-search .        # the same command line in a container
 - "Key phrase in answer" is a string match, so a correct answer worded differently counts as a miss. Nothing else about an answer is graded automatically.
 - Documents are 2021 to 2025 editions. The 2021 guides conflict with newer fact sheets in places (broker fees, night heat, window guard ages); the answer names the edition but does not resolve the conflict.
 - Page numbers are PDF page positions, which match the printed numbers in the two long guides.
-- English only, 8 documents, no web interface, no chat memory.
+- English only, 8 documents, no chat memory. The page is in `web/` and is not online yet.
+- The page takes 300 characters a question, 20 questions a day per connection and 200 a day in total, and it refuses when the counter cannot be read. The counter table holds a hashed address for about two days; questions are not stored.
