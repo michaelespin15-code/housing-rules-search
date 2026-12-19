@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from housing_search.answer import REFUSAL, answer_question
 from housing_search.evalrun import embed_questions, retrieval_table, run_answers
 from housing_search.ingest import build_chunks
@@ -69,6 +71,8 @@ def test_refusal_text_when_nothing_was_retrieved(fake_sources):
 def test_download_flags_a_changed_file(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr("housing_search.sources.PDF_DIR", tmp_path)
     monkeypatch.setattr("housing_search.sources.fetch", lambda url: b"not the listed bytes")
-    download_all()
+    with pytest.raises(SystemExit) as stopped:
+        download_all()
     out = capsys.readouterr().out
     assert out.count("CHANGED since listed") == len(load_sources())
+    assert all(source["id"] in str(stopped.value) for source in load_sources())

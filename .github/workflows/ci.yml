@@ -9,8 +9,8 @@ jobs:
       matrix:
         python-version: ["3.10", "3.12"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[test]"
@@ -21,8 +21,8 @@ jobs:
       run:
         working-directory: web
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
           cache: npm
@@ -31,3 +31,23 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+  lambda-package:
+    runs-on: ubuntu-24.04-arm
+    env:
+      HOUSING_SEARCH_DATA: /tmp/housing-data
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[test]"
+      - name: Build a small index
+        run: |
+          python - <<'PY'
+          from housing_search.search import build_index
+          from tests.conftest import FakeClient
+          page = {"doc": "abcs", "page": 1, "text": "The owner must return the security deposit within fourteen days after the tenant moves out."}
+          build_index(0, FakeClient(), [page])
+          PY
+      - run: bash scripts/package.sh /tmp/housing-data/index_0 /tmp/housing.zip
+      - run: bash scripts/smoke_lambda.sh /tmp/housing.zip

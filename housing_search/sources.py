@@ -22,12 +22,17 @@ def fetch(url):
 
 
 def download_all():
-    """Fetch each source once, refuse a block, and report any checksum that moved."""
+    """Fetch each source once and report every checksum. Stops at the end if any document differs from its listed one."""
     PDF_DIR.mkdir(parents=True, exist_ok=True)
+    changed = []
     for source in load_sources():
         target = PDF_DIR / source["file"]
         if not target.exists():
             target.write_bytes(fetch(source["url"]))
         found = sha256_of(target)
-        state = "same as listed" if found == source["sha256"] else "CHANGED since listed"
+        if found != source["sha256"]:
+            changed.append(source["id"])
+        state = "CHANGED since listed" if source["id"] in changed else "same as listed"
         print(f"{source['id']}: {state} ({found[:12]})")
+    if changed:
+        raise SystemExit(f"checksum differs from sources.json: {', '.join(changed)}")
