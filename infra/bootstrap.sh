@@ -105,9 +105,9 @@ say_what_is_left() {
 github_provider_exists() {
   local providers
   if ! providers=$(aws iam list-open-id-connect-providers --query 'OpenIDConnectProviderList[].Arn' --output text 2>&1); then
-    stop "AWS would not list the sign-in providers in this account just now, so nothing was made or changed. Run this again in a minute."
+    stop "AWS would not list the sign-in providers in this account just now, so the setup stopped here. Run this again in a minute."
   fi
-  printf '%s\n' "$providers" | tr '\t' '\n' | grep -q "/${GITHUB_HOST}\$"
+  grep -q "/${GITHUB_HOST}\$" <<<"${providers//$'\t'/$'\n'}"
 }
 
 # Prints the sign-in choice the stack already holds, nothing when the stack is gone. Any other answer stops the script.
@@ -119,7 +119,7 @@ current_oidc_choice() {
   elif [[ "$reply" == *ValidationError* && "$reply" == *"does not exist"* ]]; then
     say ""
   else
-    stop "AWS would not say what the stack $STACK already holds, so nothing was made or changed. Run this again in a minute."
+    stop "AWS would not say what the stack $STACK already holds, so the setup stopped here. Run this again in a minute."
   fi
 }
 
@@ -139,7 +139,7 @@ explain_failure() {
   local failed
   failed=$(aws cloudformation describe-stack-events --stack-name "$STACK" \
     --query "StackEvents[?contains(ResourceStatus, 'FAILED')].[LogicalResourceId, ResourceStatusReason]" --output text 2>/dev/null || true)
-  if printf '%s\n' "$failed" | grep -q '^GithubProvider'; then
+  if grep -q '^GithubProvider' <<<"$failed"; then
     say "AWS would not create the GitHub sign-in provider in this account. This is the reason it gave:" >&2
   else
     say "AWS could not finish making the stack. This is the reason it gave:" >&2

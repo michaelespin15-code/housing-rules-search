@@ -38,7 +38,7 @@ mkdir "$stage"
   --platform "$platform" --implementation cp --python-version 3.13 --abi cp313 \
   "numpy==$NUMPY_VERSION" "tzdata==$TZDATA_VERSION"
 
-rm -r "$stage/bin"
+rm -r "${stage:?}/bin"
 mkdir "$stage/housing_search"
 cp "$repo"/housing_search/*.py "$stage/housing_search/"
 cp "$repo/sources.json" "$stage/sources.json"

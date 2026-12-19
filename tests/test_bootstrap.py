@@ -298,14 +298,14 @@ def test_a_throttled_read_of_a_working_stack_never_becomes_no_sign_in_provider(t
         parameter_query_fails=True, providers=["arn:aws:iam::1:oidc-provider/token.actions.githubusercontent.com"])
     assert done.returncode == 1
     assert [call["call"] for call in calls] == []
-    assert "stack" in said(done) and "nothing" in said(done)
+    assert "stack" in said(done) and "stopped here" in said(done)
 
 
-def test_a_provider_list_that_cannot_be_read_stops_with_nothing_changed(tmp_path):
+def test_a_provider_list_that_cannot_be_read_stops_the_setup(tmp_path):
     done, calls, final = run_script(tmp_path, answers("y", EMAIL, KEY), provider_list_fails=True)
     assert done.returncode == 1
     assert [call["call"] for call in calls] == []
-    assert "sign-in provider" in said(done) and "nothing" in said(done)
+    assert "sign-in provider" in said(done) and "stopped here" in said(done)
 
 
 def test_an_existing_github_provider_is_reused_and_a_missing_one_is_made(tmp_path):

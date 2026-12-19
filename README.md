@@ -51,7 +51,7 @@ What reading the answers showed (all 89 given on the test questions, and vector'
 - All 9 answers to dev questions that should have been refused say the exact figure is not given, or send the reader to the board that sets it. They still count as failures, because the program should have refused.
 - 9 of the 15 wrong refusals came from the code, which turned down the model's reply, and 6 from the model.
 
-The 47 questions were asked once more through the web handler, on my machine and not on AWS (`evals/results/web.json`). On the test questions 80% of answers cite an expected page, against 90% in the saved vector runs: the bedbug question, answered in all 9 saved runs, was refused. Correct refusals stayed at 100%. That run was made before the number rule below, and it keeps no quotes, so it was not re-checked; all 409 quotes in the saved runs pass the rule.
+The 47 questions were asked once more through the web handler, on my machine and not on AWS (`evals/results/web.json`). On the test questions the documents can answer, 80% of answers cite an expected page, against 90% in the saved vector runs: the bedbug question, answered in all 9 saved runs, was refused. Correct refusals stayed at 100%. That run cost $0.02, was made before the number rule below and keeps no quotes, so it was not re-checked; all 409 quotes in the saved runs pass the rule.
 
 ## How it works
 
@@ -71,6 +71,7 @@ housing-search download && housing-search ingest && housing-search index
 housing-search ask "How many days does a landlord have to return a security deposit?"
 housing-search eval && housing-search report
 docker build -t housing-search .        # the same command line in a container
+docker run --rm -e OPENAI_API_KEY -v "$PWD/data:/data" housing-search ask "Who pays the broker fee?"
 ```
 
 ## Hosting

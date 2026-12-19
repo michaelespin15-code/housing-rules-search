@@ -55,6 +55,16 @@ jobs:
           PY
       - run: bash scripts/package.sh /tmp/housing-data/index_0 /tmp/housing.zip
       - run: bash scripts/smoke_lambda.sh /tmp/housing.zip
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: docker build -t housing-search .
+      - name: The container finds its source list and its questions
+        run: |
+          docker run --rm housing-search ingest 2>&1 | tee ingest.txt || true
+          grep "run download" ingest.txt
+          docker run --rm --entrypoint python housing-search -c "from housing_search.paths import QUESTIONS_FILE; assert QUESTIONS_FILE.exists()"
   infra:
     runs-on: ubuntu-latest
     steps:
@@ -72,5 +82,5 @@ jobs:
       - run: terraform -chdir=infra validate
       - run: cfn-lint infra/bootstrap.yaml
       - run: checkov -d infra --quiet --compact
-      - run: shellcheck infra/bootstrap.sh
+      - run: shellcheck infra/bootstrap.sh scripts/*.sh
       - run: actionlint

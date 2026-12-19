@@ -69,7 +69,8 @@ check() {
 }
 
 timed() {
-  local started=$(date +%s.%N)
+  local started
+  started=$(date +%s.%N)
   reply=$("$@")
   elapsed=$(python3 -c "import sys; print(round($(date +%s.%N) - $started, 2))")
 }
