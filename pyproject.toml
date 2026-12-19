@@ -1,0 +1,18 @@
+[project]
+name = "housing-rules-search"
+version = "0.1.0"
+description = "Ask a New York City housing question; get the official page or 'the documents do not say'."
+requires-python = ">=3.10"
+dependencies = ["pypdf>=4", "numpy>=1.24"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+housing-search = "housing_search.cli:main"
+
+[tool.setuptools]
+packages = ["housing_search"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
