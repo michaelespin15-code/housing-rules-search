@@ -74,3 +74,11 @@ def test_prompt_contains_edition_and_page(pages, fake_sources):
     from housing_search.answer import build_messages
     user = build_messages("q", hits_for(pages), fake_sources)[1]["content"]
     assert "edition 2020), page 2" in user and "[P1]" in user
+
+
+def test_a_refusal_says_whether_the_model_or_the_code_check_refused(pages, fake_sources):
+    hits = pages[:1]
+    by_model = answer_question("q", hits, FakeClient([json.dumps({"supported": False})]), fake_sources)
+    bad_quote = {"supported": True, "answer": "a", "citations": [{"passage": "P1", "quote": "words that are not on that page at all"}]}
+    by_check = answer_question("q", hits, FakeClient([json.dumps(bad_quote)]), fake_sources)
+    assert (by_model["refused_by"], by_check["refused_by"]) == ("model", "code check")

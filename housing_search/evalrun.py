@@ -55,8 +55,10 @@ def retrieval_table(questions, index, vectors_by_key):
 
 
 def has_key_phrase(question, text):
+    """Any one of answer_contains is enough. A question marked needs_all_phrases must have every one."""
     phrases = question.get("answer_contains")
-    return bool(phrases) and any(phrase.lower() in text.lower() for phrase in phrases)
+    matches = [phrase.lower() in text.lower() for phrase in phrases or []]
+    return bool(matches) and (all(matches) if question.get("needs_all_phrases") else any(matches))
 
 
 def run_one(question, method, run_number, index, vectors_by_key, client, sources):
@@ -68,7 +70,10 @@ def run_one(question, method, run_number, index, vectors_by_key, client, sources
         hits = index.search(question["question"], method, k=PASSAGES_PER_ANSWER, query_vector=vector)
         result = answer_question(question["question"], hits, client, sources)
         record.update(answered=result["answered"], cited=result["cited"])
-        record["has_key_phrase"] = result["answered"] and has_key_phrase(question, result["answer_only"])
+        if result["answered"]:
+            record.update(answer=result["answer_only"], quotes=result["quotes"], has_key_phrase=has_key_phrase(question, result["answer_only"]))
+        else:
+            record["refused_by"] = result["refused_by"]
     except SpendCeiling:
         record["status"] = "ceiling"
     except Exception as error:

@@ -1,4 +1,4 @@
-from housing_search.evalrun import covers_groups, judge, rate_over_runs, summarize_method
+from housing_search.evalrun import covers_groups, has_key_phrase, judge, rate_over_runs, summarize_method
 from housing_search.search import METHODS
 
 ANSWERABLE = {"id": "q1", "split": "dev", "expected": ["d:1", "e:2"], "answer_contains": ["x"]}
@@ -45,3 +45,10 @@ def test_missing_runs_count_against_the_summary():
     assert summary["correct_refusal"]["mean"] == 0.0
     assert summary["wrong_refusal"]["high"] == 1.0
     assert summary["hit5"] == 1 and summary["single_group"] == 0
+
+
+def test_key_phrase_needs_one_match_unless_the_question_needs_all():
+    question = {"answer_contains": ["150", "90"]}
+    assert has_key_phrase(question, "at least 90 days before")
+    assert not has_key_phrase({**question, "needs_all_phrases": True}, "at least 90 days before")
+    assert has_key_phrase({**question, "needs_all_phrases": True}, "between 150 and 90 days before")

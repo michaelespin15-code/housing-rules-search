@@ -79,9 +79,11 @@ def answer_question(question, hits, client, sources=None, temperature=0.3):
     data = parse_reply(raw)
     cited = check_citations(data, hits) if data else None
     if cited is None:
-        return {"answered": False, "text": REFUSAL, "cited": []}
+        refused_by = "model" if data and data.get("supported") is False else "code check"
+        return {"answered": False, "text": REFUSAL, "cited": [], "refused_by": refused_by}
     unique = list({(hit["doc"], hit["page"]): hit for hit in cited}.values())
     lines = [source_line(hit, sources) for hit in unique]
     text = data["answer"].strip() + "\n" + "\n".join(f"Source: {line}" for line in lines) + "\n" + NOT_LEGAL_ADVICE
     return {"answered": True, "text": text, "answer_only": data["answer"].strip(),
+            "quotes": [citation["quote"] for citation in data["citations"]],
             "cited": [{"doc": hit["doc"], "page": hit["page"]} for hit in unique]}
