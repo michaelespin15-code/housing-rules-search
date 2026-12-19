@@ -2,7 +2,7 @@ import json
 import re
 
 from housing_search.paths import PAGES_FILE, PDF_DIR
-from housing_search.sources import load_sources
+from housing_search.sources import holds_listed_bytes, load_sources
 
 
 def clean_page_text(raw):
@@ -23,7 +23,14 @@ def pages_for_source(source, pdf_dir):
         yield {"doc": source["id"], "page": number, "text": text}
 
 
+def check_listed_files(pdf_dir):
+    for source in load_sources():
+        if not holds_listed_bytes(pdf_dir / source["file"], source):
+            raise SystemExit(f"{source['id']}: {source['file']} is missing or does not match its checksum in sources.json; run download")
+
+
 def ingest_all(pdf_dir=PDF_DIR, pages_file=PAGES_FILE):
+    check_listed_files(pdf_dir)
     pages_file.parent.mkdir(parents=True, exist_ok=True)
     count = 0
     with open(pages_file, "w") as out:

@@ -1,4 +1,10 @@
-from housing_search.ingest import build_chunks, chunk_page, clean_page_text, read_pages
+import hashlib
+import json
+
+import pytest
+
+from housing_search import ingest
+from housing_search.ingest import build_chunks, chunk_page, clean_page_text, ingest_all, read_pages
 
 
 def tiny_pdf(page_texts):
@@ -52,3 +58,28 @@ def test_empty_page_makes_no_chunk(pages):
 def test_chunk_ids_are_unique(pages):
     chunks = build_chunks(pages, 0)
     assert len({chunk["id"] for chunk in chunks}) == len(chunks) == 5
+
+
+def ingest_setup(tmp_path, monkeypatch, on_disk):
+    listed = tiny_pdf(["listed words"])
+    source = {"id": "doc-a", "file": "a.pdf", "url": "https://example.test/a.pdf", "sha256": hashlib.sha256(listed).hexdigest()}
+    monkeypatch.setattr(ingest, "load_sources", lambda: [source])
+    if on_disk is not None:
+        (tmp_path / "a.pdf").write_bytes(listed if on_disk == "listed" else tiny_pdf(["changed words"]))
+    return tmp_path / "pages.jsonl"
+
+
+def test_ingest_reads_a_file_that_matches_its_checksum(tmp_path, monkeypatch):
+    pages_file = ingest_setup(tmp_path, monkeypatch, "listed")
+    assert ingest_all(tmp_path, pages_file) == 1
+    assert json.loads(pages_file.read_text()) == {"doc": "doc-a", "page": 1, "text": "listed words"}
+
+
+@pytest.mark.parametrize("on_disk", ["changed", None])
+def test_ingest_refuses_a_changed_or_missing_file_and_names_it(tmp_path, monkeypatch, on_disk):
+    pages_file = ingest_setup(tmp_path, monkeypatch, on_disk)
+    pages_file.write_text("earlier pages\n")
+    with pytest.raises(SystemExit) as stopped:
+        ingest_all(tmp_path, pages_file)
+    assert "doc-a" in str(stopped.value)
+    assert pages_file.read_text() == "earlier pages\n"

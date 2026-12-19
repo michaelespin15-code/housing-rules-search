@@ -21,18 +21,37 @@ def fetch(url):
         return response.read()
 
 
+def holds_listed_bytes(target, source):
+    return target.exists() and sha256_of(target) == source["sha256"]
+
+
+def write_whole(target, content):
+    """The real name only ever holds a complete file: write beside it, then rename."""
+    partial = target.with_name(target.name + ".partial")
+    partial.write_bytes(content)
+    partial.replace(target)
+
+
+def download_one(source):
+    """True when the file on disk now matches the listed checksum. Bad bytes are never kept."""
+    target = PDF_DIR / source["file"]
+    if holds_listed_bytes(target, source):
+        print(f"{source['id']}: same as listed ({source['sha256'][:12]})")
+        return True
+    content = fetch(source["url"])
+    found = hashlib.sha256(content).hexdigest()
+    if found == source["sha256"]:
+        write_whole(target, content)
+        print(f"{source['id']}: same as listed ({found[:12]})")
+        return True
+    target.unlink(missing_ok=True)
+    print(f"{source['id']}: CHANGED since listed ({found[:12]})")
+    return False
+
+
 def download_all():
-    """Fetch each source once and report every checksum. Stops at the end if any document differs from its listed one."""
+    """Fetch what is missing or wrong, once each. Exits non-zero naming every document that still fails its checksum."""
     PDF_DIR.mkdir(parents=True, exist_ok=True)
-    changed = []
-    for source in load_sources():
-        target = PDF_DIR / source["file"]
-        if not target.exists():
-            target.write_bytes(fetch(source["url"]))
-        found = sha256_of(target)
-        if found != source["sha256"]:
-            changed.append(source["id"])
-        state = "CHANGED since listed" if source["id"] in changed else "same as listed"
-        print(f"{source['id']}: {state} ({found[:12]})")
+    changed = [source["id"] for source in load_sources() if not download_one(source)]
     if changed:
-        raise SystemExit(f"checksum differs from sources.json: {', '.join(changed)}")
+        raise SystemExit(f"checksum differs from sources.json: {', '.join(changed)}. The publisher may have changed it; nothing was kept.")
