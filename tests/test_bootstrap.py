@@ -10,6 +10,7 @@ SCRIPT = Path(__file__).resolve().parent.parent / "infra" / "bootstrap.sh"
 REGION = "us-test-1"
 EMAIL = "owner" + "@" + "example.invalid"
 KEY = "sk-" + "a" * 30
+BUCKET_NAME = "housing-bootstrap-statebucket-"
 STUB = '''#!{python}
 import json
 import os
@@ -46,7 +47,9 @@ if (service, command) == ("sts", "get-caller-identity"):
         fail("Unable to locate credentials.")
     print("account")
 elif (service, command) == ("iam", "list-open-id-connect-providers"):
-    print("")
+    if state["provider_list_fails"]:
+        fail(THROTTLED)
+    print("\t".join(state["providers"]))
 elif (service, command) == ("cloudformation", "describe-stacks"):
     query = option("--query")
     if state["unreadable"]:
@@ -56,13 +59,18 @@ elif (service, command) == ("cloudformation", "describe-stacks"):
     if "StackStatus" in query:
         print(state["status"])
     elif "Parameters" in query:
-        print("None")
+        if state["parameter_query_fails"]:
+            fail(THROTTLED)
+        print(state["current_oidc_choice"])
     else:
-        print({{"RoleArn": "role-value", "BucketName": "bucket-value", "Region": "region-value"}}[query.split("'")[1]])
+        value = state["outputs"][query.split("'")[1]]
+        if value == "FAIL":
+            fail(THROTTLED)
+        print(value)
 elif (service, command) == ("cloudformation", "describe-stack-events"):
     print("StateBucket\\tThe bucket could not be made")
 elif (service, command) == ("cloudformation", "deploy"):
-    log({{"call": "deploy"}})
+    log({{"call": "deploy", "overrides": args[args.index("--parameter-overrides") + 1:]}})
     if state["deploy_fails"]:
         state["status"] = state["status_after_failure"]
         state["unreadable"] = state["unreadable_after_failure"]
@@ -100,6 +108,8 @@ def run_script(tmp_path, answers, **changes):
         "signed_in": True, "status": None, "unreadable": False, "deploy_fails": False,
         "status_after_failure": None, "unreadable_after_failure": False, "delete_fails": False,
         "parameters": [], "parameter_error": False, "log": str(tmp_path / "calls.log"),
+        "provider_list_fails": False, "providers": [], "parameter_query_fails": False, "current_oidc_choice": "None",
+        "outputs": {"RoleArn": "role-value", "BucketName": "bucket-value", "Region": "region-value"},
     }
     scenario.update(changes)
     bin_dir = tmp_path / "bin"
@@ -160,12 +170,28 @@ def test_a_stack_left_by_an_earlier_failed_first_try_is_removed_before_the_next_
     assert calls[[call["call"] for call in calls].index("delete-stack") + 1]["call"] == "deploy"
 
 
-@pytest.mark.parametrize("status", ["ROLLBACK_FAILED", "REVIEW_IN_PROGRESS"])
-def test_those_two_states_are_also_cleaned_up_after_a_failed_first_try(tmp_path, status):
+@pytest.mark.parametrize("status", ["ROLLBACK_FAILED", "CREATE_FAILED", "REVIEW_IN_PROGRESS"])
+def test_removing_a_stack_that_did_not_roll_back_cleanly_at_the_start_says_a_bucket_may_remain(tmp_path, status):
+    done, calls, final = run_script(tmp_path, answers("y", EMAIL, KEY), status=status)
+    text = said(done)
+    assert done.returncode == 0, text
+    assert BUCKET_NAME in text and "may" in text and "S3" in text and "Delete" in text
+
+
+def test_removing_a_stack_that_rolled_back_cleanly_at_the_start_says_nothing_about_a_bucket(tmp_path):
+    done, calls, final = run_script(tmp_path, answers("y", EMAIL, KEY), status="ROLLBACK_COMPLETE")
+    assert done.returncode == 0, said(done)
+    assert BUCKET_NAME not in said(done)
+
+
+@pytest.mark.parametrize("status", ["ROLLBACK_FAILED", "CREATE_FAILED", "REVIEW_IN_PROGRESS"])
+def test_those_states_are_also_cleaned_up_after_a_failed_first_try_and_a_bucket_may_remain(tmp_path, status):
     done, calls, final = run_script(tmp_path, answers("y", EMAIL), deploy_fails=True, status_after_failure=status)
+    text = said(done)
     assert done.returncode == 1
     assert [call["status"] for call in deletes(calls)] == [status]
-    assert "nothing was left behind" in said(done)
+    assert "nothing was left behind" not in text
+    assert BUCKET_NAME in text and "may" in text and "S3" in text and "Delete" in text and REGION in text
 
 
 def test_a_failed_update_keeps_the_earlier_setup_and_says_so(tmp_path):
@@ -254,3 +280,69 @@ def test_a_shell_that_is_not_signed_in_stops_before_asking_anything(tmp_path):
     assert done.returncode == 1 and "not signed in" in said(done)
     assert "(y/n)" not in said(done)
 
+
+
+def deploy_overrides(calls):
+    return [call["overrides"] for call in calls if call["call"] == "deploy"]
+
+
+def test_a_stack_that_reports_its_sign_in_choice_keeps_it(tmp_path):
+    done, calls, final = run_script(tmp_path, answers("y", EMAIL, KEY), status="CREATE_COMPLETE", current_oidc_choice="true")
+    assert done.returncode == 0, said(done)
+    assert deploy_overrides(calls)[0][-1] == "CreateOidcProvider=true"
+
+
+def test_a_throttled_read_of_a_working_stack_never_becomes_no_sign_in_provider(tmp_path):
+    done, calls, final = run_script(
+        tmp_path, answers("y", EMAIL, KEY), status="CREATE_COMPLETE", current_oidc_choice="true",
+        parameter_query_fails=True, providers=["arn:aws:iam::1:oidc-provider/token.actions.githubusercontent.com"])
+    assert done.returncode == 1
+    assert [call["call"] for call in calls] == []
+    assert "stack" in said(done) and "nothing" in said(done)
+
+
+def test_a_provider_list_that_cannot_be_read_stops_with_nothing_changed(tmp_path):
+    done, calls, final = run_script(tmp_path, answers("y", EMAIL, KEY), provider_list_fails=True)
+    assert done.returncode == 1
+    assert [call["call"] for call in calls] == []
+    assert "sign-in provider" in said(done) and "nothing" in said(done)
+
+
+def test_an_existing_github_provider_is_reused_and_a_missing_one_is_made(tmp_path):
+    provider = "arn:aws:iam::1:oidc-provider/token.actions.githubusercontent.com"
+    done, calls, final = run_script(tmp_path, answers("y", EMAIL, KEY), providers=[provider])
+    assert deploy_overrides(calls)[0][-1] == "CreateOidcProvider=false"
+    other = tmp_path / "again"
+    other.mkdir()
+    done, calls, final = run_script(other, answers("y", EMAIL, KEY))
+    assert deploy_overrides(calls)[0][-1] == "CreateOidcProvider=true"
+
+
+@pytest.mark.parametrize("missing", [["RoleArn"], ["BucketName"], ["Region"], ["RoleArn", "Region"]])
+@pytest.mark.parametrize("how", ["FAIL", "None", ""])
+def test_an_output_that_cannot_be_read_or_is_blank_never_ends_in_done(tmp_path, missing, how):
+    outputs = {"RoleArn": "role-value", "BucketName": "bucket-value", "Region": "region-value"}
+    outputs.update({name: how for name in missing})
+    done, calls, final = run_script(tmp_path, answers("y", EMAIL, KEY), outputs=outputs)
+    text = said(done)
+    assert done.returncode == 1
+    assert "Done" not in text
+    for name in missing:
+        assert name in text
+    assert "setup itself finished" in text and "CloudFormation" in text and "Outputs" in text
+    assert puts(calls) == ["/housing-search/openai-key", "/housing-search/salt"]
+
+
+def test_the_final_message_says_where_to_set_the_three_values_and_which_is_the_secret(tmp_path):
+    done, calls, final = run_script(tmp_path, answers("y", EMAIL, KEY))
+    text = done.stdout
+    assert "Send these" not in text
+    assert "GitHub" in text and "Settings" in text and "Secrets and variables" in text and "Actions" in text
+    assert text.index("AWS_ROLE_ARN") < text.index("secret") < text.index("AWS_BUCKET")
+
+
+def test_another_region_is_said_to_fail_not_to_make_a_second_copy(tmp_path):
+    done, calls, final = run_script(tmp_path, answers("n"))
+    text = said(done)
+    assert "second copy" not in text
+    assert "fails" in text and "names" in text and "account" in text

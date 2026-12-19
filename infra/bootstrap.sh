@@ -44,13 +44,29 @@ stack_status() {
 }
 
 # Only a stack that never finished its first make can be removed. A working or updating stack is never touched.
+# REMOVED_STATUS names the state the removed stack was in, empty when nothing was removed.
+REMOVED_STATUS=
 remove_failed_leftover() {
-  case "$(stack_status)" in
+  local status
+  REMOVED_STATUS=
+  status=$(stack_status)
+  case "$status" in
     ROLLBACK_COMPLETE | ROLLBACK_FAILED | CREATE_FAILED | REVIEW_IN_PROGRESS)
       aws cloudformation delete-stack --stack-name "$STACK" || true
       aws cloudformation wait stack-delete-complete --stack-name "$STACK" || true
+      REMOVED_STATUS=$status
       ;;
   esac
+}
+
+# The state bucket is kept when its stack is deleted, so only a clean automatic rollback is known to leave none.
+a_bucket_may_remain() {
+  [ -n "$REMOVED_STATUS" ] && [ "$REMOVED_STATUS" != ROLLBACK_COMPLETE ]
+}
+
+say_a_bucket_may_remain() {
+  say "The stack was removed, but AWS keeps the state bucket when it removes a stack that did not roll back cleanly. An empty bucket named ${STACK}-statebucket- followed by random letters may be left in S3. It costs nothing, and this script does not need it. In the S3 list its Region column says $(region)." >&2
+  say "To remove it, open S3 in the AWS console, search for ${STACK}-statebucket, select it, choose Delete, and type its name to confirm. If AWS says it is not empty, choose Empty first." >&2
 }
 
 where_to_look() {
@@ -62,6 +78,10 @@ say_what_is_left() {
   status=$(stack_status)
   case "$status" in
     ABSENT)
+      if a_bucket_may_remain; then
+        say_a_bucket_may_remain
+        stop "fix the reason above and run this again."
+      fi
       stop "nothing was left behind from this attempt. Fix the reason above and run this again."
       ;;
     UPDATE_ROLLBACK_COMPLETE)
@@ -83,13 +103,29 @@ say_what_is_left() {
 }
 
 github_provider_exists() {
-  aws iam list-open-id-connect-providers --query 'OpenIDConnectProviderList[].Arn' --output text | tr '\t' '\n' | grep -q "/${GITHUB_HOST}\$"
+  local providers
+  if ! providers=$(aws iam list-open-id-connect-providers --query 'OpenIDConnectProviderList[].Arn' --output text 2>&1); then
+    stop "AWS would not list the sign-in providers in this account just now, so nothing was made or changed. Run this again in a minute."
+  fi
+  printf '%s\n' "$providers" | tr '\t' '\n' | grep -q "/${GITHUB_HOST}\$"
+}
+
+# Prints the sign-in choice the stack already holds, nothing when the stack is gone. Any other answer stops the script.
+current_oidc_choice() {
+  local reply
+  if reply=$(aws cloudformation describe-stacks --stack-name "$STACK" \
+    --query "Stacks[0].Parameters[?ParameterKey=='CreateOidcProvider'].ParameterValue" --output text 2>&1); then
+    say "$reply"
+  elif [[ "$reply" == *ValidationError* && "$reply" == *"does not exist"* ]]; then
+    say ""
+  else
+    stop "AWS would not say what the stack $STACK already holds, so nothing was made or changed. Run this again in a minute."
+  fi
 }
 
 oidc_choice() {
   local current
-  current=$(aws cloudformation describe-stacks --stack-name "$STACK" \
-    --query "Stacks[0].Parameters[?ParameterKey=='CreateOidcProvider'].ParameterValue" --output text 2>/dev/null || true)
+  current=$(current_oidc_choice) || exit 1
   if [ -n "$current" ] && [ "$current" != "None" ]; then
     say "$current"
   elif github_provider_exists; then
@@ -122,9 +158,13 @@ make_stack() {
   fi
 }
 
+# Prints the output value, or nothing when AWS would not give it or it is blank or None.
 stack_output() {
-  aws cloudformation describe-stacks --stack-name "$STACK" \
-    --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text
+  local value
+  if value=$(aws cloudformation describe-stacks --stack-name "$STACK" \
+    --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text 2>/dev/null) && [ "$value" != None ]; then
+    say "$value"
+  fi
 }
 
 parameter_exists() {
@@ -168,18 +208,37 @@ store_salt() {
   say "A random salt is stored."
 }
 
+say_values_missing() {
+  say "" >&2
+  say "The setup itself finished: the stack exists and the key and salt are stored." >&2
+  say "But AWS did not give back: $*. Open CloudFormation in the AWS console, check that the Region at the top right is $(region), open the stack named $STACK, and read these on its Outputs tab." >&2
+  say "Then set all three values in the GitHub repository settings, as the README says. Running this script again is safe." >&2
+}
+
 print_results() {
+  local role bucket region missing=()
+  role=$(stack_output RoleArn)
+  bucket=$(stack_output BucketName)
+  region=$(stack_output Region)
+  [ -n "$role" ] || missing+=(RoleArn)
+  [ -n "$bucket" ] || missing+=(BucketName)
+  [ -n "$region" ] || missing+=(Region)
+  if [ "${#missing[@]}" -gt 0 ]; then
+    say_values_missing "${missing[*]}"
+    exit 1
+  fi
   say ""
-  say "Done. Send these three values back:"
-  say "  AWS_ROLE_ARN  $(stack_output RoleArn)"
-  say "                This one is the secret. It holds your account number. Keep it out of anything public."
-  say "  AWS_BUCKET    $(stack_output BucketName)"
-  say "  AWS_REGION    $(stack_output Region)"
+  say "Done. Now set these three values in the GitHub repository settings (Settings, then Secrets and variables, then Actions):"
+  say "  AWS_ROLE_ARN  $role"
+  say "                Add this one as a secret. It holds your account number. Keep it out of anything public."
+  say "  AWS_BUCKET    $bucket"
+  say "  AWS_REGION    $region"
+  say "                Add these two as variables."
 }
 
 confirm_region() {
   local answer
-  printf 'This will set up AWS in the Region %s. Every later run must use this same Region, or it will make a second copy. Go on? (y/n): ' "$(region)" >&2
+  printf 'This will set up AWS in the Region %s. Every later run must use this same Region. In another Region this script fails, because the role and policy names are fixed for the whole account. Go on? (y/n): ' "$(region)" >&2
   read -r answer
   case "$answer" in
     y | Y | yes | YES) ;;
@@ -201,6 +260,9 @@ main() {
   printf 'Email address for the monthly cost alert. It is typed here and never saved in the repository: ' >&2
   read -r email
   remove_failed_leftover
+  if a_bucket_may_remain && [ "$(stack_status)" = ABSENT ]; then
+    say_a_bucket_may_remain
+  fi
   provider=$(oidc_choice)
   make_stack "$email" "$provider"
   store_key
