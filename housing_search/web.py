@@ -1,5 +1,6 @@
 import base64
 import binascii
+import ipaddress
 import json
 import os
 import time
@@ -20,7 +21,10 @@ MAX_QUESTION_CHARS = 300
 MAX_BODY_CHARS = 5000
 LEDGER_DIR = Path("/tmp")
 WHOLE_PAGES = 0
-AWS_CONFIG = Config(connect_timeout=3, read_timeout=3, retries={"max_attempts": 2})
+AWS_CONFIG = Config(connect_timeout=1, read_timeout=2, retries={"total_max_attempts": 2})
+LAMBDA_SECONDS = 30
+SECONDS_KEPT_BACK = 2
+MIN_SECONDS_BEFORE_COUNT = 10
 HEADERS = {"content-type": "application/json", "cache-control": "no-store"}
 BAD_QUESTION = {"status": "error", "code": "bad_question"}
 UNAVAILABLE = {"status": "error", "code": "unavailable"}
@@ -38,8 +42,11 @@ def read_parameter(ssm, name):
 
 def build_resources():
     ssm = boto3.client("ssm", config=AWS_CONFIG)
+    index = load_index(WHOLE_PAGES)
+    if index.vectors is None:
+        raise ValueError("index has no vectors")
     return types.SimpleNamespace(
-        index=load_index(WHOLE_PAGES),
+        index=index,
         key=read_parameter(ssm, os.environ["OPENAI_KEY_PARAM"]),
         salt=read_parameter(ssm, os.environ["SALT_PARAM"]),
         table=boto3.resource("dynamodb", config=AWS_CONFIG).Table(os.environ["TABLE"]),
@@ -52,9 +59,16 @@ def resources():
     return cached["resources"]
 
 
-def make_client(key, now):
+def make_client(key, now, deadline):
     ledger = Ledger(path=LEDGER_DIR / f"spend-{limits.new_york_date(now)}.json")
-    return OpenAIClient(ledger=ledger, key=key, timeout=6, attempts=2)
+    return OpenAIClient(ledger=ledger, key=key, timeout=6, attempts=2, deadline=deadline)
+
+
+def deadline_for(started, context):
+    seconds = LAMBDA_SECONDS
+    if context is not None:
+        seconds = min(seconds, context.get_remaining_time_in_millis() / 1000)
+    return started + seconds - SECONDS_KEPT_BACK
 
 
 def daily_limit():
@@ -88,19 +102,22 @@ def read_question(event):
 
 
 def visitor_address(event):
+    """The viewer's IPv4 address, or the /64 network of an IPv6 one, as text. Raises when it is not one address."""
     address = (event.get("headers") or {}).get("cloudfront-viewer-address")
     if not isinstance(address, str):
         raise ValueError("no viewer address")
     host = address.strip()
     if ":" in host:
         host = host.rsplit(":", 1)[0]
-    host = host.strip("[]")
-    if not host:
-        raise ValueError("empty viewer address")
-    return host
+    parsed = ipaddress.ip_address(host.strip("[]"))
+    if parsed.version == 6 and parsed.ipv4_mapped:
+        parsed = parsed.ipv4_mapped
+    if parsed.version == 4:
+        return str(parsed)
+    return str(ipaddress.ip_network(f"{parsed}/64", strict=False))
 
 
-def answer(event, now):
+def answer(event, now, deadline):
     """Returns (status code, body, refused_by). Raises for anything that should answer 503."""
     if not route_matches(event):
         return 404, NOT_FOUND, None
@@ -110,10 +127,12 @@ def answer(event, now):
     visitor = visitor_address(event)
     per_day = daily_limit()
     loaded = resources()
+    if deadline - time.monotonic() < MIN_SECONDS_BEFORE_COUNT:
+        raise TimeoutError("too little time left")
     scope = limits.take(loaded.table, visitor, now, loaded.salt, per_day=per_day)
     if scope:
         return 429, {"status": "limited", "scope": scope}, scope
-    result = service.ask(question, loaded.index, make_client(loaded.key, now))
+    result = service.ask(question, loaded.index, make_client(loaded.key, now, deadline))
     return 200, result, "documents" if result.get("status") == "refused" else None
 
 
@@ -131,7 +150,7 @@ def log_line(status, started, refused_by, error=None):
 def handler(event, context):
     started = time.monotonic()
     try:
-        status, body, refused_by = answer(event, datetime.now(timezone.utc))
+        status, body, refused_by = answer(event, datetime.now(timezone.utc), deadline_for(started, context))
         error = None
     except Exception as failure:
         status, body, refused_by, error = 503, UNAVAILABLE, "unavailable", type(failure).__name__

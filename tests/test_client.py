@@ -52,7 +52,7 @@ def test_client_uses_given_timeout_and_attempts(tmp_path, monkeypatch):
     monkeypatch.setattr(openai_client, "post_json", fake_post)
     client = OpenAIClient(Ledger(tmp_path / "s.json"), key="test-key", timeout=12, attempts=2)
     client.embed(["x"])
-    assert seen == [{"timeout": 12, "attempts": 2}]
+    assert seen == [{"timeout": 12, "attempts": 2, "deadline": None}]
 
 
 @pytest.mark.parametrize("call", ["embed", "chat"])
@@ -69,3 +69,68 @@ def test_request_timeout_and_retry_count_reach_the_network_call(tmp_path, monkey
     with pytest.raises(ApiError):
         client.embed(["x"]) if call == "embed" else client.chat([{"role": "user", "content": "hello"}])
     assert seen == [6, 6]
+
+
+class Clock:
+    """A clock the fake network and fake sleep move forward."""
+
+    def __init__(self):
+        self.now = 100.0
+        self.timeouts = []
+
+    def monotonic(self):
+        return self.now
+
+    def sleep(self, seconds):
+        self.now += seconds
+
+    def urlopen(self, request, timeout):
+        self.timeouts.append(timeout)
+        self.now += timeout
+        raise TimeoutError()
+
+
+@pytest.fixture
+def clock(monkeypatch):
+    fake = Clock()
+    monkeypatch.setattr(openai_client, "time", fake)
+    monkeypatch.setattr(openai_client.urllib.request, "urlopen", fake.urlopen)
+    return fake
+
+
+def ask_model(client, call):
+    if call == "embed":
+        return client.embed(["x"])
+    return client.chat([{"role": "user", "content": "hello"}])
+
+
+@pytest.mark.parametrize("call", ["embed", "chat"])
+def test_an_attempt_is_cut_to_the_time_left(tmp_path, clock, call):
+    client = OpenAIClient(Ledger(tmp_path / "s.json"), key="test-key", timeout=6, attempts=1, deadline=103.5)
+    with pytest.raises(ApiError):
+        ask_model(client, call)
+    assert clock.timeouts == [3.5]
+
+
+@pytest.mark.parametrize("call", ["embed", "chat"])
+def test_no_request_is_sent_when_under_a_second_is_left(tmp_path, clock, call):
+    client = OpenAIClient(Ledger(tmp_path / "s.json"), key="test-key", timeout=6, attempts=2, deadline=100.5)
+    with pytest.raises(ApiError):
+        ask_model(client, call)
+    assert clock.timeouts == []
+
+
+@pytest.mark.parametrize("call", ["embed", "chat"])
+def test_no_retry_is_sent_when_the_first_attempt_used_the_time(tmp_path, clock, call):
+    client = OpenAIClient(Ledger(tmp_path / "s.json"), key="test-key", timeout=6, attempts=2, deadline=107.5)
+    with pytest.raises(ApiError):
+        ask_model(client, call)
+    assert clock.timeouts == [6]
+
+
+@pytest.mark.parametrize("call", ["embed", "chat"])
+def test_with_no_deadline_both_attempts_use_the_full_timeout(tmp_path, clock, call):
+    client = OpenAIClient(Ledger(tmp_path / "s.json"), key="test-key", timeout=6, attempts=2)
+    with pytest.raises(ApiError):
+        ask_model(client, call)
+    assert clock.timeouts == [6, 6]

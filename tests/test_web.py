@@ -1,8 +1,11 @@
 import base64
 import json
+import time
 import types
+from datetime import datetime, timezone
 
 import boto3
+import numpy as np
 import pytest
 from moto import mock_aws
 
@@ -15,6 +18,7 @@ from tests.conftest import FakeClient
 
 QUESTION = "Can my landlord keep my whole security deposit?"
 ADDRESS = "203.0.113.7:51234"
+UNAVAILABLE = {"status": "error", "code": "unavailable"}
 ANSWERED = {"status": "answered", "answer": "Yes.", "sources": [], "notice": "x"}
 
 
@@ -38,6 +42,7 @@ class Setup:
         self.taken = []
         self.asked = []
         self.outcome = None
+        self.deadlines = []
 
 
 @pytest.fixture
@@ -46,7 +51,7 @@ def setup(monkeypatch, tmp_path):
     resources = types.SimpleNamespace(index=StubIndex(), salt="salt", key="key", table=CountingTable())
     monkeypatch.setattr(web, "cached", {})
     monkeypatch.setattr(web, "build_resources", lambda: resources)
-    monkeypatch.setattr(web, "make_client", lambda key, now: state.client)
+    monkeypatch.setattr(web, "make_client", lambda key, now, deadline: state.deadlines.append(deadline) or state.client)
     monkeypatch.setenv("DAILY_LIMIT", "200")
 
     def fake_take(table, visitor, now, salt, **options):
@@ -150,8 +155,8 @@ def test_missing_visitor_address_is_503_before_any_count(setup):
 
 @pytest.mark.parametrize("address, expected", [
     ("203.0.113.7:51234", "203.0.113.7"),
-    ("2001:db8:85a3::8a2e:370:7334:51234", "2001:db8:85a3::8a2e:370:7334"),
-    ("[2001:db8::1]:51234", "2001:db8::1"),
+    ("2001:db8:85a3::8a2e:370:7334:51234", "2001:db8:85a3::/64"),
+    ("[2001:db8::1]:51234", "2001:db8::/64"),
     ("203.0.113.7", "203.0.113.7"),
 ])
 def test_the_port_is_dropped_from_the_visitor_address(setup, address, expected):
@@ -159,7 +164,7 @@ def test_the_port_is_dropped_from_the_visitor_address(setup, address, expected):
     assert setup.taken == [expected]
 
 
-@pytest.mark.parametrize("address", ["", "  ", ":5"])
+@pytest.mark.parametrize("address", ["", "  ", ":5", "not an address:5", "1.2.3.4:1, 203.0.113.7:5", "203.0.113.999:5"])
 def test_an_empty_visitor_address_is_503(setup, address):
     status, _, _ = call(event(address=address))
     assert status == 503 and setup.taken == []
@@ -259,3 +264,126 @@ def test_the_log_names_who_refused_and_the_error_class_only(setup, monkeypatch, 
     lines = [json.loads(line) for line in out.splitlines()]
     assert lines[0]["refused_by"] == "day" and lines[1]["error"] == "ApiError"
     assert "secret detail" not in out
+
+
+def test_the_aws_clients_cannot_retry_past_two_attempts_or_wait_long():
+    assert web.AWS_CONFIG.connect_timeout == 1 and web.AWS_CONFIG.read_timeout == 2
+    assert web.AWS_CONFIG.retries == {"total_max_attempts": 2}
+
+
+class Context:
+    def __init__(self, milliseconds):
+        self.milliseconds = milliseconds
+
+    def get_remaining_time_in_millis(self):
+        return self.milliseconds
+
+
+def deadline_left(setup):
+    return setup.deadlines[-1] - time.monotonic()
+
+
+def test_without_a_context_the_deadline_is_28_seconds_out(setup):
+    call(event())
+    assert 27 < deadline_left(setup) <= 28
+
+
+@pytest.mark.parametrize("milliseconds, low, high", [(100000, 27, 28), (20000, 17, 18)])
+def test_the_deadline_is_the_smaller_of_30_seconds_and_the_time_left_minus_two(setup, milliseconds, low, high):
+    web.handler(event(), Context(milliseconds))
+    assert low < deadline_left(setup) <= high
+
+
+def test_under_ten_seconds_left_is_503_with_no_count_and_no_model_call(setup):
+    response = web.handler(event(), Context(11000))
+    assert response["statusCode"] == 503 and json.loads(response["body"]) == UNAVAILABLE
+    assert setup.taken == [] and setup.asked == [] and setup.client.chat_calls == 0
+
+
+def test_ten_seconds_left_still_counts_and_answers(setup):
+    assert web.handler(event(), Context(12500))["statusCode"] == 200
+
+
+def test_addresses_in_one_slash_64_are_one_visitor(setup):
+    call(event(address="2001:db8:1:2:aaaa::1:5000"))
+    call(event(address="2001:db8:1:2:bbbb::9:6000"))
+    call(event(address="2001:db8:1:3::1:5000"))
+    assert setup.taken[0] == setup.taken[1] == "2001:db8:1:2::/64"
+    assert setup.taken[2] == "2001:db8:1:3::/64"
+
+
+def test_an_ipv4_mapped_address_is_the_plain_ipv4_visitor(setup):
+    call(event(address="::ffff:203.0.113.7:5000"))
+    call(event(address="203.0.113.7:6000"))
+    assert setup.taken == ["203.0.113.7", "203.0.113.7"]
+
+
+def test_a_forwarded_list_of_addresses_is_503_with_no_count(setup):
+    status, body, _ = call(event(address="1.2.3.4:1, 203.0.113.7:5"))
+    assert (status, body) == (503, UNAVAILABLE)
+    assert setup.taken == [] and setup.asked == [] and setup.client.chat_calls == 0
+
+
+class Aws:
+    """Parameter Store and a counter table in moto, with the index load stubbed."""
+
+    def __init__(self, monkeypatch):
+        monkeypatch.setenv("AWS_DEFAULT_REGION", "us-east-1")
+        monkeypatch.setenv("OPENAI_KEY_PARAM", "/housing/openai-key")
+        monkeypatch.setenv("SALT_PARAM", "/housing/salt")
+        monkeypatch.setenv("TABLE", "housing-limits")
+        monkeypatch.setenv("DAILY_LIMIT", "200")
+        self.loads = 0
+        self.vectors = np.zeros((1, 2))
+        monkeypatch.setattr(web, "cached", {})
+        monkeypatch.setattr(web, "load_index", self.load_index)
+
+    def load_index(self, chunk_words):
+        self.loads += 1
+        assert chunk_words == 0
+        return types.SimpleNamespace(vectors=self.vectors)
+
+    def create(self):
+        ssm = boto3.client("ssm")
+        ssm.put_parameter(Name="/housing/openai-key", Value="sk-test-value", Type="SecureString")
+        ssm.put_parameter(Name="/housing/salt", Value="salt-value", Type="SecureString")
+        self.table = boto3.resource("dynamodb").create_table(
+            TableName="housing-limits", BillingMode="PAY_PER_REQUEST",
+            KeySchema=[{"AttributeName": "pk", "KeyType": "HASH"}],
+            AttributeDefinitions=[{"AttributeName": "pk", "AttributeType": "S"}])
+
+
+@pytest.fixture
+def aws(monkeypatch):
+    state = Aws(monkeypatch)
+    with mock_aws():
+        state.create()
+        yield state
+
+
+def test_resources_come_from_the_named_parameters_decrypted_and_the_named_table(aws):
+    loaded = web.build_resources()
+    assert loaded.key == "sk-test-value" and loaded.salt == "salt-value"
+    assert loaded.table.name == "housing-limits"
+    assert loaded.index.vectors is aws.vectors
+
+
+def test_an_index_without_vectors_is_503_with_no_count_and_the_next_request_tries_again(aws, monkeypatch):
+    aws.vectors = None
+    monkeypatch.setattr(web, "make_client", lambda *args: pytest.fail("model must not be reached"))
+    for _ in range(2):
+        status, body, _ = call(event())
+        assert (status, body) == (503, UNAVAILABLE)
+    assert aws.loads == 2 and web.cached == {}
+    assert aws.table.scan()["Items"] == []
+
+
+def test_the_client_has_the_agreed_timeout_attempts_deadline_and_a_ledger_per_new_york_day(monkeypatch, tmp_path):
+    monkeypatch.setattr(web, "LEDGER_DIR", tmp_path)
+    deadline = time.monotonic() + 20
+    late = datetime(2026, 12, 20, 4, 59, tzinfo=timezone.utc)
+    early = datetime(2026, 12, 20, 5, 1, tzinfo=timezone.utc)
+    client = web.make_client("sk-test-value", late, deadline)
+    assert (client.timeout, client.attempts, client.deadline, client.key) == (6, 2, deadline, "sk-test-value")
+    assert client.ledger.path == tmp_path / "spend-2026-12-19.json"
+    assert web.make_client("sk-test-value", early, deadline).ledger.path == tmp_path / "spend-2026-12-20.json"

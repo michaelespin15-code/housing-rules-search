@@ -10,6 +10,7 @@ BASE_URL = "https://api.openai.com/v1"
 EMBEDDING_MODEL = "text-embedding-3-small"
 CHAT_MODEL = "gpt-4o-mini"
 EMBED_BATCH = 64
+MIN_SECONDS_LEFT = 1
 
 
 class ApiError(Exception):
@@ -23,15 +24,21 @@ def api_key_from_environment():
     return key
 
 
-def post_json(path, body, key, attempts=3, timeout=60):
+def post_json(path, body, key, attempts=3, timeout=60, deadline=None):
     request = urllib.request.Request(
         BASE_URL + path,
         data=json.dumps(body).encode(),
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
     )
     for attempt in range(attempts):
+        attempt_timeout = timeout
+        if deadline is not None:
+            left = deadline - time.monotonic()
+            if left < MIN_SECONDS_LEFT:
+                raise ApiError(f"out of time before {path}")
+            attempt_timeout = min(timeout, left)
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
+            with urllib.request.urlopen(request, timeout=attempt_timeout) as response:
                 return json.loads(response.read())
         except urllib.error.HTTPError as error:
             if error.code in (429, 500, 502, 503) and attempt < attempts - 1:
@@ -46,14 +53,15 @@ def post_json(path, body, key, attempts=3, timeout=60):
 
 
 class OpenAIClient:
-    def __init__(self, ledger=None, key=None, timeout=60, attempts=3):
+    def __init__(self, ledger=None, key=None, timeout=60, attempts=3, deadline=None):
         self.key = key or api_key_from_environment()
         self.ledger = ledger or Ledger()
         self.timeout = timeout
         self.attempts = attempts
+        self.deadline = deadline
 
     def post(self, path, body):
-        return post_json(path, body, self.key, attempts=self.attempts, timeout=self.timeout)
+        return post_json(path, body, self.key, attempts=self.attempts, timeout=self.timeout, deadline=self.deadline)
 
     def embed(self, texts):
         vectors = []
