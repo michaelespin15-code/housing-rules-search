@@ -49,7 +49,7 @@ describe('before anything is asked', () => {
     const { ask } = openApp()
     expect(screen.getByRole('heading', { level: 2, name: LATE })).toBeInTheDocument()
     expect(screen.getByText('Saved answer from the test run')).toBeInTheDocument()
-    expect(screen.getByRole('blockquote')).toHaveTextContent('The most your landlord can charge as a late fee is $50 or 5% of your monthly rent, whichever is less.')
+    expect(screen.getByRole('blockquote')).toHaveTextContent('“The most your landlord can charge as a late fee is $50 or 5% of your monthly rent, whichever is less”')
     expect(screen.getByLabelText('Your question')).toHaveValue('')
     expect(ask).not.toHaveBeenCalled()
   })

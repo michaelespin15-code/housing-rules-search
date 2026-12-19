@@ -13,6 +13,8 @@ from tests.conftest import FakeClient
 HEAT_QUOTE = "apartments must be at least 68 degrees"
 DEPOSIT_QUOTE = "The owner must return the deposit within 14 days after the tenant moves out"
 ITEMIZED_QUOTE = "give an itemized list of any deductions"
+HEAT_WORDS = HEAT_QUOTE + "."
+ITEMIZED_WORDS = ITEMIZED_QUOTE + "."
 QUESTION = "heat and security deposit rules"
 
 
@@ -37,7 +39,7 @@ def test_each_source_carries_its_own_quote(pages, fake_sources):
     raw = reply(index, [("guide-a", 2, DEPOSIT_QUOTE), ("guide-a", 1, HEAT_QUOTE)])
     result = ask(QUESTION, index, FakeClient([raw]), fake_sources)
     assert result["status"] == "answered"
-    assert [(s["page"], s["quote"]) for s in result["sources"]] == [(2, DEPOSIT_QUOTE), (1, HEAT_QUOTE)]
+    assert [(s["page"], s["quote"]) for s in result["sources"]] == [(2, DEPOSIT_QUOTE), (1, HEAT_WORDS)]
     assert result["sources"][0] == {"title": "Guide A", "publisher": "Test Agency", "edition": "2020",
                                     "page": 2, "url": "https://example.test/a.pdf#page=2", "quote": DEPOSIT_QUOTE}
     assert "not legal advice" in result["notice"].lower()
@@ -47,7 +49,7 @@ def test_two_quotes_on_one_page_stay_two_sources(pages, fake_sources):
     index = build_index(pages)
     raw = reply(index, [("guide-a", 2, DEPOSIT_QUOTE), ("guide-a", 2, ITEMIZED_QUOTE)])
     result = ask(QUESTION, index, FakeClient([raw]), fake_sources)
-    assert [s["quote"] for s in result["sources"]] == [DEPOSIT_QUOTE, ITEMIZED_QUOTE]
+    assert [s["quote"] for s in result["sources"]] == [DEPOSIT_QUOTE, ITEMIZED_WORDS]
     assert [s["page"] for s in result["sources"]] == [2, 2]
 
 

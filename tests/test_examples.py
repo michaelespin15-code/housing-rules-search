@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from housing_search import NOT_LEGAL_ADVICE
-from housing_search.answer import REFUSAL
+from housing_search.answer import REFUSAL, squash
 from housing_search.evalrun import load_results
 from housing_search.examples import EXAMPLE_IDS, build_examples
 from housing_search.sources import load_sources
@@ -120,20 +120,27 @@ def test_a_missing_example_fails_loudly():
         build(results)
 
 
+def test_a_quote_is_shown_in_the_documents_own_characters():
+    results = results_with()
+    results["answers"][0]["quotes"] = ["a late fee may not be more than 50 or 5 of the rent"]
+    quote = build(results)["examples"][0]["sources"][0]["quote"]
+    assert quote == "A late fee may not be more than $50 or 5% of the rent."
+
+
 def test_a_quote_matches_a_page_that_differs_only_in_spacing_and_marks():
     results = results_with()
     results["answers"][0]["quotes"] = ["a late fee may not be more than 50 or 5 of the rent"]
     assert build(results)["examples"][0]["sources"][0]["page"] == 3
 
 
-def test_the_committed_file_holds_each_quote_exactly_as_the_saved_run_has_it():
+def test_the_committed_file_holds_the_saved_runs_quotes_in_the_same_letters_and_digits():
     committed = json.loads((Path(__file__).parent.parent / "web" / "src" / "examples.json").read_text())
     saved = {row["id"]: row for row in load_results()["answers"] if row["run"] == 1 and row["method"] == "vector"}
     assert [example["id"] for example in committed["examples"]] == list(EXAMPLE_IDS)
     for example in committed["examples"]:
         row = saved[example["id"]]
         assert example["saved"] is True
-        assert [source["quote"] for source in example.get("sources", [])] == row.get("quotes", [])
+        assert [squash(source["quote"]) for source in example.get("sources", [])] == [squash(quote) for quote in row.get("quotes", [])]
         assert example.get("answer") == row.get("answer")
         assert {source["page"] for source in example.get("sources", [])} <= {citation["page"] for citation in row["cited"]}
 

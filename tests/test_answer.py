@@ -1,6 +1,6 @@
 import json
 
-from housing_search.answer import REFUSAL, answer_question, check_citations, squash
+from housing_search.answer import REFUSAL, answer_question, check_citations, document_words, squash
 from housing_search.ingest import build_chunks
 from tests.conftest import FakeClient
 
@@ -91,3 +91,64 @@ def test_answered_result_lists_each_citation_with_its_page_in_the_models_order(p
     assert result["citations"] == [{"doc": "guide-a", "page": 2, "quote": QUOTE},
                                    {"doc": "guide-a", "page": 1, "quote": "When the outside temperature falls below 55 degrees"}]
     assert result["cited"] == [{"doc": "guide-a", "page": 2}, {"doc": "guide-a", "page": 1}]
+
+
+LATE_PAGE = "Rent is due on the first. The most your landlord can charge as a late fee is $50 or 5% of your monthly rent, whichever is less, unless the lease says otherwise. If the landlord refuses to take rent you may pay by check."
+
+
+def test_document_words_restores_the_documents_capital():
+    assert document_words("a late fee is $50 or 5% of your monthly rent", LATE_PAGE) == "a late fee is $50 or 5% of your monthly rent"
+    assert document_words("the most your landlord can charge as a late fee", LATE_PAGE) == "The most your landlord can charge as a late fee"
+
+
+def test_document_words_uses_the_documents_quote_marks():
+    page = "The tenant\u2019s deposit is \u201cheld in trust\u201d by the owner until the lease ends."
+    assert document_words("The tenant's deposit is \"held in trust\" by the owner", page) == "The tenant\u2019s deposit is \u201cheld in trust\u201d by the owner"
+
+
+def test_document_words_adds_no_period_where_the_sentence_goes_on():
+    quote = "The most your landlord can charge as a late fee is $50 or 5% of your monthly rent, whichever is less."
+    assert document_words(quote, LATE_PAGE) == "The most your landlord can charge as a late fee is $50 or 5% of your monthly rent, whichever is less"
+
+
+def test_document_words_keeps_the_period_where_the_document_has_one():
+    assert document_words("Rent is due on the first", LATE_PAGE) == "Rent is due on the first."
+    assert document_words("Rent is due on the first.", LATE_PAGE) == "Rent is due on the first."
+
+
+def test_document_words_keeps_a_question_mark_and_an_exclamation_mark():
+    page = "Can the owner enter? Yes! Only with notice."
+    assert document_words("Can the owner enter", page) == "Can the owner enter?"
+    assert document_words("Yes", page) == "Yes!"
+
+
+def test_document_words_brings_back_a_dropped_dollar_sign_and_percent_sign():
+    assert document_words("50 or 5 of your monthly rent", LATE_PAGE) == "$50 or 5% of your monthly rent"
+
+
+def test_document_words_brings_back_a_degree_sign():
+    page = "Heat must reach 68\u00b0 at night. Then 68\u00b0F by day."
+    assert document_words("Heat must reach 68", page) == "Heat must reach 68\u00b0"
+    assert document_words("Then 68", page) == "Then 68\u00b0"
+
+
+def test_document_words_returns_the_quote_as_given_when_only_whitespace_differs():
+    page = "Theownermustreturnthedeposit within14days after the move."
+    quote = "The owner must return the deposit within 14 days"
+    assert document_words(quote, page) == quote
+
+
+def test_document_words_makes_a_line_break_inside_the_passage_one_space():
+    page = "The owner must return\nthe deposit\n  within 14 days after the tenant moves out."
+    assert document_words("the owner must return the deposit within 14 days", page) == "The owner must return the deposit within 14 days"
+
+
+def test_document_words_returns_the_quote_when_the_page_does_not_hold_it():
+    assert document_words("Words found nowhere on the page", LATE_PAGE) == "Words found nowhere on the page"
+
+
+def test_a_citation_carries_the_documents_own_characters_but_the_saved_quotes_are_untouched(pages, fake_sources):
+    quote = "the owner must return the deposit within 14 days after the tenant moves out"
+    result = answer_question("deposit?", hits_for(pages), FakeClient([reply(citations=[{"passage": "P2", "quote": quote}])]), fake_sources)
+    assert result["citations"][0]["quote"] == "The owner must return the deposit within 14 days after the tenant moves out"
+    assert result["quotes"] == [quote]

@@ -39,6 +39,24 @@ def squash(text):
     return re.sub(r"[^a-z0-9]", "", text.lower())
 
 
+def document_words(quote, page_text):
+    """The page's own characters for a quote the check matched by letters and digits only."""
+    wanted = squash(quote)
+    kept = [(position, char) for position, char in enumerate(page_text.lower()) if squash(char)]
+    found = "".join(char for _, char in kept).find(wanted) if wanted else -1
+    if found < 0:
+        return quote
+    first, last = kept[found][0], kept[found + len(wanted) - 1][0]
+    if first > 0 and page_text[first - 1] == "$":
+        first -= 1
+    if page_text[last + 1:last + 2] in ("%", "\u00b0"):
+        last += 1
+    if page_text[last + 1:last + 2] in (".", "?", "!"):
+        last += 1
+    words = re.sub(r"\s+", " ", page_text[first:last + 1])
+    return quote if re.sub(r"\s", "", words) == re.sub(r"\s", "", quote) else words
+
+
 def parse_reply(raw):
     try:
         data = json.loads(raw)
@@ -86,6 +104,6 @@ def answer_question(question, hits, client, sources=None, temperature=0.3):
     text = data["answer"].strip() + "\n" + "\n".join(f"Source: {line}" for line in lines) + "\n" + NOT_LEGAL_ADVICE
     return {"answered": True, "text": text, "answer_only": data["answer"].strip(),
             "quotes": [citation["quote"] for citation in data["citations"]],
-            "citations": [{"doc": hit["doc"], "page": hit["page"], "quote": citation["quote"]}
+            "citations": [{"doc": hit["doc"], "page": hit["page"], "quote": document_words(citation["quote"], hit["text"])}
                           for hit, citation in zip(cited, data["citations"])],
             "cited": [{"doc": hit["doc"], "page": hit["page"]} for hit in unique]}

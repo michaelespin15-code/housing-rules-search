@@ -1,7 +1,7 @@
 import json
 
 from housing_search import NOT_LEGAL_ADVICE
-from housing_search.answer import REFUSAL, squash
+from housing_search.answer import REFUSAL, document_words, squash
 from housing_search.evalrun import load_results
 from housing_search.ingest import load_pages
 from housing_search.paths import ROOT
@@ -37,7 +37,8 @@ def example_for(name, row, question, pages_by_key, sources):
     entries = []
     for quote in row["quotes"]:
         citation = page_for_quote(name, quote, row["cited"], pages_by_key)
-        entries.append(source_entry({**citation, "quote": quote}, sources))
+        words = document_words(quote, pages_by_key[(citation["doc"], citation["page"])])
+        entries.append(source_entry({**citation, "quote": words}, sources))
     return {**base, "status": "answered", "answer": row["answer"], "sources": entries, "notice": NOT_LEGAL_ADVICE}
 
 
