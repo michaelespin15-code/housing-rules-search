@@ -1,8 +1,6 @@
 import json
 import re
 
-from pypdf import PdfReader
-
 from housing_search.paths import PAGES_FILE, PDF_DIR
 from housing_search.sources import load_sources
 
@@ -15,6 +13,7 @@ def clean_page_text(raw):
 
 
 def read_pages(pdf_path):
+    from pypdf import PdfReader
     reader = PdfReader(str(pdf_path))
     return [clean_page_text(page.extract_text() or "") for page in reader.pages]
 

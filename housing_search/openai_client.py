@@ -23,7 +23,7 @@ def api_key_from_environment():
     return key
 
 
-def post_json(path, body, key, attempts=3):
+def post_json(path, body, key, attempts=3, timeout=60):
     request = urllib.request.Request(
         BASE_URL + path,
         data=json.dumps(body).encode(),
@@ -31,7 +31,7 @@ def post_json(path, body, key, attempts=3):
     )
     for attempt in range(attempts):
         try:
-            with urllib.request.urlopen(request, timeout=60) as response:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
                 return json.loads(response.read())
         except urllib.error.HTTPError as error:
             if error.code in (429, 500, 502, 503) and attempt < attempts - 1:
@@ -46,16 +46,21 @@ def post_json(path, body, key, attempts=3):
 
 
 class OpenAIClient:
-    def __init__(self, ledger=None, key=None):
+    def __init__(self, ledger=None, key=None, timeout=60, attempts=3):
         self.key = key or api_key_from_environment()
         self.ledger = ledger or Ledger()
+        self.timeout = timeout
+        self.attempts = attempts
+
+    def post(self, path, body):
+        return post_json(path, body, self.key, attempts=self.attempts, timeout=self.timeout)
 
     def embed(self, texts):
         vectors = []
         for start in range(0, len(texts), EMBED_BATCH):
             batch = texts[start:start + EMBED_BATCH]
             self.ledger.allow(EMBEDDING_MODEL, sum(len(text) for text in batch), 0)
-            reply = post_json("/embeddings", {"model": EMBEDDING_MODEL, "input": batch}, self.key)
+            reply = self.post("/embeddings", {"model": EMBEDDING_MODEL, "input": batch})
             self.ledger.record(EMBEDDING_MODEL, reply["usage"]["prompt_tokens"], 0)
             vectors.extend(item["embedding"] for item in reply["data"])
         return vectors
@@ -64,7 +69,7 @@ class OpenAIClient:
         self.ledger.allow(CHAT_MODEL, sum(len(m["content"]) for m in messages), max_tokens)
         body = {"model": CHAT_MODEL, "messages": messages, "max_tokens": max_tokens,
                 "temperature": temperature, "response_format": {"type": "json_object"}}
-        reply = post_json("/chat/completions", body, self.key)
+        reply = self.post("/chat/completions", body)
         usage = reply["usage"]
         self.ledger.record(CHAT_MODEL, usage["prompt_tokens"], usage["completion_tokens"])
         return reply["choices"][0]["message"]["content"]

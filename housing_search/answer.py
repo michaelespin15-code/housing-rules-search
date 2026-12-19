@@ -86,4 +86,6 @@ def answer_question(question, hits, client, sources=None, temperature=0.3):
     text = data["answer"].strip() + "\n" + "\n".join(f"Source: {line}" for line in lines) + "\n" + NOT_LEGAL_ADVICE
     return {"answered": True, "text": text, "answer_only": data["answer"].strip(),
             "quotes": [citation["quote"] for citation in data["citations"]],
+            "citations": [{"doc": hit["doc"], "page": hit["page"], "quote": citation["quote"]}
+                          for hit, citation in zip(cited, data["citations"])],
             "cited": [{"doc": hit["doc"], "page": hit["page"]} for hit in unique]}

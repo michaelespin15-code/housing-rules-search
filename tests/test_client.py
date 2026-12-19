@@ -33,10 +33,23 @@ def test_missing_key_is_a_plain_error(monkeypatch):
 def test_embeddings_are_batched_and_counted(tmp_path, monkeypatch):
     sizes = []
 
-    def fake_post(path, body, key):
+    def fake_post(path, body, key, **options):
         sizes.append(len(body["input"]))
         return {"data": [{"embedding": [0.0]} for _ in body["input"]], "usage": {"prompt_tokens": 10}}
 
     monkeypatch.setattr(openai_client, "post_json", fake_post)
     client = OpenAIClient(Ledger(tmp_path / "s.json"), key="test-key")
     assert len(client.embed(["x"] * 130)) == 130 and sizes == [64, 64, 2]
+
+
+def test_client_uses_given_timeout_and_attempts(tmp_path, monkeypatch):
+    seen = []
+
+    def fake_post(path, body, key, **options):
+        seen.append(options)
+        return {"data": [{"embedding": [0.0]}], "usage": {"prompt_tokens": 1}}
+
+    monkeypatch.setattr(openai_client, "post_json", fake_post)
+    client = OpenAIClient(Ledger(tmp_path / "s.json"), key="test-key", timeout=12, attempts=2)
+    client.embed(["x"])
+    assert seen == [{"timeout": 12, "attempts": 2}]

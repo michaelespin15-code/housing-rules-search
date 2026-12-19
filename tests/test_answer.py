@@ -82,3 +82,12 @@ def test_a_refusal_says_whether_the_model_or_the_code_check_refused(pages, fake_
     bad_quote = {"supported": True, "answer": "a", "citations": [{"passage": "P1", "quote": "words that are not on that page at all"}]}
     by_check = answer_question("q", hits, FakeClient([json.dumps(bad_quote)]), fake_sources)
     assert (by_model["refused_by"], by_check["refused_by"]) == ("model", "code check")
+
+
+def test_answered_result_lists_each_citation_with_its_page_in_the_models_order(pages, fake_sources):
+    hits = hits_for(pages)
+    two = reply(citations=[{"passage": "P2", "quote": QUOTE}, {"passage": "P1", "quote": "When the outside temperature falls below 55 degrees"}])
+    result = answer_question("q", hits, FakeClient([two]), fake_sources)
+    assert result["citations"] == [{"doc": "guide-a", "page": 2, "quote": QUOTE},
+                                   {"doc": "guide-a", "page": 1, "quote": "When the outside temperature falls below 55 degrees"}]
+    assert result["cited"] == [{"doc": "guide-a", "page": 2}, {"doc": "guide-a", "page": 1}]
