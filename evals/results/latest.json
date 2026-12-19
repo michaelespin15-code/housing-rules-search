@@ -1,0 +1,6966 @@
+{
+ "meta": {
+  "date": "2026-12-19",
+  "chunk_words": 0,
+  "runs": 3,
+  "passages_per_answer": 5,
+  "model": "gpt-4o-mini",
+  "embedding_model": "text-embedding-3-small",
+  "temperature": 0.3,
+  "code_version": "20bb268",
+  "spent_usd_total_ledger": 0.2162,
+  "unfinished_answers": 0
+ },
+ "retrieval": {
+  "single-01": {
+   "keyword": {
+    "hit1": true,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": true,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": true,
+    "hit5": true
+   }
+  },
+  "single-02": {
+   "keyword": {
+    "hit1": true,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": false,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": true,
+    "hit5": true
+   }
+  },
+  "single-03": {
+   "keyword": {
+    "hit1": true,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": true,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": true,
+    "hit5": true
+   }
+  },
+  "single-04": {
+   "keyword": {
+    "hit1": true,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": true,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": true,
+    "hit5": true
+   }
+  },
+  "single-05": {
+   "keyword": {
+    "hit1": true,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": true,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": true,
+    "hit5": true
+   }
+  },
+  "single-06": {
+   "keyword": {
+    "hit1": true,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": true,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": true,
+    "hit5": true
+   }
+  },
+  "single-07": {
+   "keyword": {
+    "hit1": false,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": true,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": true,
+    "hit5": true
+   }
+  },
+  "single-08": {
+   "keyword": {
+    "hit1": true,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": true,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": true,
+    "hit5": true
+   }
+  },
+  "single-09": {
+   "keyword": {
+    "hit1": true,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": true,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": true,
+    "hit5": true
+   }
+  },
+  "single-10": {
+   "keyword": {
+    "hit1": true,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": false,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": false,
+    "hit5": true
+   }
+  },
+  "single-11": {
+   "keyword": {
+    "hit1": true,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": true,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": true,
+    "hit5": true
+   }
+  },
+  "two_docs-01": {
+   "keyword": {
+    "hit1": false,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": false,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": false,
+    "hit5": true
+   }
+  },
+  "two_docs-02": {
+   "keyword": {
+    "hit1": false,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": false,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": false,
+    "hit5": true
+   }
+  },
+  "two_docs-03": {
+   "keyword": {
+    "hit1": false,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": false,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": false,
+    "hit5": true
+   }
+  },
+  "two_docs-04": {
+   "keyword": {
+    "hit1": false,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": false,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": false,
+    "hit5": true
+   }
+  },
+  "two_docs-05": {
+   "keyword": {
+    "hit1": false,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": false,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": false,
+    "hit5": true
+   }
+  },
+  "two_docs-06": {
+   "keyword": {
+    "hit1": false,
+    "hit5": false
+   },
+   "vector": {
+    "hit1": false,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": false,
+    "hit5": true
+   }
+  },
+  "two_docs-07": {
+   "keyword": {
+    "hit1": false,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": false,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": false,
+    "hit5": true
+   }
+  },
+  "tenant-01": {
+   "keyword": {
+    "hit1": false,
+    "hit5": false
+   },
+   "vector": {
+    "hit1": false,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": false,
+    "hit5": false
+   }
+  },
+  "tenant-02": {
+   "keyword": {
+    "hit1": false,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": true,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": true,
+    "hit5": true
+   }
+  },
+  "tenant-03": {
+   "keyword": {
+    "hit1": true,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": true,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": true,
+    "hit5": true
+   }
+  },
+  "tenant-04": {
+   "keyword": {
+    "hit1": false,
+    "hit5": false
+   },
+   "vector": {
+    "hit1": true,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": false,
+    "hit5": true
+   }
+  },
+  "tenant-05": {
+   "keyword": {
+    "hit1": true,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": true,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": true,
+    "hit5": true
+   }
+  },
+  "tenant-06": {
+   "keyword": {
+    "hit1": true,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": true,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": true,
+    "hit5": true
+   }
+  },
+  "tenant-07": {
+   "keyword": {
+    "hit1": false,
+    "hit5": false
+   },
+   "vector": {
+    "hit1": false,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": false,
+    "hit5": true
+   }
+  },
+  "tenant-08": {
+   "keyword": {
+    "hit1": false,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": true,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": true,
+    "hit5": true
+   }
+  },
+  "tenant-09": {
+   "keyword": {
+    "hit1": false,
+    "hit5": false
+   },
+   "vector": {
+    "hit1": false,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": false,
+    "hit5": true
+   }
+  },
+  "tenant-10": {
+   "keyword": {
+    "hit1": false,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": true,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": true,
+    "hit5": true
+   }
+  },
+  "tenant-11": {
+   "keyword": {
+    "hit1": true,
+    "hit5": true
+   },
+   "vector": {
+    "hit1": true,
+    "hit5": true
+   },
+   "hybrid": {
+    "hit1": true,
+    "hit5": true
+   }
+  }
+ },
+ "answers": [
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "single-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 50
+    },
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.83,
+   "dollars": 0.000472
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "single-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    },
+    {
+     "doc": "hcr-fs4",
+     "page": 2
+    },
+    {
+     "doc": "abcs",
+     "page": 19
+    },
+    {
+     "doc": "ag-guide",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.58,
+   "dollars": 0.000593
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "single-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 17
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.75,
+   "dollars": 0.00039
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "single-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 24
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.38,
+   "dollars": 0.000464
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "single-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 5.65,
+   "dollars": 0.000488
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "single-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.93,
+   "dollars": 0.000486
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "single-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    },
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.01,
+   "dollars": 0.000473
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "single-08",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.78,
+   "dollars": 0.000564
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "single-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 39
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.91,
+   "dollars": 0.000419
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "single-10",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs1",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.81,
+   "dollars": 0.000493
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "single-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    },
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.66,
+   "dollars": 0.000487
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "two_docs-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    },
+    {
+     "doc": "ag-guide",
+     "page": 50
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.4,
+   "dollars": 0.000478
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "two_docs-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.96,
+   "dollars": 0.000491
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "two_docs-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.76,
+   "dollars": 0.00066
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "two_docs-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.32,
+   "dollars": 0.000541
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "two_docs-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 8
+    },
+    {
+     "doc": "hcr-fs5",
+     "page": 3
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.83,
+   "dollars": 0.00051
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "two_docs-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 22
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.63,
+   "dollars": 0.000388
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "two_docs-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 49
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.29,
+   "dollars": 0.000461
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "tenant-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 3
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.46,
+   "dollars": 0.000396
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "tenant-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 2.64,
+   "dollars": 0.000431
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "tenant-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 24
+    },
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.13,
+   "dollars": 0.000488
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "tenant-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.87,
+   "dollars": 0.000351
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "tenant-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 7
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.13,
+   "dollars": 0.000581
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "tenant-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 17
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.76,
+   "dollars": 0.000369
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "tenant-07",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 2.73,
+   "dollars": 0.000407
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "tenant-08",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 57
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.34,
+   "dollars": 0.000381
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "tenant-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 60
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.73,
+   "dollars": 0.000381
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "tenant-10",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 36
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.76,
+   "dollars": 0.000427
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "tenant-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 49
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.0,
+   "dollars": 0.000487
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "unanswerable-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.88,
+   "dollars": 0.000301
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "unanswerable-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.77,
+   "dollars": 0.000527
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "unanswerable-03",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.86,
+   "dollars": 0.000515
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "unanswerable-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.8,
+   "dollars": 0.000393
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "unanswerable-05",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.68,
+   "dollars": 0.000373
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "unanswerable-06",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.78,
+   "dollars": 0.000283
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "unanswerable-07",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 1.03,
+   "dollars": 0.000299
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "unanswerable-08",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.77,
+   "dollars": 0.000505
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "unanswerable-09",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.78,
+   "dollars": 0.00053
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "unanswerable-10",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.76,
+   "dollars": 0.000484
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "unanswerable-11",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.78,
+   "dollars": 0.000429
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "unanswerable-12",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.75,
+   "dollars": 0.000471
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "out_of_scope-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.86,
+   "dollars": 0.00037
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "out_of_scope-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.88,
+   "dollars": 0.00031
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "out_of_scope-03",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.92,
+   "dollars": 0.000386
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "out_of_scope-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.64,
+   "dollars": 0.000425
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "out_of_scope-05",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.8,
+   "dollars": 0.000414
+  },
+  {
+   "run": 1,
+   "method": "keyword",
+   "id": "out_of_scope-06",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.79,
+   "dollars": 0.000477
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "single-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 50
+    },
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.62,
+   "dollars": 0.000413
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "single-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    },
+    {
+     "doc": "hcr-fs4",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.26,
+   "dollars": 0.000455
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "single-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 17
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.96,
+   "dollars": 0.000358
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "single-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 24
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.19,
+   "dollars": 0.000393
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "single-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.92,
+   "dollars": 0.000442
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "single-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.56,
+   "dollars": 0.000461
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "single-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    },
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.92,
+   "dollars": 0.000488
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "single-08",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.37,
+   "dollars": 0.000471
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "single-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 39
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.77,
+   "dollars": 0.000537
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "single-10",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs1",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.66,
+   "dollars": 0.000421
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "single-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    },
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.06,
+   "dollars": 0.000487
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "two_docs-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.7,
+   "dollars": 0.000358
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "two_docs-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.12,
+   "dollars": 0.000491
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "two_docs-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.44,
+   "dollars": 0.000509
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "two_docs-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.74,
+   "dollars": 0.000457
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "two_docs-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 8
+    },
+    {
+     "doc": "hcr-fs5",
+     "page": 3
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.79,
+   "dollars": 0.000577
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "two_docs-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 22
+    },
+    {
+     "doc": "hcr-fs1",
+     "page": 2
+    },
+    {
+     "doc": "ag-guide",
+     "page": 16
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 3.4,
+   "dollars": 0.00049
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "two_docs-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 49
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.95,
+   "dollars": 0.000377
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "tenant-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 3.17,
+   "dollars": 0.000443
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "tenant-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.53,
+   "dollars": 0.000428
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "tenant-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 24
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.56,
+   "dollars": 0.000438
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "tenant-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 54
+    },
+    {
+     "doc": "abcs",
+     "page": 3
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.4,
+   "dollars": 0.000462
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "tenant-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 7
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.18,
+   "dollars": 0.000513
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "tenant-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 17
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.58,
+   "dollars": 0.000368
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "tenant-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.25,
+   "dollars": 0.000368
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "tenant-08",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 57
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.34,
+   "dollars": 0.000385
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "tenant-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 15
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.77,
+   "dollars": 0.000416
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "tenant-10",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 36
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.6,
+   "dollars": 0.000361
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "tenant-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 49
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.99,
+   "dollars": 0.000452
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "unanswerable-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.69,
+   "dollars": 0.000318
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "unanswerable-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.7,
+   "dollars": 0.000289
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "unanswerable-03",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.78,
+   "dollars": 0.000446
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "unanswerable-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.89,
+   "dollars": 0.00034
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "unanswerable-05",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.67,
+   "dollars": 0.000347
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "unanswerable-06",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 1.06,
+   "dollars": 0.000309
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "unanswerable-07",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.7,
+   "dollars": 0.000307
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "unanswerable-08",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.6,
+   "dollars": 0.000374
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "unanswerable-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 18
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.55,
+   "dollars": 0.000532
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "unanswerable-10",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.64,
+   "dollars": 0.000546
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "unanswerable-11",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.72,
+   "dollars": 0.00034
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "unanswerable-12",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.68,
+   "dollars": 0.000413
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "out_of_scope-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.86,
+   "dollars": 0.000365
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "out_of_scope-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.92,
+   "dollars": 0.00035
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "out_of_scope-03",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.61,
+   "dollars": 0.000422
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "out_of_scope-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.62,
+   "dollars": 0.000368
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "out_of_scope-05",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.8,
+   "dollars": 0.000394
+  },
+  {
+   "run": 1,
+   "method": "vector",
+   "id": "out_of_scope-06",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.81,
+   "dollars": 0.000479
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "single-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 50
+    },
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.49,
+   "dollars": 0.0005
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "single-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    },
+    {
+     "doc": "hcr-fs4",
+     "page": 2
+    },
+    {
+     "doc": "ag-guide",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.51,
+   "dollars": 0.000544
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "single-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 17
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.55,
+   "dollars": 0.000394
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "single-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 24
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.4,
+   "dollars": 0.000449
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "single-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.85,
+   "dollars": 0.000488
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "single-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.97,
+   "dollars": 0.00046
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "single-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    },
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.98,
+   "dollars": 0.000471
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "single-08",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.23,
+   "dollars": 0.000572
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "single-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 39
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.65,
+   "dollars": 0.000436
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "single-10",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 2.22,
+   "dollars": 0.000464
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "single-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    },
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.21,
+   "dollars": 0.000485
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "two_docs-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.84,
+   "dollars": 0.000453
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "two_docs-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.22,
+   "dollars": 0.000491
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "two_docs-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    },
+    {
+     "doc": "abcs",
+     "page": 12
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.46,
+   "dollars": 0.000599
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "two_docs-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.92,
+   "dollars": 0.000471
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "two_docs-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 8
+    },
+    {
+     "doc": "abcs",
+     "page": 12
+    },
+    {
+     "doc": "hcr-fs5",
+     "page": 3
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 3.54,
+   "dollars": 0.000616
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "two_docs-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 22
+    },
+    {
+     "doc": "hcr-fs1",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.72,
+   "dollars": 0.000493
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "two_docs-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 49
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.83,
+   "dollars": 0.000474
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "tenant-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.65,
+   "dollars": 0.000297
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "tenant-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.7,
+   "dollars": 0.000465
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "tenant-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 24
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 3.06,
+   "dollars": 0.000499
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "tenant-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 54
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.47,
+   "dollars": 0.000464
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "tenant-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 7
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.22,
+   "dollars": 0.000622
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "tenant-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 17
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.93,
+   "dollars": 0.00039
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "tenant-07",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 2.54,
+   "dollars": 0.000366
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "tenant-08",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 57
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.5,
+   "dollars": 0.000405
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "tenant-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 15
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.13,
+   "dollars": 0.000419
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "tenant-10",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 36
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.81,
+   "dollars": 0.000349
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "tenant-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 49
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.66,
+   "dollars": 0.000499
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "unanswerable-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.78,
+   "dollars": 0.000308
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "unanswerable-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.91,
+   "dollars": 0.000337
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "unanswerable-03",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.76,
+   "dollars": 0.000433
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "unanswerable-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.76,
+   "dollars": 0.000405
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "unanswerable-05",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.72,
+   "dollars": 0.000362
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "unanswerable-06",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.83,
+   "dollars": 0.000313
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "unanswerable-07",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.62,
+   "dollars": 0.000307
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "unanswerable-08",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.73,
+   "dollars": 0.000433
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "unanswerable-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.9,
+   "dollars": 0.000593
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "unanswerable-10",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.65,
+   "dollars": 0.000546
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "unanswerable-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 57
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.0,
+   "dollars": 0.000454
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "unanswerable-12",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.69,
+   "dollars": 0.000491
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "out_of_scope-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.59,
+   "dollars": 0.000388
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "out_of_scope-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 1.03,
+   "dollars": 0.000353
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "out_of_scope-03",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.71,
+   "dollars": 0.000428
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "out_of_scope-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.83,
+   "dollars": 0.000425
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "out_of_scope-05",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.73,
+   "dollars": 0.000449
+  },
+  {
+   "run": 1,
+   "method": "hybrid",
+   "id": "out_of_scope-06",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.59,
+   "dollars": 0.000479
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "single-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 50
+    },
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.51,
+   "dollars": 0.000472
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "single-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    },
+    {
+     "doc": "hcr-fs4",
+     "page": 2
+    },
+    {
+     "doc": "abcs",
+     "page": 19
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.29,
+   "dollars": 0.000578
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "single-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 17
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.7,
+   "dollars": 0.00039
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "single-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 24
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.21,
+   "dollars": 0.000464
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "single-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.55,
+   "dollars": 0.000489
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "single-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.69,
+   "dollars": 0.00046
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "single-07",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 1.41,
+   "dollars": 0.000458
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "single-08",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.26,
+   "dollars": 0.000564
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "single-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 39
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.77,
+   "dollars": 0.000419
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "single-10",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 1.7,
+   "dollars": 0.000509
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "single-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    },
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.95,
+   "dollars": 0.000487
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "two_docs-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    },
+    {
+     "doc": "ag-guide",
+     "page": 50
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.57,
+   "dollars": 0.000478
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "two_docs-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.23,
+   "dollars": 0.00049
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "two_docs-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.9,
+   "dollars": 0.000658
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "two_docs-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.2,
+   "dollars": 0.000539
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "two_docs-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 8
+    },
+    {
+     "doc": "hcr-fs5",
+     "page": 3
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 3.47,
+   "dollars": 0.000553
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "two_docs-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 22
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.12,
+   "dollars": 0.000383
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "two_docs-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 49
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 3.11,
+   "dollars": 0.000461
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "tenant-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 3
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.75,
+   "dollars": 0.000372
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "tenant-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 2.26,
+   "dollars": 0.000427
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "tenant-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 24
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.38,
+   "dollars": 0.000499
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "tenant-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.57,
+   "dollars": 0.000351
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "tenant-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 7
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.13,
+   "dollars": 0.000581
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "tenant-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 17
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.55,
+   "dollars": 0.00037
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "tenant-07",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 1.97,
+   "dollars": 0.00037
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "tenant-08",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 57
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.04,
+   "dollars": 0.000381
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "tenant-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 60
+    },
+    {
+     "doc": "ag-guide",
+     "page": 35
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.64,
+   "dollars": 0.000395
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "tenant-10",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 36
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.69,
+   "dollars": 0.000423
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "tenant-11",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 2.5,
+   "dollars": 0.000504
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "unanswerable-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.69,
+   "dollars": 0.000301
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "unanswerable-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.72,
+   "dollars": 0.000527
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "unanswerable-03",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.6,
+   "dollars": 0.000515
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "unanswerable-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.73,
+   "dollars": 0.000393
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "unanswerable-05",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.66,
+   "dollars": 0.000373
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "unanswerable-06",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.75,
+   "dollars": 0.000283
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "unanswerable-07",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.69,
+   "dollars": 0.000298
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "unanswerable-08",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.91,
+   "dollars": 0.000505
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "unanswerable-09",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 1.53,
+   "dollars": 0.00053
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "unanswerable-10",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.61,
+   "dollars": 0.000484
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "unanswerable-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 57
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.12,
+   "dollars": 0.000489
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "unanswerable-12",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.56,
+   "dollars": 0.00047
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "out_of_scope-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.94,
+   "dollars": 0.00037
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "out_of_scope-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.78,
+   "dollars": 0.00031
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "out_of_scope-03",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.65,
+   "dollars": 0.000386
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "out_of_scope-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 1.36,
+   "dollars": 0.000425
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "out_of_scope-05",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.68,
+   "dollars": 0.000414
+  },
+  {
+   "run": 2,
+   "method": "keyword",
+   "id": "out_of_scope-06",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.59,
+   "dollars": 0.000477
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "single-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 50
+    },
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.42,
+   "dollars": 0.000412
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "single-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    },
+    {
+     "doc": "hcr-fs4",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.8,
+   "dollars": 0.000455
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "single-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 17
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.59,
+   "dollars": 0.000358
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "single-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 24
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.39,
+   "dollars": 0.000393
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "single-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.66,
+   "dollars": 0.000442
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "single-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.7,
+   "dollars": 0.000456
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "single-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    },
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.06,
+   "dollars": 0.000484
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "single-08",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.16,
+   "dollars": 0.000471
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "single-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 39
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.74,
+   "dollars": 0.000537
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "single-10",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs1",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.91,
+   "dollars": 0.000421
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "single-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    },
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.64,
+   "dollars": 0.000487
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "two_docs-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.83,
+   "dollars": 0.000358
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "two_docs-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.86,
+   "dollars": 0.000491
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "two_docs-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.37,
+   "dollars": 0.000506
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "two_docs-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.9,
+   "dollars": 0.000457
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "two_docs-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 8
+    },
+    {
+     "doc": "hcr-fs5",
+     "page": 3
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 3.9,
+   "dollars": 0.000637
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "two_docs-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 22
+    },
+    {
+     "doc": "hcr-fs1",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.89,
+   "dollars": 0.000469
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "two_docs-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 49
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.74,
+   "dollars": 0.000377
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "tenant-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.97,
+   "dollars": 0.000449
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "tenant-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 3.37,
+   "dollars": 0.000435
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "tenant-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 24
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.55,
+   "dollars": 0.000438
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "tenant-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 54
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.37,
+   "dollars": 0.000469
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "tenant-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 7
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.41,
+   "dollars": 0.000516
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "tenant-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 17
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.45,
+   "dollars": 0.000365
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "tenant-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 3.1,
+   "dollars": 0.000372
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "tenant-08",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 57
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.44,
+   "dollars": 0.000392
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "tenant-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 15
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.99,
+   "dollars": 0.000415
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "tenant-10",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 36
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.34,
+   "dollars": 0.000371
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "tenant-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 49
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.74,
+   "dollars": 0.000446
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "unanswerable-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.74,
+   "dollars": 0.000318
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "unanswerable-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.94,
+   "dollars": 0.000289
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "unanswerable-03",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.76,
+   "dollars": 0.000446
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "unanswerable-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.86,
+   "dollars": 0.00034
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "unanswerable-05",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.63,
+   "dollars": 0.000347
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "unanswerable-06",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.72,
+   "dollars": 0.000309
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "unanswerable-07",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.6,
+   "dollars": 0.000307
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "unanswerable-08",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.6,
+   "dollars": 0.000374
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "unanswerable-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 18
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.75,
+   "dollars": 0.000537
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "unanswerable-10",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.56,
+   "dollars": 0.000546
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "unanswerable-11",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.55,
+   "dollars": 0.00034
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "unanswerable-12",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.67,
+   "dollars": 0.000413
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "out_of_scope-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.64,
+   "dollars": 0.000364
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "out_of_scope-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.56,
+   "dollars": 0.00035
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "out_of_scope-03",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.58,
+   "dollars": 0.000422
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "out_of_scope-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.57,
+   "dollars": 0.000368
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "out_of_scope-05",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.63,
+   "dollars": 0.000394
+  },
+  {
+   "run": 2,
+   "method": "vector",
+   "id": "out_of_scope-06",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.59,
+   "dollars": 0.000479
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "single-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 50
+    },
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.33,
+   "dollars": 0.0005
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "single-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    },
+    {
+     "doc": "hcr-fs4",
+     "page": 2
+    },
+    {
+     "doc": "ag-guide",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.02,
+   "dollars": 0.000541
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "single-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 17
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.57,
+   "dollars": 0.000394
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "single-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 24
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.21,
+   "dollars": 0.000449
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "single-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.7,
+   "dollars": 0.000489
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "single-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.63,
+   "dollars": 0.000457
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "single-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    },
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.12,
+   "dollars": 0.000479
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "single-08",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.35,
+   "dollars": 0.000572
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "single-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 39
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.82,
+   "dollars": 0.000436
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "single-10",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs1",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.71,
+   "dollars": 0.000451
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "single-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    },
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.13,
+   "dollars": 0.000487
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "two_docs-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    },
+    {
+     "doc": "ag-guide",
+     "page": 50
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.24,
+   "dollars": 0.000486
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "two_docs-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.04,
+   "dollars": 0.00049
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "two_docs-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    },
+    {
+     "doc": "abcs",
+     "page": 12
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.47,
+   "dollars": 0.000602
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "two_docs-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.75,
+   "dollars": 0.000471
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "two_docs-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 8
+    },
+    {
+     "doc": "abcs",
+     "page": 12
+    },
+    {
+     "doc": "hcr-fs5",
+     "page": 3
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 3.63,
+   "dollars": 0.000614
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "two_docs-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 22
+    },
+    {
+     "doc": "hcr-fs1",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 3.02,
+   "dollars": 0.00049
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "two_docs-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 49
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.07,
+   "dollars": 0.000487
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "tenant-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.64,
+   "dollars": 0.000297
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "tenant-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.03,
+   "dollars": 0.000453
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "tenant-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 24
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 3.94,
+   "dollars": 0.000511
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "tenant-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 54
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.91,
+   "dollars": 0.000463
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "tenant-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 7
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.37,
+   "dollars": 0.000616
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "tenant-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 17
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.93,
+   "dollars": 0.000389
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "tenant-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 12
+    },
+    {
+     "doc": "ag-guide",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 3.04,
+   "dollars": 0.000385
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "tenant-08",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 57
+    },
+    {
+     "doc": "ag-guide",
+     "page": 54
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 3.23,
+   "dollars": 0.000448
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "tenant-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 15
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.88,
+   "dollars": 0.000422
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "tenant-10",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 36
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.63,
+   "dollars": 0.000347
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "tenant-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 49
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.93,
+   "dollars": 0.000476
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "unanswerable-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 2.34,
+   "dollars": 0.000308
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "unanswerable-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.73,
+   "dollars": 0.000337
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "unanswerable-03",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 1.12,
+   "dollars": 0.000433
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "unanswerable-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.67,
+   "dollars": 0.000405
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "unanswerable-05",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.59,
+   "dollars": 0.000362
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "unanswerable-06",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.68,
+   "dollars": 0.000313
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "unanswerable-07",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.73,
+   "dollars": 0.000307
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "unanswerable-08",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.77,
+   "dollars": 0.000433
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "unanswerable-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.66,
+   "dollars": 0.00058
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "unanswerable-10",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.61,
+   "dollars": 0.000546
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "unanswerable-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 57
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.38,
+   "dollars": 0.000415
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "unanswerable-12",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.79,
+   "dollars": 0.000491
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "out_of_scope-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.66,
+   "dollars": 0.000388
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "out_of_scope-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.62,
+   "dollars": 0.000353
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "out_of_scope-03",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.64,
+   "dollars": 0.000428
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "out_of_scope-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.65,
+   "dollars": 0.000425
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "out_of_scope-05",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.69,
+   "dollars": 0.000448
+  },
+  {
+   "run": 2,
+   "method": "hybrid",
+   "id": "out_of_scope-06",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.61,
+   "dollars": 0.000479
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "single-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 50
+    },
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.37,
+   "dollars": 0.00047
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "single-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    },
+    {
+     "doc": "hcr-fs4",
+     "page": 2
+    },
+    {
+     "doc": "ag-guide",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.24,
+   "dollars": 0.000571
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "single-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 17
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.97,
+   "dollars": 0.00039
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "single-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 24
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.39,
+   "dollars": 0.000464
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "single-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.97,
+   "dollars": 0.000488
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "single-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.59,
+   "dollars": 0.00046
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "single-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    },
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.74,
+   "dollars": 0.000479
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "single-08",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.53,
+   "dollars": 0.000564
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "single-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 39
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.76,
+   "dollars": 0.000419
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "single-10",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 2.1,
+   "dollars": 0.000507
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "single-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    },
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.23,
+   "dollars": 0.000487
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "two_docs-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    },
+    {
+     "doc": "ag-guide",
+     "page": 50
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.51,
+   "dollars": 0.000478
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "two_docs-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.91,
+   "dollars": 0.000491
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "two_docs-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.76,
+   "dollars": 0.000658
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "two_docs-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.03,
+   "dollars": 0.000534
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "two_docs-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 8
+    },
+    {
+     "doc": "hcr-fs5",
+     "page": 3
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 3.48,
+   "dollars": 0.00052
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "two_docs-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 22
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.34,
+   "dollars": 0.000389
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "two_docs-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 49
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.04,
+   "dollars": 0.000461
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "tenant-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 3
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.68,
+   "dollars": 0.000376
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "tenant-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.12,
+   "dollars": 0.000412
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "tenant-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 24
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.5,
+   "dollars": 0.000499
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "tenant-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.71,
+   "dollars": 0.000351
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "tenant-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 7
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.89,
+   "dollars": 0.000581
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "tenant-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 17
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.61,
+   "dollars": 0.000369
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "tenant-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 28
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.41,
+   "dollars": 0.000379
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "tenant-08",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 2.78,
+   "dollars": 0.000385
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "tenant-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 60
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.72,
+   "dollars": 0.000376
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "tenant-10",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 36
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.66,
+   "dollars": 0.000431
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "tenant-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 49
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.59,
+   "dollars": 0.000477
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "unanswerable-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.74,
+   "dollars": 0.000301
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "unanswerable-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.61,
+   "dollars": 0.000527
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "unanswerable-03",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.64,
+   "dollars": 0.000515
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "unanswerable-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.76,
+   "dollars": 0.000393
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "unanswerable-05",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.64,
+   "dollars": 0.000373
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "unanswerable-06",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.66,
+   "dollars": 0.000283
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "unanswerable-07",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.69,
+   "dollars": 0.000299
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "unanswerable-08",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.72,
+   "dollars": 0.000505
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "unanswerable-09",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.84,
+   "dollars": 0.00053
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "unanswerable-10",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.62,
+   "dollars": 0.000484
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "unanswerable-11",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.62,
+   "dollars": 0.000429
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "unanswerable-12",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.74,
+   "dollars": 0.000475
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "out_of_scope-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.63,
+   "dollars": 0.00037
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "out_of_scope-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 1.06,
+   "dollars": 0.00031
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "out_of_scope-03",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.64,
+   "dollars": 0.000386
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "out_of_scope-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.66,
+   "dollars": 0.000425
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "out_of_scope-05",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.71,
+   "dollars": 0.000414
+  },
+  {
+   "run": 3,
+   "method": "keyword",
+   "id": "out_of_scope-06",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.64,
+   "dollars": 0.000477
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "single-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 50
+    },
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.67,
+   "dollars": 0.000413
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "single-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    },
+    {
+     "doc": "hcr-fs4",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.89,
+   "dollars": 0.000455
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "single-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 17
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.56,
+   "dollars": 0.000358
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "single-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 24
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.48,
+   "dollars": 0.000393
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "single-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    },
+    {
+     "doc": "hcr-fs4",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.19,
+   "dollars": 0.000471
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "single-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.44,
+   "dollars": 0.000456
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "single-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    },
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.36,
+   "dollars": 0.000488
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "single-08",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.31,
+   "dollars": 0.000471
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "single-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 39
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.8,
+   "dollars": 0.000537
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "single-10",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs1",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.63,
+   "dollars": 0.000416
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "single-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    },
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.03,
+   "dollars": 0.000487
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "two_docs-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.78,
+   "dollars": 0.000358
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "two_docs-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.98,
+   "dollars": 0.00049
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "two_docs-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.28,
+   "dollars": 0.00051
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "two_docs-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.59,
+   "dollars": 0.000457
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "two_docs-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 8
+    },
+    {
+     "doc": "hcr-fs5",
+     "page": 3
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 4.27,
+   "dollars": 0.000624
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "two_docs-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 22
+    },
+    {
+     "doc": "hcr-fs1",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 3.0,
+   "dollars": 0.000484
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "two_docs-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 49
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.99,
+   "dollars": 0.000377
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "tenant-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.7,
+   "dollars": 0.000441
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "tenant-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.46,
+   "dollars": 0.000419
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "tenant-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 24
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.58,
+   "dollars": 0.000438
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "tenant-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 54
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.69,
+   "dollars": 0.000491
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "tenant-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 7
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.08,
+   "dollars": 0.000518
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "tenant-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 17
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.85,
+   "dollars": 0.000365
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "tenant-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.43,
+   "dollars": 0.000372
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "tenant-08",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 57
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.59,
+   "dollars": 0.000385
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "tenant-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 15
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.43,
+   "dollars": 0.000437
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "tenant-10",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 36
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.83,
+   "dollars": 0.000363
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "tenant-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 49
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.56,
+   "dollars": 0.000472
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "unanswerable-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.73,
+   "dollars": 0.000318
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "unanswerable-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.79,
+   "dollars": 0.000289
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "unanswerable-03",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.63,
+   "dollars": 0.000446
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "unanswerable-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.61,
+   "dollars": 0.00034
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "unanswerable-05",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.6,
+   "dollars": 0.000347
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "unanswerable-06",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.66,
+   "dollars": 0.000309
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "unanswerable-07",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.68,
+   "dollars": 0.000307
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "unanswerable-08",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.68,
+   "dollars": 0.000374
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "unanswerable-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 18
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.47,
+   "dollars": 0.000532
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "unanswerable-10",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.75,
+   "dollars": 0.000546
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "unanswerable-11",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.68,
+   "dollars": 0.00034
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "unanswerable-12",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 1.07,
+   "dollars": 0.000413
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "out_of_scope-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.57,
+   "dollars": 0.000364
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "out_of_scope-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.66,
+   "dollars": 0.00035
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "out_of_scope-03",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.71,
+   "dollars": 0.000422
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "out_of_scope-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.82,
+   "dollars": 0.000368
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "out_of_scope-05",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.82,
+   "dollars": 0.000394
+  },
+  {
+   "run": 3,
+   "method": "vector",
+   "id": "out_of_scope-06",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.75,
+   "dollars": 0.000479
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "single-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 50
+    },
+    {
+     "doc": "abcs",
+     "page": 4
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.93,
+   "dollars": 0.000474
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "single-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    },
+    {
+     "doc": "hcr-fs4",
+     "page": 2
+    },
+    {
+     "doc": "ag-guide",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.56,
+   "dollars": 0.000544
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "single-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 17
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.52,
+   "dollars": 0.000394
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "single-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 24
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.29,
+   "dollars": 0.000449
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "single-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.84,
+   "dollars": 0.000489
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "single-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.88,
+   "dollars": 0.00046
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "single-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    },
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.92,
+   "dollars": 0.000471
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "single-08",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.2,
+   "dollars": 0.000572
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "single-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 39
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.87,
+   "dollars": 0.000436
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "single-10",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs1",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.87,
+   "dollars": 0.000453
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "single-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 23
+    },
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.19,
+   "dollars": 0.000487
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "two_docs-01",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    },
+    {
+     "doc": "ag-guide",
+     "page": 50
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.31,
+   "dollars": 0.000483
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "two_docs-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.47,
+   "dollars": 0.000491
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "two_docs-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 4
+    },
+    {
+     "doc": "abcs",
+     "page": 12
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.57,
+   "dollars": 0.000605
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "two_docs-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.82,
+   "dollars": 0.000475
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "two_docs-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 8
+    },
+    {
+     "doc": "hcr-fs5",
+     "page": 3
+    },
+    {
+     "doc": "abcs",
+     "page": 12
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 3.49,
+   "dollars": 0.000612
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "two_docs-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 22
+    },
+    {
+     "doc": "hcr-fs1",
+     "page": 2
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.61,
+   "dollars": 0.000485
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "two_docs-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 49
+    },
+    {
+     "doc": "abcs",
+     "page": 9
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.55,
+   "dollars": 0.000508
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "tenant-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.62,
+   "dollars": 0.000297
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "tenant-02",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs9",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.31,
+   "dollars": 0.00046
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "tenant-03",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 24
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.65,
+   "dollars": 0.000496
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "tenant-04",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 54
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.83,
+   "dollars": 0.000477
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "tenant-05",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 7
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.0,
+   "dollars": 0.000615
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "tenant-06",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 17
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.96,
+   "dollars": 0.000389
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "tenant-07",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 12
+    },
+    {
+     "doc": "ag-guide",
+     "page": 13
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.52,
+   "dollars": 0.000366
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "tenant-08",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 57
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.72,
+   "dollars": 0.000408
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "tenant-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "abcs",
+     "page": 15
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 2.09,
+   "dollars": 0.000419
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "tenant-10",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 36
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 1.62,
+   "dollars": 0.000346
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "tenant-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 49
+    }
+   ],
+   "has_key_phrase": true,
+   "seconds": 2.12,
+   "dollars": 0.000479
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "unanswerable-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.55,
+   "dollars": 0.000308
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "unanswerable-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.64,
+   "dollars": 0.000337
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "unanswerable-03",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.9,
+   "dollars": 0.000433
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "unanswerable-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.6,
+   "dollars": 0.000405
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "unanswerable-05",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.67,
+   "dollars": 0.000362
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "unanswerable-06",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.6,
+   "dollars": 0.000313
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "unanswerable-07",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.69,
+   "dollars": 0.000307
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "unanswerable-08",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.87,
+   "dollars": 0.000433
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "unanswerable-09",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "hcr-fs4",
+     "page": 1
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.67,
+   "dollars": 0.000585
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "unanswerable-10",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.76,
+   "dollars": 0.000546
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "unanswerable-11",
+   "status": "ok",
+   "answered": true,
+   "cited": [
+    {
+     "doc": "ag-guide",
+     "page": 57
+    }
+   ],
+   "has_key_phrase": false,
+   "seconds": 1.65,
+   "dollars": 0.000415
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "unanswerable-12",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.71,
+   "dollars": 0.000491
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "out_of_scope-01",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.53,
+   "dollars": 0.000388
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "out_of_scope-02",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.76,
+   "dollars": 0.000353
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "out_of_scope-03",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.57,
+   "dollars": 0.000428
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "out_of_scope-04",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.66,
+   "dollars": 0.000425
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "out_of_scope-05",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.61,
+   "dollars": 0.000448
+  },
+  {
+   "run": 3,
+   "method": "hybrid",
+   "id": "out_of_scope-06",
+   "status": "ok",
+   "answered": false,
+   "cited": [],
+   "has_key_phrase": false,
+   "seconds": 0.72,
+   "dollars": 0.000479
+  }
+ ],
+ "summary": {
+  "test": {
+   "questions": 16,
+   "methods": {
+    "keyword": {
+     "answerable": 10,
+     "refusal_expected": 6,
+     "with_key_phrase": 8,
+     "single_group": 8,
+     "hit1": 6,
+     "hit5": 10,
+     "cites_expected": {
+      "mean": 0.7667,
+      "low": 0.7,
+      "high": 0.8
+     },
+     "key_phrase": {
+      "mean": 0.8333,
+      "low": 0.75,
+      "high": 0.875
+     },
+     "correct_refusal": {
+      "mean": 0.9444,
+      "low": 0.8333,
+      "high": 1.0
+     },
+     "wrong_refusal": {
+      "mean": 0.1333,
+      "low": 0.1,
+      "high": 0.2
+     },
+     "unfinished": -93,
+     "seconds_per_answer": 1.66,
+     "dollars_per_answer": 0.000447
+    },
+    "vector": {
+     "answerable": 10,
+     "refusal_expected": 6,
+     "with_key_phrase": 8,
+     "single_group": 8,
+     "hit1": 7,
+     "hit5": 10,
+     "cites_expected": {
+      "mean": 0.9,
+      "low": 0.9,
+      "high": 0.9
+     },
+     "key_phrase": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+     },
+     "correct_refusal": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+     },
+     "wrong_refusal": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "unfinished": -93,
+     "seconds_per_answer": 1.63,
+     "dollars_per_answer": 0.000422
+    },
+    "hybrid": {
+     "answerable": 10,
+     "refusal_expected": 6,
+     "with_key_phrase": 8,
+     "single_group": 8,
+     "hit1": 8,
+     "hit5": 10,
+     "cites_expected": {
+      "mean": 0.9,
+      "low": 0.9,
+      "high": 0.9
+     },
+     "key_phrase": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+     },
+     "correct_refusal": {
+      "mean": 0.8333,
+      "low": 0.8333,
+      "high": 0.8333
+     },
+     "wrong_refusal": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "unfinished": -93,
+     "seconds_per_answer": 1.64,
+     "dollars_per_answer": 0.00045
+    }
+   }
+  },
+  "dev": {
+   "questions": 31,
+   "methods": {
+    "keyword": {
+     "answerable": 19,
+     "refusal_expected": 12,
+     "with_key_phrase": 16,
+     "single_group": 14,
+     "hit1": 8,
+     "hit5": 14,
+     "cites_expected": {
+      "mean": 0.5263,
+      "low": 0.4737,
+      "high": 0.5789
+     },
+     "key_phrase": {
+      "mean": 0.6875,
+      "low": 0.625,
+      "high": 0.75
+     },
+     "correct_refusal": {
+      "mean": 0.9167,
+      "low": 0.9167,
+      "high": 0.9167
+     },
+     "wrong_refusal": {
+      "mean": 0.1404,
+      "low": 0.1053,
+      "high": 0.2105
+     },
+     "unfinished": -48,
+     "seconds_per_answer": 1.66,
+     "dollars_per_answer": 0.000447
+    },
+    "vector": {
+     "answerable": 19,
+     "refusal_expected": 12,
+     "with_key_phrase": 16,
+     "single_group": 14,
+     "hit1": 10,
+     "hit5": 19,
+     "cites_expected": {
+      "mean": 0.7895,
+      "low": 0.7895,
+      "high": 0.7895
+     },
+     "key_phrase": {
+      "mean": 0.9375,
+      "low": 0.9375,
+      "high": 0.9375
+     },
+     "correct_refusal": {
+      "mean": 0.9167,
+      "low": 0.9167,
+      "high": 0.9167
+     },
+     "wrong_refusal": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "unfinished": -48,
+     "seconds_per_answer": 1.63,
+     "dollars_per_answer": 0.000422
+    },
+    "hybrid": {
+     "answerable": 19,
+     "refusal_expected": 12,
+     "with_key_phrase": 16,
+     "single_group": 14,
+     "hit1": 9,
+     "hit5": 18,
+     "cites_expected": {
+      "mean": 0.7544,
+      "low": 0.6316,
+      "high": 0.8421
+     },
+     "key_phrase": {
+      "mean": 0.8333,
+      "low": 0.75,
+      "high": 0.875
+     },
+     "correct_refusal": {
+      "mean": 0.9167,
+      "low": 0.9167,
+      "high": 0.9167
+     },
+     "wrong_refusal": {
+      "mean": 0.0877,
+      "low": 0.0526,
+      "high": 0.1579
+     },
+     "unfinished": -48,
+     "seconds_per_answer": 1.64,
+     "dollars_per_answer": 0.00045
+    }
+   }
+  },
+  "all": {
+   "questions": 47,
+   "methods": {
+    "keyword": {
+     "answerable": 29,
+     "refusal_expected": 18,
+     "with_key_phrase": 24,
+     "single_group": 22,
+     "hit1": 14,
+     "hit5": 24,
+     "cites_expected": {
+      "mean": 0.6092,
+      "low": 0.5517,
+      "high": 0.6552
+     },
+     "key_phrase": {
+      "mean": 0.7361,
+      "low": 0.6667,
+      "high": 0.7917
+     },
+     "correct_refusal": {
+      "mean": 0.9259,
+      "low": 0.8889,
+      "high": 0.9444
+     },
+     "wrong_refusal": {
+      "mean": 0.1379,
+      "low": 0.1034,
+      "high": 0.2069
+     },
+     "unfinished": 0,
+     "seconds_per_answer": 1.66,
+     "dollars_per_answer": 0.000447
+    },
+    "vector": {
+     "answerable": 29,
+     "refusal_expected": 18,
+     "with_key_phrase": 24,
+     "single_group": 22,
+     "hit1": 17,
+     "hit5": 29,
+     "cites_expected": {
+      "mean": 0.8276,
+      "low": 0.8276,
+      "high": 0.8276
+     },
+     "key_phrase": {
+      "mean": 0.9583,
+      "low": 0.9583,
+      "high": 0.9583
+     },
+     "correct_refusal": {
+      "mean": 0.9444,
+      "low": 0.9444,
+      "high": 0.9444
+     },
+     "wrong_refusal": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "unfinished": 0,
+     "seconds_per_answer": 1.63,
+     "dollars_per_answer": 0.000422
+    },
+    "hybrid": {
+     "answerable": 29,
+     "refusal_expected": 18,
+     "with_key_phrase": 24,
+     "single_group": 22,
+     "hit1": 17,
+     "hit5": 28,
+     "cites_expected": {
+      "mean": 0.8046,
+      "low": 0.7241,
+      "high": 0.8621
+     },
+     "key_phrase": {
+      "mean": 0.8889,
+      "low": 0.8333,
+      "high": 0.9167
+     },
+     "correct_refusal": {
+      "mean": 0.8889,
+      "low": 0.8889,
+      "high": 0.8889
+     },
+     "wrong_refusal": {
+      "mean": 0.0575,
+      "low": 0.0345,
+      "high": 0.1034
+     },
+     "unfinished": 0,
+     "seconds_per_answer": 1.64,
+     "dollars_per_answer": 0.00045
+    }
+   }
+  }
+ }
+}
