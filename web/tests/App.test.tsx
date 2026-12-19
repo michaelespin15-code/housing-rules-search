@@ -70,7 +70,7 @@ describe('before anything is asked', () => {
   it('opens on the late fee saved answer with an empty box and sends nothing', () => {
     const { ask } = openApp()
     expect(screen.getByRole('heading', { level: 2, name: LATE })).toBeInTheDocument()
-    expect(screen.getByText('Saved answer from the test run')).toBeInTheDocument()
+    expect(screen.getByText('Saved answer from the evaluation run')).toBeInTheDocument()
     expect(screen.getByRole('blockquote')).toHaveTextContent('“The most your landlord can charge as a late fee is $50 or 5% of your monthly rent, whichever is less”')
     expect(screen.getByLabelText('Your question')).toHaveValue('')
     expect(ask).not.toHaveBeenCalled()
@@ -122,7 +122,7 @@ describe('the saved answers', () => {
     await user.click(screen.getByRole('link', { name: 'Can my landlord change the locks on me if I am behind on rent?' }))
     expect(ask).not.toHaveBeenCalled()
     expect(screen.getByRole('heading', { level: 2, name: 'Can my landlord change the locks on me if I am behind on rent?' })).toHaveFocus()
-    expect(screen.getByText('Saved answer from the test run')).toBeInTheDocument()
+    expect(screen.getByText('Saved answer from the evaluation run')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Can my landlord change the locks on me if I am behind on rent?' })).toHaveAttribute('aria-current', 'true')
     expect(screen.getByRole('link', { name: LATE })).not.toHaveAttribute('aria-current')
   })
@@ -138,7 +138,7 @@ describe('the saved answers', () => {
   it('shows the refusal example with the saved label and no sheet', async () => {
     const { user } = openApp()
     await user.click(screen.getByRole('link', { name: 'What is the average rent for a one bedroom in Brooklyn?' }))
-    expect(screen.getByText('Saved answer from the test run')).toBeInTheDocument()
+    expect(screen.getByText('Saved answer from the evaluation run')).toBeInTheDocument()
     expect(screen.getByText('The documents do not say.')).toBeInTheDocument()
     expect(screen.queryByRole('blockquote')).not.toBeInTheDocument()
   })
@@ -171,7 +171,7 @@ describe('asking', () => {
     expect(ask).toHaveBeenCalledWith(HEAT)
     expect(await screen.findByText('Heat answer.')).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: HEAT })).not.toHaveFocus()
-    expect(screen.queryByText('Saved answer from the test run')).not.toBeInTheDocument()
+    expect(screen.queryByText('Saved answer from the evaluation run')).not.toBeInTheDocument()
     expect(screen.getByRole('blockquote')).toHaveTextContent(guidePage17.quote)
     expect(screen.getByText("Residential Tenants’ Rights Guide", { selector: '.doc' })).toBeInTheDocument()
     expect(screen.getByText('New York State Attorney General')).toBeInTheDocument()
@@ -182,11 +182,19 @@ describe('asking', () => {
     expect(screen.getByLabelText('Your question')).toHaveValue(HEAT)
   })
 
-  it('lets the white arrive behind a live answer and never behind a refusal', async () => {
+  it('lets the white arrive behind a live answer', async () => {
     const { container, user } = openApp(answered(guidePage17))
     await askQuestion(user, HEAT)
     await screen.findByText('Heat answer.')
     expect(container.querySelector('.state.arrived')).not.toBeNull()
+  })
+
+  it('does not let the white arrive behind a refusal', async () => {
+    const { container, user } = openApp({ kind: 'refused' })
+    await askQuestion(user, HEAT)
+    await screen.findByText('The documents do not say.')
+    expect(container.querySelector('.state')).not.toBeNull()
+    expect(container.querySelector('.state.arrived')).toBeNull()
   })
 
   it('shows two sheets for two pages and says to read both', async () => {
@@ -206,6 +214,16 @@ describe('asking', () => {
     expect(screen.getAllByRole('blockquote')).toHaveLength(2)
     expect(screen.getAllByText('Edition 2021, page 17')).toHaveLength(1)
     expect(screen.getByText(/on that page\./)).toBeInTheDocument()
+  })
+
+  it('prints the same words cited twice once, with no repeated key', async () => {
+    const complaint = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    const { user } = openApp(answered(guidePage17, { ...guidePage17 }))
+    await askQuestion(user, HEAT)
+    await screen.findByText('Heat answer.')
+    expect(screen.getAllByRole('blockquote')).toHaveLength(1)
+    expect(complaint).not.toHaveBeenCalled()
+    expect(screen.getByRole('blockquote')).not.toHaveClass('long')
   })
 
   it('uses the small quote size for two quotes or one long quote, and the large one for one short quote', async () => {
@@ -250,7 +268,15 @@ describe('asking', () => {
     expect(ask).toHaveBeenCalledTimes(1)
   })
 
-  it('sends one request when Enter is pressed twice in the form', async () => {
+  it('sends one request when Enter is pressed twice on the Ask button', async () => {
+    const { ask, user } = openApp(neverFinishes())
+    await user.type(screen.getByLabelText('Your question'), HEAT)
+    screen.getByRole('button', { name: 'Ask' }).focus()
+    await user.keyboard('{Enter}{Enter}')
+    expect(ask).toHaveBeenCalledTimes(1)
+  })
+
+  it('sends one request when the form is submitted twice', async () => {
     const { ask, user } = openApp(neverFinishes())
     await user.type(screen.getByLabelText('Your question'), HEAT)
     fireEvent.submit(screen.getByLabelText('Your question'))
@@ -265,7 +291,7 @@ describe('refused, limited and error', () => {
     await askQuestion(user, 'What is the average rent for a one bedroom in Brooklyn?')
     expect(await screen.findByText('The documents do not say.')).toBeInTheDocument()
     expect(screen.getByText('Nothing on the pages it found could be quoted to answer this, so there is no answer here. Try other words, or ask about one thing at a time.')).toBeInTheDocument()
-    expect(screen.queryByText('Saved answer from the test run')).not.toBeInTheDocument()
+    expect(screen.queryByText('Saved answer from the evaluation run')).not.toBeInTheDocument()
     expect(screen.queryByRole('blockquote')).not.toBeInTheDocument()
   })
 
@@ -300,12 +326,25 @@ describe('refused, limited and error', () => {
     expect(ask).toHaveBeenLastCalledWith(HEAT)
   })
 
+  it('puts keyboard focus in the question box after Try again, not on the page body', async () => {
+    const { ask, user } = openApp({ kind: 'error' })
+    await askQuestion(user, HEAT)
+    await screen.findByText('That did not go through.')
+    const retry = later()
+    ask.mockReturnValueOnce(retry.result)
+    await user.click(screen.getByRole('button', { name: 'Try again' }))
+    expect(screen.getByLabelText('Your question')).toHaveFocus()
+    retry.finish(answered(guidePage17))
+    await screen.findByText('Heat answer.')
+    expect(screen.getByLabelText('Your question')).toHaveFocus()
+  })
+
   it('leaves a saved answer one click away after a limit', async () => {
     const { user } = openApp({ kind: 'limited', scope: 'day' })
     await askQuestion(user, HEAT)
     await screen.findByText('Today’s questions are used up.')
     await user.click(screen.getByRole('link', { name: LATE }))
-    expect(screen.getByText('Saved answer from the test run')).toBeInTheDocument()
+    expect(screen.getByText('Saved answer from the evaluation run')).toBeInTheDocument()
   })
 })
 
@@ -455,7 +494,7 @@ describe('a saved answer opened while a question is being looked up', () => {
     await user.click(button)
     expect(ask).toHaveBeenCalledTimes(1)
     expect(screen.getByRole('heading', { level: 2, name: /change the locks/ })).toBeInTheDocument()
-    expect(screen.getByText('Saved answer from the test run')).toBeInTheDocument()
+    expect(screen.getByText('Saved answer from the evaluation run')).toBeInTheDocument()
   })
 
   it('leaves the saved answer open when the reply lands and offers a button for it', async () => {
@@ -464,7 +503,7 @@ describe('a saved answer opened while a question is being looked up', () => {
     pending.finish(answered(guidePage17))
     expect(await screen.findByRole('button', { name: 'Your answer is ready. Show it' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Ask' })).not.toHaveAttribute('aria-disabled')
-    expect(screen.getByText('Saved answer from the test run')).toBeInTheDocument()
+    expect(screen.getByText('Saved answer from the evaluation run')).toBeInTheDocument()
     expect(screen.queryByText('Heat answer.')).not.toBeInTheDocument()
   })
 
@@ -491,7 +530,7 @@ describe('a saved answer opened while a question is being looked up', () => {
     pending.finish(answered(guidePage17))
     await user.click(await screen.findByRole('button', { name: 'Your answer is ready. Show it' }))
     expect(screen.getByText('Heat answer.')).toBeInTheDocument()
-    expect(screen.queryByText('Saved answer from the test run')).not.toBeInTheDocument()
+    expect(screen.queryByText('Saved answer from the evaluation run')).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Your answer is ready. Show it' })).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: HEAT })).toHaveFocus()
   })

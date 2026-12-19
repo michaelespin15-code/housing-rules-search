@@ -31,6 +31,8 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; 
 h2:focus { outline: none; }
 h1, h2, h3, .big { text-wrap: balance; }
 
+noscript { display: block; padding: 24px var(--gutter); }
+noscript p + p { margin-top: 12px; }
 header { padding: 8px var(--gutter); background: var(--ink); color: var(--paper); font-size: 17px; line-height: 1.35; }
 header :focus-visible, footer :focus-visible { outline-color: var(--paper); }
 .phones { display: flex; flex-wrap: wrap; gap: 0 32px; }
@@ -123,7 +125,7 @@ figcaption a { justify-self: start; margin-top: 8px; padding: 8px 0; font-size: 
 }
 .saved a[aria-current] { margin: 0 calc(var(--gutter) * -1); padding: 12px var(--gutter); background: var(--ink); color: var(--paper); }
 
-footer { padding: 24px var(--gutter) 32px; background: var(--ink); color: var(--paper); font-size: 16px; }
+footer { padding: 24px var(--gutter); padding-bottom: calc(92px + env(safe-area-inset-bottom)); background: var(--ink); color: var(--paper); font-size: 16px; }
 footer p + p { margin-top: 12px; max-width: 44em; }
 footer a { display: inline-block; margin-right: 28px; padding: 8px 0; font-size: 18px; font-weight: 700; }
 

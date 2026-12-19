@@ -9,7 +9,7 @@ import type { AskResult, SavedAnswer } from './lib/types'
 const REPO = 'https://github.com/michaelespin15-code/housing-rules-search'
 const NOT_LEGAL_ADVICE = 'This is not legal advice. It points to the official documents and their editions.'
 const REFUSAL = 'The documents do not say.'
-const SAVED_MARK = 'Saved answer from the test run'
+const SAVED_MARK = 'Saved answer from the evaluation run'
 const COME_BACK = 'You can ask again after 12:00 am, New York time.'
 const PHONE_WIDTH = '(max-width: 959px)'
 
@@ -67,7 +67,7 @@ function Links({ className }: { className: string }) {
 
 function Sheets({ result }: { result: Extract<AskResult, { kind: 'answered' }> }) {
   const sheets = groupIntoSheets(result.sources)
-  const small = usesSmallQuotes(result.sources)
+  const small = usesSmallQuotes(sheets)
   return (
     <>
       {sheets.map((sheet) => (
@@ -233,7 +233,9 @@ export function App({ ask = askServer }: { ask?: Ask }) {
   }
 
   function retry() {
-    if (view.kind === 'result') void lookUp(view.question)
+    if (view.kind !== 'result') return
+    void lookUp(view.question)
+    boxRef.current?.focus({ preventScroll: true })
   }
 
   return (

@@ -15,14 +15,17 @@ export function groupIntoSheets(sources: Source[]): Sheet[] {
   const sheets: Sheet[] = []
   for (const source of sources) {
     const same = sheets.find((sheet) => sheet.url === source.url)
-    if (same) same.quotes.push(source.quote)
+    if (same) {
+      if (!same.quotes.includes(source.quote)) same.quotes.push(source.quote)
+    }
     else sheets.push({ url: source.url, title: source.title, publisher: source.publisher, edition: source.edition, page: source.page, quotes: [source.quote] })
   }
   return sheets
 }
 
-export function usesSmallQuotes(sources: Source[]): boolean {
-  return sources.length >= 2 || sources.some((source) => Array.from(source.quote).length > LONG_QUOTE_CHARACTERS)
+export function usesSmallQuotes(sheets: Sheet[]): boolean {
+  const quotes = sheets.flatMap((sheet) => sheet.quotes)
+  return quotes.length >= 2 || quotes.some((quote) => Array.from(quote).length > LONG_QUOTE_CHARACTERS)
 }
 
 export function checkedLine(sheetCount: number): string {
