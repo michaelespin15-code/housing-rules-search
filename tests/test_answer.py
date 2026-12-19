@@ -1,7 +1,11 @@
 import json
 
-from housing_search.answer import REFUSAL, answer_question, check_citations, document_words, squash
-from housing_search.ingest import build_chunks
+import pytest
+
+from housing_search.answer import REFUSAL, answer_question, check_citations, document_words, find_quote, squash
+from housing_search.evalrun import load_results
+from housing_search.ingest import build_chunks, load_pages
+from housing_search.paths import PAGES_FILE
 from tests.conftest import FakeClient
 
 QUOTE = "The owner must return the deposit within 14 days after the tenant moves out"
@@ -154,14 +158,19 @@ def test_a_citation_carries_the_documents_own_characters_but_the_saved_quotes_ar
     assert result["quotes"] == [quote]
 
 
-def test_document_words_takes_whole_numbers_and_words():
-    assert document_words("5 days", "Notice within 15 days of the move.") == "15 days"
-    assert document_words("1", "The deposit is $1,500 at most.") == "$1,500"
-    assert document_words("2", "Rent rose 2.5 percent last year.") == "2.5"
-    assert document_words("5 percent", "Rent rose 2.5 percent last year.") == "2.5 percent"
+def test_document_words_takes_whole_words():
     assert document_words("caf", "The caf\u00e9 opens at nine.") == "caf\u00e9"
     assert document_words("1", "Add 1\u00bd cups of rice.") == "1\u00bd"
-    assert document_words("5,000", "It costs 5,000.00 in all.") == "5,000.00"
+    assert document_words("5 percent", "Rent rose 25 percent last year.") == "5 percent"
+    assert document_words("is 2.5", "Rent rose to 2.5 percent. It is 2.5 now.") == "is 2.5"
+
+
+def test_document_words_gives_back_the_quote_when_it_would_cut_a_number():
+    assert document_words("5 days", "Notice within 15 days of the move.") == "5 days"
+    assert document_words("1", "The deposit is $1,500 at most.") == "1"
+    assert document_words("2", "Rent rose 2.5 percent last year.") == "2"
+    assert document_words("5 percent", "Rent rose 2.5 percent last year.") == "5 percent"
+    assert document_words("5,000", "It costs 5,000.00 in all.") == "5,000"
 
 
 def test_document_words_does_not_cross_a_comma_or_period_that_ends_a_sentence():
@@ -209,3 +218,63 @@ def test_document_words_uses_the_pages_characters_where_the_page_has_punctuation
 def test_document_words_never_raises_for_an_empty_or_missing_quote():
     assert document_words("", LATE_PAGE) == ""
     assert document_words("!!!", LATE_PAGE) == "!!!"
+
+
+TWO_NOTICES = "The owner must give 15 days written notice in winter. In summer the owner must give 5 days written notice instead."
+TWO_NOTICES_BACKWARDS = "In summer the owner must give 5 days written notice instead. The owner must give 15 days written notice in winter."
+
+
+def test_a_quote_may_not_start_inside_a_number():
+    assert find_quote("5 days", "Notice within 15 days of the move.") is None
+    assert find_quote("500 dollars", "The deposit is 1,500 dollars at most.") is None
+    assert find_quote("5 days", "Notice within 1.5 days of the move.") is None
+
+
+def test_a_quote_may_not_end_inside_a_number():
+    assert find_quote("within 1", "Notice within 15 days of the move.") is None
+    assert find_quote("a deposit of 1", "Pay a deposit of 1,500 dollars.") is None
+    assert find_quote("is 2", "Rent rose 2.5 percent.") is None
+
+
+def test_a_quote_may_end_before_a_comma_or_period_that_is_not_in_a_number():
+    assert find_quote("is 5", "The fee is 5, then more.") is not None
+    assert find_quote("is 5", "The fee is 5. Then more.") is not None
+
+
+def test_the_finder_takes_the_first_match_that_does_not_cut_a_number():
+    for page, quote, start in [(TWO_NOTICES, "5 days written notice", TWO_NOTICES.rindex("5 days")),
+                               (TWO_NOTICES, "15 days written notice", TWO_NOTICES.index("15 days")),
+                               (TWO_NOTICES_BACKWARDS, "5 days written notice", TWO_NOTICES_BACKWARDS.index("5 days")),
+                               (TWO_NOTICES_BACKWARDS, "15 days written notice", TWO_NOTICES_BACKWARDS.rindex("15 days"))]:
+        found = find_quote(quote, page)
+        assert found is not None and found[0] == start
+        assert document_words(quote, page).startswith(quote.split()[0] + " days")
+        assert page[start:start + len(quote)] == document_words(quote, page)
+
+
+def test_a_cut_number_is_refused_by_the_citation_check(pages):
+    page = [{"doc": "guide-a", "page": 1, "text": "The owner must give 15 days written notice before entering."}]
+    hits = build_chunks(page, 0)
+    cut = reply(citations=[{"passage": "P1", "quote": "The owner must give 5 days written notice"}])
+    whole = reply(citations=[{"passage": "P1", "quote": "The owner must give 15 days written notice"}])
+    assert not check_citations(json.loads(cut), hits)
+    assert check_citations(json.loads(whole), hits)
+
+
+def test_a_cut_word_is_still_allowed_and_printed_whole():
+    page = "File the notice on form (Form DBB-NO) with the board."
+    assert find_quote("form (Form DBB-N)", page) is not None
+    assert document_words("the notice on form (Form DBB-N)", page) == "the notice on form (Form DBB-NO)"
+    assert document_words("(Form DBB-N)", page) == "Form DBB-NO"
+
+
+def test_every_saved_quote_passes_the_number_rule():
+    if not PAGES_FILE.exists():
+        pytest.skip("the downloaded documents are not here")
+    pages = {(page["doc"], page["page"]): page["text"] for page in load_pages()}
+    checked = 0
+    for row in load_results()["answers"]:
+        for quote in row.get("quotes", []):
+            assert any(find_quote(quote, pages[(item["doc"], item["page"])]) for item in row["cited"]), quote
+            checked += 1
+    assert checked == 409

@@ -7,6 +7,9 @@ from housing_search import NOT_LEGAL_ADVICE
 from housing_search.answer import REFUSAL, squash
 from housing_search.evalrun import load_results
 from housing_search.examples import EXAMPLE_IDS, build_examples
+from housing_search.ingest import load_pages
+from housing_search.paths import PAGES_FILE
+from housing_search.questions import load_questions
 from housing_search.sources import load_sources
 from tests.conftest import FAKE_SOURCES
 
@@ -148,3 +151,11 @@ def test_the_committed_file_holds_the_saved_runs_quotes_in_the_same_letters_and_
 def test_the_committed_document_list_has_every_source():
     committed = json.loads((Path(__file__).parent.parent / "web" / "src" / "examples.json").read_text())
     assert [doc["url"] for doc in committed["documents"]] == [source["url"] for source in load_sources()]
+
+
+def test_rebuilding_the_committed_file_from_the_saved_results_changes_nothing():
+    if not PAGES_FILE.exists():
+        pytest.skip("the downloaded documents are not here")
+    committed = (Path(__file__).parent.parent / "web" / "src" / "examples.json").read_text()
+    built = build_examples(load_results(), load_questions(), load_pages(), load_sources())
+    assert json.dumps(built, indent=2, ensure_ascii=False) + "\n" == committed

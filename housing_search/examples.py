@@ -1,7 +1,7 @@
 import json
 
 from housing_search import NOT_LEGAL_ADVICE
-from housing_search.answer import REFUSAL, document_words, squash
+from housing_search.answer import REFUSAL, document_words, find_quote
 from housing_search.evalrun import load_results
 from housing_search.ingest import load_pages
 from housing_search.paths import ROOT
@@ -25,7 +25,7 @@ def saved_row(results, name):
 def page_for_quote(name, quote, cited, pages_by_key):
     for citation in cited:
         text = pages_by_key.get((citation["doc"], citation["page"]), "")
-        if squash(quote) in squash(text):
+        if find_quote(quote, text) is not None:
             return citation
     raise ValueError(f"{name}: a quote is on none of the cited pages: {quote}")
 

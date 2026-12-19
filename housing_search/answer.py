@@ -58,6 +58,36 @@ def joins_digits(text, separator_at):
     return text[separator_at] in ",." and before >= 0 and after < len(text) and text[before].isdigit() and text[after].isdigit()
 
 
+def inside_number(text, inner, outer):
+    """True when the digit at inner continues into the digit at outer, or past a comma or period to one beyond it."""
+    if not text[inner].isdigit() or not 0 <= outer < len(text):
+        return False
+    if text[outer].isdigit():
+        return True
+    step = outer - inner
+    beyond = outer + step
+    return text[outer] in ",." and 0 <= beyond < len(text) and text[beyond].isdigit()
+
+
+def cuts_a_number(text, first, last):
+    return inside_number(text, first, first - 1) or inside_number(text, last, last + 1)
+
+
+def find_quote(quote, page_text):
+    """The page positions of the first match of the quote's letters and digits that does not start or end inside a number, or None."""
+    wanted = squash(quote)
+    if not wanted:
+        return None
+    squashed, owners = squashed_with_owners(page_text)
+    found = squashed.find(wanted)
+    while found >= 0:
+        positions = owners[found:found + len(wanted)]
+        if not cuts_a_number(page_text, positions[0], positions[-1]):
+            return positions
+        found = squashed.find(wanted, found + 1)
+    return None
+
+
 def grow_to_whole_words(text, first, last):
     while True:
         if first > 0 and text[first - 1].isalnum():
@@ -96,11 +126,10 @@ def spacing_between(page_gap, quote_gap):
     return re.sub(r"\s+", " ", page_gap)
 
 
-def joined_core(quote, page_text, wanted, found):
-    page_owners = squashed_with_owners(page_text)[1][found:found + len(wanted)]
+def joined_core(quote, page_text, page_owners):
     quote_owners = squashed_with_owners(quote)[1]
     core = [page_text[page_owners[0]]]
-    for step in range(1, len(wanted)):
+    for step in range(1, len(page_owners)):
         page_gap = page_text[page_owners[step - 1] + 1:page_owners[step]]
         quote_gap = quote[quote_owners[step - 1] + 1:quote_owners[step]]
         core.append(spacing_between(page_gap, quote_gap))
@@ -110,11 +139,10 @@ def joined_core(quote, page_text, wanted, found):
 
 def document_words(quote, page_text):
     """The page's own characters for a quote the check matched by letters and digits only."""
-    wanted = squash(quote)
-    found = squashed_with_owners(page_text)[0].find(wanted) if wanted else -1
-    if found < 0:
+    page_owners = find_quote(quote, page_text)
+    if page_owners is None:
         return quote
-    core, first, last = joined_core(quote, page_text, wanted, found)
+    core, first, last = joined_core(quote, page_text, page_owners)
     start, end = grow_to_whole_words(page_text, first, last)
     if start > 0 and page_text[start - 1] == "$":
         start -= 1
@@ -146,7 +174,7 @@ def check_citations(data, hits):
         if label not in labels or not isinstance(quote, str) or len(squash(quote)) < 15:
             return None
         hit = hits[labels.index(label)]
-        if squash(quote) not in squash(hit["text"]):
+        if find_quote(quote, hit["text"]) is None:
             return None
         cited.append(hit)
     return cited
