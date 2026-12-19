@@ -145,3 +145,41 @@ def test_the_page_is_built_in_a_job_that_holds_no_identity_token_and_handed_over
     assert download["with"]["name"] == upload["with"]["name"] and download["with"]["path"] == "web/dist"
     assert download["uses"] == steps_using(load("index.yml")["jobs"]["index"], "actions/download-artifact@")[0]["uses"]
     assert upload["uses"] == steps_using(load("index.yml")["jobs"]["prepare"], "actions/upload-artifact@")[0]["uses"]
+
+
+def test_terraform_errors_reach_the_file_the_greps_read():
+    steps = {step["id"]: step.get("run", "") for step in load("deploy.yml")["jobs"]["deploy"]["steps"] if "id" in step}
+    assert '> "$RUNNER_TEMP/plan.txt" 2>&1' in steps["plan"]
+    assert '> "$RUNNER_TEMP/apply.txt" 2>&1' in steps["apply"]
+    for name in ("plan", "apply"):
+        assert "grep -A8 'Error:'" in steps[name]
+
+
+def test_no_workflow_asks_for_more_than_read_except_the_identity_token_of_the_two_jobs():
+    for name, document in every_workflow():
+        assert document["permissions"] == {"contents": "read"}, name
+        for job_name, job in document["jobs"].items():
+            permissions = job.get("permissions", {})
+            assert isinstance(permissions, dict), (name, job_name)
+            for scope, level in permissions.items():
+                if scope == "id-token":
+                    assert level == "write" and (name, job_name) in {("deploy.yml", "deploy"), ("index.yml", "index")}
+                else:
+                    assert level in ("read", "none"), (name, job_name, scope)
+
+
+def test_no_step_prints_the_account_id_or_the_role():
+    for name, document in every_workflow():
+        for job_name, job in document["jobs"].items():
+            for step in job.get("steps", []):
+                run = step.get("run", "")
+                for line in run.splitlines():
+                    if "get-caller-identity" in line:
+                        assert re.search(r">\s*/dev/null", line), (name, job_name, line)
+                assert "secrets." not in run and "AWS_ROLE_ARN" not in run, (name, job_name)
+                assert "secrets." not in str(step.get("env", {})), (name, job_name)
+                if "uses" in step:
+                    assert "secrets." not in str(step.get("with", {})) or step["uses"].startswith("aws-actions/configure-aws-credentials@"), (name, job_name)
+                    if step["uses"].startswith("aws-actions/configure-aws-credentials@"):
+                        assert step["with"]["mask-aws-account-id"] is True
+                        assert step["with"]["role-to-assume"] == "${{ secrets.AWS_ROLE_ARN }}"

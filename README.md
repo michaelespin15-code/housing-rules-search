@@ -68,14 +68,15 @@ export OPENAI_API_KEY=...               # only for the commands below
 housing-search download && housing-search ingest && housing-search index
 housing-search ask "How many days does a landlord have to return a security deposit?"
 housing-search eval && housing-search report
+docker build -t housing-search .        # the same command line in a container
 ```
-
-`docker build -t housing-search .` builds the same command line.
 
 ## Hosting
 
-`infra/` describes hosting for a small public page that sends questions to this search code: a one-time CloudShell script (`bootstrap.sh`) that makes the state bucket, a deploy role only `main` can assume and a $5 cost alert, Terraform (`main.tf`) for the function, its counter table and CloudFront, and `.github/workflows/deploy.yml`. It is validated, not applied: nothing has been deployed from it.
-The page keeps no question text. The function log holds one JSON line per request, and CloudFront access logs are off.
+`infra/` describes hosting for a small public page that sends questions to this search code: a one-time CloudShell script (`bootstrap.sh`) that makes the state bucket, a deploy role only `main` can assume and a $5 cost alert, Terraform (`main.tf`) for the function, its counter table and CloudFront, and `.github/workflows/deploy.yml`. It is validated, not applied: nothing has been deployed from it. The page keeps no question text. The log holds one JSON line per request from the code, plus Lambda's own warnings and errors, and CloudFront access logs are off. To deploy, in this order:
+1. Run `bash infra/bootstrap.sh` once in AWS CloudShell. It prints three values.
+2. In GitHub, set the secret `AWS_ROLE_ARN` and the variables `AWS_BUCKET` and `AWS_REGION` to them.
+3. Run the index workflow, then the deploy workflow (a push to main also runs it). The index comes first because the deploy workflow packages it from the bucket and stops without it.
 
 ## Limits
 

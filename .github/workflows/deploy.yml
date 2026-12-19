@@ -103,7 +103,7 @@ jobs:
         working-directory: infra
         run: |
           export TF_VAR_package_path="$RUNNER_TEMP/housing.zip"
-          if ! terraform plan -input=false -no-color -lock-timeout=120s -out="$RUNNER_TEMP/tfplan" > "$RUNNER_TEMP/plan.txt"; then
+          if ! terraform plan -input=false -no-color -lock-timeout=120s -out="$RUNNER_TEMP/tfplan" > "$RUNNER_TEMP/plan.txt" 2>&1; then
             grep -A8 'Error:' "$RUNNER_TEMP/plan.txt" || true
             exit 1
           fi
@@ -112,7 +112,7 @@ jobs:
         name: Terraform apply
         working-directory: infra
         run: |
-          if ! terraform apply -input=false -no-color -lock-timeout=120s "$RUNNER_TEMP/tfplan" > "$RUNNER_TEMP/apply.txt"; then
+          if ! terraform apply -input=false -no-color -lock-timeout=120s "$RUNNER_TEMP/tfplan" > "$RUNNER_TEMP/apply.txt" 2>&1; then
             grep -A8 'Error:' "$RUNNER_TEMP/apply.txt" || true
             exit 1
           fi

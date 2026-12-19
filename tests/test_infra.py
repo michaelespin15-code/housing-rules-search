@@ -60,6 +60,43 @@ def all_tf_text():
     return "\n".join(path.read_text() for path in sorted(INFRA.glob("*.tf")))
 
 
+def tf_blocks(text, header):
+    """Every block whose opening line matches the header pattern, cut out by matching braces."""
+    found = []
+    for opening in re.finditer(r"^[ \t]*" + header + r"[^{\n]*\{", text, re.M):
+        depth = 0
+        for position in range(opening.end() - 1, len(text)):
+            depth += {"{": 1, "}": -1}.get(text[position], 0)
+            if depth == 0:
+                found.append(text[opening.start():position + 1])
+                break
+    return found
+
+
+def tf_block(text, header):
+    found = tf_blocks(text, header)
+    assert len(found) == 1, (header, len(found))
+    return found[0]
+
+
+def resource_block(type_name, name):
+    return tf_block(tf_text("main.tf"), f'resource "{type_name}" "{name}"')
+
+
+def distribution_block():
+    return resource_block("aws_cloudfront_distribution", "site")
+
+
+def policy_statements(document_name):
+    document = tf_block(tf_text("main.tf"), f'data "aws_iam_policy_document" "{document_name}"')
+    return {re.search(r'sid\s*=\s*"(\w+)"', block).group(1): block for block in tf_blocks(document, "statement")}
+
+
+def listed_strings(block, key):
+    match = re.search(key + r"\s*=\s*\[(.*?)\]", block, re.S)
+    return [item.strip().strip('"') for item in match.group(1).split(",") if item.strip()] if match else []
+
+
 def resources_of(type_name):
     return {name: body for name, body in bootstrap()["Resources"].items() if body["Type"] == type_name}
 
@@ -176,6 +213,11 @@ def test_the_boundary_allows_only_what_the_runtime_role_needs():
     document = resources_of("AWS::IAM::ManagedPolicy")["BoundaryPolicy"]["Properties"]["PolicyDocument"]
     actions = {a for s in statements_of(document) for a in listed(s["Action"])}
     assert actions == {"ssm:GetParameter", "dynamodb:UpdateItem", "logs:CreateLogStream", "logs:PutLogEvents"}
+    for statement in statements_of(document):
+        assert statement["Effect"] == "Allow" and "Condition" not in statement
+        for resource in listed(statement["Resource"]):
+            text = json.dumps(resource)
+            assert text != '"*"' and "arn:" in text and "housing" in text, statement["Sid"]
 
 
 def test_the_state_bucket_is_private_versioned_encrypted_and_tls_only():
@@ -207,9 +249,9 @@ def test_the_outputs_are_the_three_values_the_workflow_needs():
 
 
 def test_the_function_url_needs_a_signed_request():
-    text = all_tf_text()
-    assert re.search(r'authorization_type\s*=\s*"AWS_IAM"', text)
-    assert "NONE" not in text
+    block = resource_block("aws_lambda_function_url", "ask")
+    assert re.search(r'authorization_type\s*=\s*"AWS_IAM"', block)
+    assert "NONE" not in all_tf_text()
 
 
 def test_cloudfront_may_invoke_the_function_only_for_this_distribution():
@@ -224,11 +266,19 @@ def test_cloudfront_may_invoke_the_function_only_for_this_distribution():
 
 
 def test_the_daily_limit_defaults_to_two_hundred_and_stays_in_range():
-    text = tf_text("variables.tf")
-    block = re.search(r'variable "daily_limit" \{.*?\n\}', text, re.S).group(0)
+    block = tf_block(tf_text("variables.tf"), 'variable "daily_limit"')
     assert "default = 200" in flat(block)
     assert "var.daily_limit >= 1" in block and "var.daily_limit <= 1000" in block
     assert workflow("deploy.yml")[True]["workflow_dispatch"]["inputs"]["daily_limit"]["default"] == "200"
+
+
+def test_the_function_gets_its_daily_limit_from_the_variable_and_nothing_else_is_hard_coded():
+    environment = tf_block(resource_block("aws_lambda_function", "ask"), "environment")
+    assert re.search(r"DAILY_LIMIT\s*=\s*tostring\(var\.daily_limit\)\s*\n", environment)
+    for line in ('HOUSING_SEARCH_DATA = "/var/task"', "TABLE = aws_dynamodb_table.limits.name",
+                 "OPENAI_KEY_PARAM = local.key_param", "SALT_PARAM = local.salt_param"):
+        assert line in flat(environment)
+    assert len(re.findall(r"^\s*\w+\s*=", environment, re.M)) == 6
 
 
 def test_the_two_secrets_are_named_and_never_a_terraform_value():
@@ -240,29 +290,47 @@ def test_the_two_secrets_are_named_and_never_a_terraform_value():
 
 def test_the_page_is_served_with_exactly_the_planned_security_headers():
     text = tf_text("main.tf")
-    assert 'csp = "' + EXPECTED_CSP + '"' in flat(text)
-    assert "content_security_policy = local.csp" in flat(text)
+    assert 'csp = "' + EXPECTED_CSP + '"' in flat(tf_block(text, "locals"))
+    policy = flat(resource_block("aws_cloudfront_response_headers_policy", "security"))
+    assert "content_security_policy = local.csp" in policy
     assert "unsafe" not in text
-    for needle in ("strict_transport_security", "content_type_options", "referrer_policy", 'default_root_object = "index.html"'):
-        assert needle in text
+    for needle in ("strict_transport_security", "content_type_options", "referrer_policy"):
+        assert needle in policy
+    assert 'default_root_object = "index.html"' in flat(distribution_block())
 
 
 def test_the_api_path_is_uncached_allows_post_and_forwards_the_viewer_address_but_not_host():
-    text = tf_text("main.tf")
-    assert 'path_pattern = "/api/*"' in flat(text)
-    assert "4135ea2d-6df8-44a3-9df3-4b5a84be39ad" in text
-    assert re.search(r'allowed_methods\s*=\s*\["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"\]', text)
-    policy = re.search(r'resource "aws_cloudfront_origin_request_policy" "api" \{.*?\n\}', text, re.S).group(0)
+    assert 'caching_disabled = "4135ea2d-6df8-44a3-9df3-4b5a84be39ad"' in flat(tf_block(tf_text("main.tf"), "locals"))
+    api = flat(tf_block(distribution_block(), "ordered_cache_behavior"))
+    assert 'path_pattern = "/api/*"' in api and 'target_origin_id = "api"' in api
+    assert "cache_policy_id = local.caching_disabled" in api
+    assert "origin_request_policy_id = aws_cloudfront_origin_request_policy.api.id" in api
+    assert re.search(r'allowed_methods = \["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"\]', api)
+    policy = resource_block("aws_cloudfront_origin_request_policy", "api")
     assert "CloudFront-Viewer-Address" in policy and "Host" not in policy
-    assert "logging_config" not in text
+    assert "logging_config" not in distribution_block()
+
+
+def test_the_page_path_is_cached_and_both_paths_carry_the_security_headers():
+    distribution = distribution_block()
+    default = flat(tf_block(distribution, "default_cache_behavior"))
+    api = flat(tf_block(distribution, "ordered_cache_behavior"))
+    assert 'target_origin_id = "site"' in default and "cache_policy_id = local.caching_optimized" in default
+    assert 'allowed_methods = ["GET", "HEAD"]' in default
+    for behavior in (default, api):
+        assert "response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id" in behavior
 
 
 def test_both_origins_sign_their_requests_with_an_origin_access_control():
-    text = tf_text("main.tf")
-    assert re.search(r'origin_access_control_origin_type\s*=\s*"s3"', text)
-    assert re.search(r'origin_access_control_origin_type\s*=\s*"lambda"', text)
-    assert len(re.findall(r'signing_behavior\s*=\s*"always"', text)) == 2
-    assert "origin_access_identity" not in text
+    for name, kind in (("site", "s3"), ("api", "lambda")):
+        block = flat(resource_block("aws_cloudfront_origin_access_control", name))
+        assert f'origin_access_control_origin_type = "{kind}"' in block
+        assert 'signing_behavior = "always"' in block and 'signing_protocol = "sigv4"' in block
+    origins = {re.search(r'origin_id\s*=\s*"(\w+)"', block).group(1): flat(block) for block in tf_blocks(distribution_block(), "origin")}
+    assert set(origins) == {"site", "api"}
+    for name in ("site", "api"):
+        assert f"origin_access_control_id = aws_cloudfront_origin_access_control.{name}.id" in origins[name]
+    assert "origin_access_identity" not in all_tf_text()
 
 
 def test_the_state_is_kept_in_s3_with_a_lockfile():
@@ -270,28 +338,52 @@ def test_the_state_is_kept_in_s3_with_a_lockfile():
     assert "use_lockfile = true" in flat(backend) and "encrypt = true" in flat(backend)
 
 
-def test_every_terraform_output_that_holds_an_arn_is_sensitive():
-    blocks = re.findall(r'output "[a-z_]+" \{.*?\n\}', tf_text("outputs.tf"), re.S)
-    assert blocks
-    for block in blocks:
-        if ".arn" in block:
-            assert "sensitive = true" in flat(block)
+def test_only_the_three_plain_outputs_are_visible_and_every_other_output_is_sensitive():
+    blocks = {re.search(r'output "(\w+)"', block).group(1): flat(block) for block in tf_blocks(tf_text("outputs.tf"), "output")}
+    visible = {name: re.search(r"value = (.+)", block).group(1) for name, block in blocks.items() if "sensitive = true" not in block}
+    assert visible == {
+        "site_bucket": "aws_s3_bucket.site.bucket",
+        "distribution_id": "aws_cloudfront_distribution.site.id",
+        "site_address": "aws_cloudfront_distribution.site.domain_name",
+    }
+    for name, block in blocks.items():
+        if name not in visible:
+            assert ".arn" in block, name
+    assert "account_id" not in tf_text("outputs.tf") and "aws_caller_identity" not in tf_text("outputs.tf")
 
 
 def test_the_lambda_matches_what_the_package_and_handler_expect():
-    text = tf_text("main.tf")
+    function = flat(resource_block("aws_lambda_function", "ask"))
     for setting in ('runtime = "python3.13"', 'architectures = ["arm64"]', 'handler = "housing_search.web.handler"',
-                    "memory_size = 512", "timeout = 30", "retention_in_days = 14"):
-        assert setting in flat(text)
-    for name in ("HOUSING_SEARCH_DATA", "TABLE", "OPENAI_KEY_PARAM", "SALT_PARAM", "DAILY_LIMIT"):
-        assert name in text
+                    "memory_size = 512", "timeout = 30", "role = aws_iam_role.runtime.arn"):
+        assert setting in function
+    assert "retention_in_days = 14" in flat(resource_block("aws_cloudwatch_log_group", "ask"))
+
+
+def test_the_log_holds_our_one_line_and_lambda_own_warnings_and_errors_only():
+    logging = flat(tf_block(resource_block("aws_lambda_function", "ask"), "logging_config"))
+    assert 'log_format = "JSON"' in logging
+    assert 'system_log_level = "WARN"' in logging and 'application_log_level = "INFO"' in logging
+    assert "log_group = aws_cloudwatch_log_group.ask.name" in logging
+    assert "logging_config" not in distribution_block()
+
+
+def test_the_runtime_role_carries_the_boundary_and_its_policy_names_only_what_the_code_uses():
+    role = flat(resource_block("aws_iam_role", "runtime"))
+    assert 'permissions_boundary = "arn:${local.partition}:iam::${local.account_id}:policy/housing-boundary"' in role
+    statements = policy_statements("runtime")
+    assert {name: (listed_strings(block, "actions"), listed_strings(block, "resources")) for name, block in statements.items()} == {
+        "ReadTheTwoSettings": (["ssm:GetParameter"], ["${local.parameter_arn}${local.key_param}", "${local.parameter_arn}${local.salt_param}"]),
+        "CountQuestions": (["dynamodb:UpdateItem"], ["aws_dynamodb_table.limits.arn"]),
+        "WriteOwnLog": (["logs:CreateLogStream", "logs:PutLogEvents"], ["${aws_cloudwatch_log_group.ask.arn}:*"]),
+    }
 
 
 def test_the_table_is_provisioned_with_a_time_to_live():
-    text = tf_text("main.tf")
-    assert 'billing_mode = "PROVISIONED"' in flat(text)
-    assert "read_capacity = 5" in flat(text) and "write_capacity = 5" in flat(text)
-    assert re.search(r'ttl \{\s*attribute_name = "expires"\s*enabled\s*=\s*true', text)
+    block = resource_block("aws_dynamodb_table", "limits")
+    assert 'billing_mode = "PROVISIONED"' in flat(block)
+    assert "read_capacity = 5" in flat(block) and "write_capacity = 5" in flat(block)
+    assert re.search(r'ttl \{\s*attribute_name = "expires"\s*enabled\s*=\s*true', block)
 
 
 def workflow_events(name):
@@ -430,3 +522,68 @@ def test_the_readme_explains_the_hosting_without_a_live_link():
     text = (ROOT / "README.md").read_text()
     assert "## Hosting" in text
     assert "cloudfront.net" not in text
+    assert "validated, not applied" in text and "no web interface" in text
+
+
+def test_the_readme_lists_the_deploy_steps_in_order_and_says_why_the_index_comes_first():
+    hosting = (ROOT / "README.md").read_text().split("## Hosting", 1)[1].split("\n## ", 1)[0]
+    steps = re.findall(r"^\d\. (.+)$", hosting, re.M)
+    assert len(steps) == 3
+    assert "bash infra/bootstrap.sh" in steps[0] and "CloudShell" in steps[0]
+    for name in ("AWS_ROLE_ARN", "AWS_BUCKET", "AWS_REGION"):
+        assert name in steps[1]
+    assert steps[2].index("index workflow") < steps[2].index("deploy workflow") and "push to main" in steps[2]
+    assert "index comes first because" in steps[2]
+    assert "one JSON line per request from the code, plus Lambda's own warnings and errors" in hosting
+
+
+def test_the_state_bucket_is_kept_on_delete_and_removed_with_a_stack_that_never_finished():
+    bucket = resources_of("AWS::S3::Bucket")["StateBucket"]
+    assert bucket["DeletionPolicy"] == "RetainExceptOnCreate"
+    assert bucket["UpdateReplacePolicy"] == "Retain"
+
+
+def test_the_site_bucket_can_be_read_by_this_distribution_only():
+    statements = policy_statements("site_bucket")
+    read = flat(statements["ReadFromThisDistributionOnly"])
+    assert 'actions = ["s3:GetObject"]' in read and 'identifiers = ["cloudfront.amazonaws.com"]' in read
+    assert 'type = "Service"' in read
+    condition = tf_block(statements["ReadFromThisDistributionOnly"], "condition")
+    assert flat(condition).strip() == flat('''condition {
+      test = "StringEquals"
+      variable = "AWS:SourceArn"
+      values = [aws_cloudfront_distribution.site.arn]
+    }''')
+    assert "effect" not in read
+
+
+def cloudfront_statements():
+    found = []
+    for body in resources_of("AWS::IAM::ManagedPolicy").values():
+        if body["Properties"]["ManagedPolicyName"].startswith("housing-deploy"):
+            found.extend(s for s in statements_of(body["Properties"]["PolicyDocument"]) if s["Effect"] == "Allow")
+    return [s for s in found if any(a.startswith("cloudfront:") for a in listed(s["Action"]))]
+
+
+def test_every_cloudfront_distribution_action_of_the_deploy_role_needs_the_project_tag():
+    tagged = {"CloudFrontCreateWithTag": "aws:RequestTag/project", "CloudFrontTagOnCreate": "aws:RequestTag/project",
+              "CloudFrontOwnDistribution": "aws:ResourceTag/project"}
+    seen = set()
+    for statement in cloudfront_statements():
+        actions = listed(statement["Action"])
+        distribution = any("Distribution" in a or a in ("cloudfront:TagResource", "cloudfront:CreateInvalidation", "cloudfront:GetInvalidation") for a in actions)
+        if distribution:
+            seen.add(statement["Sid"])
+            assert statement["Condition"] == {"StringEquals": {tagged[statement["Sid"]]: "housing"}}, statement["Sid"]
+    assert seen == set(tagged)
+
+
+def test_the_deploy_role_makes_a_function_url_only_with_signed_requests_and_lets_in_only_cloudfront():
+    statements = [s for body in resources_of("AWS::IAM::ManagedPolicy").values() if body["Properties"]["ManagedPolicyName"] == "housing-deploy-compute"
+                  for s in statements_of(body["Properties"]["PolicyDocument"])]
+    url = [s for s in statements if {"lambda:CreateFunctionUrlConfig", "lambda:UpdateFunctionUrlConfig"} & set(listed(s["Action"]))]
+    assert len(url) == 1 and set(listed(url[0]["Action"])) == {"lambda:CreateFunctionUrlConfig", "lambda:UpdateFunctionUrlConfig"}
+    assert url[0]["Condition"] == {"StringEquals": {"lambda:FunctionUrlAuthType": "AWS_IAM"}}
+    permission = [s for s in statements if "lambda:AddPermission" in listed(s["Action"])]
+    assert len(permission) == 1 and listed(permission[0]["Action"]) == ["lambda:AddPermission"]
+    assert permission[0]["Condition"] == {"StringEquals": {"lambda:Principal": "cloudfront.amazonaws.com"}}

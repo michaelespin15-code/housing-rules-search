@@ -19,7 +19,7 @@ Conditions:
 Resources:
   StateBucket:
     Type: AWS::S3::Bucket
-    DeletionPolicy: Retain
+    DeletionPolicy: RetainExceptOnCreate
     UpdateReplacePolicy: Retain
     Metadata:
       checkov:

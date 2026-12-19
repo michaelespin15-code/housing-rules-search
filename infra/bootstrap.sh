@@ -27,15 +27,57 @@ need_sign_in() {
   fi
 }
 
-stack_status() {
-  aws cloudformation describe-stacks --stack-name "$STACK" --query 'Stacks[0].StackStatus' --output text 2>/dev/null || true
+region() {
+  say "${AWS_REGION:-${AWS_DEFAULT_REGION:-}}"
 }
 
+# Prints the stack status, ABSENT when AWS says the stack does not exist, UNREADABLE for any other answer.
+stack_status() {
+  local reply
+  if reply=$(aws cloudformation describe-stacks --stack-name "$STACK" --query 'Stacks[0].StackStatus' --output text 2>&1); then
+    say "$reply"
+  elif [[ "$reply" == *ValidationError* && "$reply" == *"does not exist"* ]]; then
+    say ABSENT
+  else
+    say UNREADABLE
+  fi
+}
+
+# Only a stack that never finished its first make can be removed. A working or updating stack is never touched.
 remove_failed_leftover() {
   case "$(stack_status)" in
-    ROLLBACK_COMPLETE | CREATE_FAILED)
-      aws cloudformation delete-stack --stack-name "$STACK"
-      aws cloudformation wait stack-delete-complete --stack-name "$STACK"
+    ROLLBACK_COMPLETE | ROLLBACK_FAILED | CREATE_FAILED | REVIEW_IN_PROGRESS)
+      aws cloudformation delete-stack --stack-name "$STACK" || true
+      aws cloudformation wait stack-delete-complete --stack-name "$STACK" || true
+      ;;
+  esac
+}
+
+where_to_look() {
+  say "To see it, open CloudFormation in the AWS console, check that the Region at the top right is $(region), and open the stack named $STACK. Its Events tab says what went wrong." >&2
+}
+
+say_what_is_left() {
+  local status
+  status=$(stack_status)
+  case "$status" in
+    ABSENT)
+      stop "nothing was left behind from this attempt. Fix the reason above and run this again."
+      ;;
+    UPDATE_ROLLBACK_COMPLETE)
+      say "The change did not go through. Your earlier setup is still there and unchanged." >&2
+      where_to_look
+      stop "fix the reason above and run this again."
+      ;;
+    UNREADABLE)
+      say "AWS could not read the stack status just now, so this script could not read what is left. The stack $STACK may still be there." >&2
+      where_to_look
+      stop "check that page before you run this again."
+      ;;
+    *)
+      say "The stack $STACK is still there, in the state $status." >&2
+      where_to_look
+      stop "look at that page before you run this again."
       ;;
   esac
 }
@@ -76,7 +118,7 @@ make_stack() {
     --parameter-overrides "BudgetEmail=$email" "CreateOidcProvider=$provider" >/dev/null; then
     explain_failure
     remove_failed_leftover
-    stop "nothing was left behind from this attempt. Fix the reason above and run this again."
+    say_what_is_left
   fi
 }
 
@@ -86,7 +128,14 @@ stack_output() {
 }
 
 parameter_exists() {
-  aws ssm get-parameter --name "$1" >/dev/null 2>&1
+  local reply
+  if reply=$(aws ssm get-parameter --name "$1" --query Parameter.Name --output text 2>&1); then
+    return 0
+  fi
+  if [[ "$reply" == *ParameterNotFound* ]]; then
+    return 1
+  fi
+  stop "AWS would not say whether $1 is already stored, so nothing was stored or replaced. Run this again in a minute."
 }
 
 store_secure_string() {
@@ -128,9 +177,27 @@ print_results() {
   say "  AWS_REGION    $(stack_output Region)"
 }
 
+confirm_region() {
+  local answer
+  printf 'This will set up AWS in the Region %s. Every later run must use this same Region, or it will make a second copy. Go on? (y/n): ' "$(region)" >&2
+  read -r answer
+  case "$answer" in
+    y | Y | yes | YES) ;;
+    *) stop "nothing was changed." ;;
+  esac
+}
+
+stop_if_stack_unreadable() {
+  if [ "$(stack_status)" = UNREADABLE ]; then
+    stop "AWS could not read the stack status just now, so this script could not tell whether an earlier try left anything. Run this again in a minute."
+  fi
+}
+
 main() {
   local email provider
   need_sign_in
+  confirm_region
+  stop_if_stack_unreadable
   printf 'Email address for the monthly cost alert. It is typed here and never saved in the repository: ' >&2
   read -r email
   remove_failed_leftover

@@ -221,6 +221,13 @@ resource "aws_lambda_function" "ask" {
     }
   }
 
+  logging_config {
+    log_format            = "JSON"
+    system_log_level      = "WARN"
+    application_log_level = "INFO"
+    log_group             = aws_cloudwatch_log_group.ask.name
+  }
+
   depends_on = [aws_cloudwatch_log_group.ask, aws_iam_role_policy.runtime]
 }
 
