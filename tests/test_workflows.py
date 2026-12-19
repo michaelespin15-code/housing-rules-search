@@ -1,4 +1,7 @@
+import hashlib
+import os
 import re
+import subprocess
 from pathlib import Path
 
 import yaml
@@ -38,6 +41,34 @@ def test_pages_pass_between_the_jobs_as_an_artifact():
     jobs = load("index.yml")["jobs"]
     assert steps_using(jobs["prepare"], "actions/upload-artifact@")
     assert steps_using(jobs["index"], "actions/download-artifact@")
+
+
+def page_check_step():
+    steps = load("index.yml")["jobs"]["prepare"]["steps"]
+    position = next(number for number, step in enumerate(steps) if "PAGES_SHA256" in str(step))
+    return position, steps
+
+
+def test_the_pages_are_checked_after_ingest_and_before_they_are_handed_over():
+    position, steps = page_check_step()
+    assert "ingest" in steps[position - 1]["run"]
+    assert steps[position + 1]["uses"].startswith("actions/upload-artifact@")
+
+
+def test_pages_that_differ_from_the_measured_ones_stop_the_index(tmp_path):
+    position, steps = page_check_step()
+    (tmp_path / "pages.jsonl").write_text("other pages\n")
+    environment = {**os.environ, "HOUSING_SEARCH_DATA": str(tmp_path), **steps[position]["env"]}
+    differing = subprocess.run(["bash", "-e", "-c", steps[position]["run"]], env=environment, capture_output=True, text=True)
+    assert differing.returncode != 0
+    assert "no longer match" in differing.stdout
+    environment["PAGES_SHA256"] = hashlib.sha256(b"other pages\n").hexdigest()
+    same = subprocess.run(["bash", "-e", "-c", steps[position]["run"]], env=environment, capture_output=True, text=True)
+    assert same.returncode == 0
+
+
+def test_pypdf_is_pinned_to_the_version_that_made_the_measured_pages():
+    assert '"pypdf==6.14.2"' in (ROOT / "pyproject.toml").read_text()
 
 
 def test_the_role_is_a_secret_and_the_account_id_is_masked():
