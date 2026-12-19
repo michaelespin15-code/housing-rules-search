@@ -44,7 +44,7 @@ locals {
 }
 
 resource "aws_s3_bucket" "site" {
-  # checkov:skip=CKV_AWS_18:Access logs would record every visit, and the page keeps no visitor records.
+  # checkov:skip=CKV_AWS_18:Access logs would record every visit with its address, and the only visitor record is a hashed address in the counter table, kept about two days.
   # checkov:skip=CKV_AWS_21:The page files are rebuilt from git on every deploy, so old versions add cost and no recovery.
   # checkov:skip=CKV_AWS_144:One Region is enough for files that a deploy rebuilds in a minute.
   # checkov:skip=CKV_AWS_145:The S3 managed key protects public page files. A customer key adds a monthly fee and protects nothing private.
@@ -146,7 +146,7 @@ resource "aws_dynamodb_table" "limits" {
 
 resource "aws_cloudwatch_log_group" "ask" {
   # checkov:skip=CKV_AWS_158:The log holds one JSON line per request with a status and a time. It holds no question text, so a customer key adds a fee and protects nothing.
-  # checkov:skip=CKV_AWS_338:The plan keeps 14 days of logs, and a year would hold more request lines than anyone reads.
+  # checkov:skip=CKV_AWS_338:Logs are kept 14 days, and a year would hold more request lines than anyone reads.
   name              = "/aws/lambda/${local.function_name}"
   retention_in_days = 14
 }
@@ -300,7 +300,7 @@ resource "aws_cloudfront_response_headers_policy" "security" {
 
 resource "aws_cloudfront_distribution" "site" {
   # checkov:skip=CKV_AWS_68:A web firewall costs more each month than the whole page. The daily counter inside the function caps the paid work.
-  # checkov:skip=CKV_AWS_86:Access logs would keep every visitor address and request path, and the page promises to keep nothing of the kind.
+  # checkov:skip=CKV_AWS_86:Access logs would keep every visitor address and request path, and the page promises only that questions are not stored.
   # checkov:skip=CKV_AWS_174:The default cloudfront.net certificate fixes the minimum TLS version at TLS 1.0 and AWS allows no change without a custom domain.
   # checkov:skip=CKV_AWS_374:The page is public and meant for anyone who asks about New York City housing rules, wherever they are.
   # checkov:skip=CKV2_AWS_42:A custom certificate needs a domain name the page does not have. The default cloudfront.net certificate carries it.

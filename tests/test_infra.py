@@ -288,7 +288,7 @@ def test_the_two_secrets_are_named_and_never_a_terraform_value():
         assert forbidden not in text
 
 
-def test_the_page_is_served_with_exactly_the_planned_security_headers():
+def test_the_page_is_served_with_exactly_these_security_headers():
     text = tf_text("main.tf")
     assert 'csp = "' + EXPECTED_CSP + '"' in flat(tf_block(text, "locals"))
     policy = flat(resource_block("aws_cloudfront_response_headers_policy", "security"))
@@ -465,7 +465,7 @@ def test_the_account_id_stays_out_of_public_logs():
     assert "terraform show" not in run_text and "terraform output -json" not in run_text
 
 
-def test_deploy_follows_the_planned_order():
+def test_deploy_runs_its_steps_in_this_order():
     steps = workflow("deploy.yml")["jobs"]["deploy"]["steps"]
     order = [step["id"] for step in steps if "id" in step]
     assert order == ["limit", "page", "credentials", "index", "package", "init", "plan", "apply", "upload", "invalidate"]
@@ -503,11 +503,14 @@ def test_no_account_id_email_address_or_key_in_any_tracked_file():
             assert not found, f"{label} in {path.relative_to(ROOT)}: {found[:2]}"
 
 
-def test_no_em_dash_and_no_planning_words_in_the_new_files():
+def test_no_em_dash_in_any_infra_file_workflow_script_or_the_readme():
+    checked = 0
     for path in text_files():
-        if path.suffix in {".tf", ".yaml", ".yml", ".sh", ".hcl"} or path.name == "README.md":
+        if path.suffix in {".tf", ".yaml", ".yml", ".sh", ".hcl", ".py"} or path.name == "README.md":
+            checked += 1
             text = path.read_text(errors="ignore")
             assert "\u2014" not in text, path.relative_to(ROOT)
+    assert checked >= 10
 
 
 def test_the_provider_lock_file_is_committed_and_no_state_or_plan_is():
@@ -587,3 +590,35 @@ def test_the_deploy_role_makes_a_function_url_only_with_signed_requests_and_lets
     permission = [s for s in statements if "lambda:AddPermission" in listed(s["Action"])]
     assert len(permission) == 1 and listed(permission[0]["Action"]) == ["lambda:AddPermission"]
     assert permission[0]["Condition"] == {"StringEquals": {"lambda:Principal": "cloudfront.amazonaws.com"}}
+
+
+def test_the_notes_in_the_terraform_say_what_the_page_really_keeps():
+    text = tf_text("main.tf")
+    for stale in ("keeps no visitor records", "promises to keep nothing", "The plan keeps"):
+        assert stale not in text
+    assert "Logs are kept 14 days" in text
+    access_log_note = re.search(r"checkov:skip=CKV_AWS_18:(.*)", text).group(1)
+    assert "hashed address" in access_log_note and "two days" in access_log_note
+    distribution_note = re.search(r"checkov:skip=CKV_AWS_86:(.*)", text).group(1)
+    assert "questions are not stored" in distribution_note
+
+
+def test_the_runtime_role_has_exactly_one_policy_and_nothing_else_is_attached_to_it():
+    text = all_tf_text()
+    attachers = re.findall(r'resource "(aws_iam_[a-z_]*(?:attachment|policies_exclusive|exclusive)[a-z_]*)"', text)
+    assert attachers == []
+    assert len(re.findall(r'resource "aws_iam_role_policy" ', text)) == 1
+    assert len(re.findall(r'resource "aws_iam_(?:user|group)_?[a-z_]*" ', text)) == 0
+    role = resource_block("aws_iam_role", "runtime")
+    assert "managed_policy_arns" not in role and "inline_policy" not in role
+    policy = flat(resource_block("aws_iam_role_policy", "runtime"))
+    assert "role = aws_iam_role.runtime.id" in policy and "policy = data.aws_iam_policy_document.runtime.json" in policy
+    assert sorted(re.findall(r"aws_iam_role\.runtime\.\w+", text)) == ["aws_iam_role.runtime.arn", "aws_iam_role.runtime.id"]
+
+
+def test_the_page_bucket_blocks_every_kind_of_public_access():
+    block = resource_block("aws_s3_bucket_public_access_block", "site")
+    assert "bucket = aws_s3_bucket.site.id" in flat(block)
+    settings = dict(re.findall(r"^\s*(\w+)\s*=\s*(\w+)\s*$", block, re.M))
+    settings.pop("bucket", None)
+    assert settings == {"block_public_acls": "true", "block_public_policy": "true", "ignore_public_acls": "true", "restrict_public_buckets": "true"}
