@@ -40,5 +40,7 @@ class Ledger:
         cost = dollars_for(model, input_tokens, output_tokens)
         self.spent += cost
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps({"spent_usd": round(self.spent, 6)}))
+        partial = self.path.with_name(self.path.name + ".partial")
+        partial.write_text(json.dumps({"spent_usd": round(self.spent, 6)}))
+        partial.replace(self.path)
         return cost

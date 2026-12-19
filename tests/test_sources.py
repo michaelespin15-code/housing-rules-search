@@ -75,6 +75,19 @@ def test_a_bad_file_on_disk_is_removed_when_the_fresh_bytes_fail_too(download, t
     assert len(download.fetched) == 1
 
 
+def test_the_message_does_not_say_nothing_was_kept_when_good_files_were(tmp_path, monkeypatch):
+    other = b"another listed document"
+    both = one_source() + [{"id": "y", "file": "y.pdf", "url": "https://example.test/y.pdf", "sha256": hashlib.sha256(other).hexdigest()}]
+    monkeypatch.setattr(sources, "PDF_DIR", tmp_path)
+    monkeypatch.setattr(sources, "load_sources", lambda: both)
+    monkeypatch.setattr(sources, "fetch", lambda url: other if url.endswith("y.pdf") else BAD)
+    with pytest.raises(SystemExit) as stopped:
+        sources.download_all()
+    assert (tmp_path / "y.pdf").read_bytes() == other and not (tmp_path / "x.pdf").exists()
+    assert "nothing was kept" not in str(stopped.value)
+    assert "the files that differ were not kept" in str(stopped.value)
+
+
 def test_a_failed_fetch_leaves_no_half_written_file(tmp_path, monkeypatch):
     monkeypatch.setattr(sources, "PDF_DIR", tmp_path)
     monkeypatch.setattr(sources, "load_sources", one_source)

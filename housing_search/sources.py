@@ -54,4 +54,4 @@ def download_all():
     PDF_DIR.mkdir(parents=True, exist_ok=True)
     changed = [source["id"] for source in load_sources() if not download_one(source)]
     if changed:
-        raise SystemExit(f"checksum differs from sources.json: {', '.join(changed)}. The publisher may have changed it; nothing was kept.")
+        raise SystemExit(f"checksum differs from sources.json: {', '.join(changed)}. The publisher may have changed it; the files that differ were not kept.")

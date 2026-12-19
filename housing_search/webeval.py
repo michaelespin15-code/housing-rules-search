@@ -148,7 +148,7 @@ def outside_ranges(summary):
 
 def refuse_second_paid_run():
     if (RESULTS_DIR / RESULT_NAME).exists():
-        raise SystemExit(f"{RESULT_NAME} already exists: the paid run is done once; report it, do not repeat it")
+        raise SystemExit(f"{RESULT_NAME} already exists; delete it to run again")
 
 
 def evaluate(questions, dry_run):

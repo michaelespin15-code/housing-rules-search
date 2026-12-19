@@ -51,7 +51,7 @@ def by_id(built):
     return {example["id"]: example for example in built["examples"]}
 
 
-def test_the_four_examples_come_in_the_agreed_order():
+def test_the_four_examples_come_in_a_fixed_order():
     assert [example["id"] for example in build()["examples"]] == ["tenant-06", "tenant-10", "tenant-02", "unanswerable-05"]
 
 

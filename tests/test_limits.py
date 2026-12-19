@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 
 import boto3
 import pytest
+from botocore.exceptions import ClientError
 from moto import mock_aws
 
 from housing_search.limits import take
@@ -81,5 +82,5 @@ def test_a_limit_of_zero_refuses_the_first_question(table):
 
 def test_an_unreadable_counter_raises_instead_of_allowing(table):
     table.delete()
-    with pytest.raises(Exception):
+    with pytest.raises(ClientError):
         take(table, ADDRESS, NOON, SALT)

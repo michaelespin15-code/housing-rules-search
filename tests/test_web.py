@@ -379,7 +379,7 @@ def test_an_index_without_vectors_is_503_with_no_count_and_the_next_request_trie
     assert aws.table.scan()["Items"] == []
 
 
-def test_the_client_has_the_agreed_timeout_attempts_deadline_and_a_ledger_per_new_york_day(monkeypatch, tmp_path):
+def test_the_client_has_the_set_timeout_attempts_deadline_and_a_ledger_per_new_york_day(monkeypatch, tmp_path):
     monkeypatch.setattr(web, "LEDGER_DIR", tmp_path)
     deadline = time.monotonic() + 20
     late = datetime(2026, 12, 20, 4, 59, tzinfo=timezone.utc)
@@ -418,7 +418,7 @@ def test_a_blank_answer_is_logged_as_a_code_check_refusal(setup, monkeypatch, ca
     assert set(body) == REFUSED_FIELDS and line["refused_by"] == "code check"
 
 
-def test_an_answered_reply_has_exactly_the_contract_fields_and_logs_no_refusal(setup, monkeypatch, capsys):
+def test_an_answered_reply_has_exactly_the_fields_the_page_reads_and_logs_no_refusal(setup, monkeypatch, capsys):
     good = json.dumps({"supported": True, "answer": "Fourteen days.", "citations": [{"passage": "P1", "quote": "The owner must return the deposit within 14 days."}]})
     status, body, line = refusal_log_line(setup, monkeypatch, capsys, good)
     assert set(body) == {"status", "answer", "sources", "notice"} and body["status"] == "answered"

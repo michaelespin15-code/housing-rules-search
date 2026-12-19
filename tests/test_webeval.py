@@ -91,7 +91,7 @@ def test_the_fake_model_cites_words_that_are_on_the_page(served):
     assert check_citations(data, hits)
 
 
-def test_the_run_stops_when_it_has_spent_more_than_the_task_may(served):
+def test_the_run_stops_when_it_has_spent_more_than_its_budget(served):
     totals = iter([0.4035, 0.4100, 0.4400])
     with pytest.raises(webeval.OverBudget):
         webeval.run_questions([question(f"single-{n:02d}") for n in range(1, 4)], webeval.id_by_url(),
@@ -119,5 +119,6 @@ def test_a_second_paid_run_is_refused_once_the_results_file_exists(tmp_path, mon
     monkeypatch.setattr(webeval, "RESULTS_DIR", tmp_path)
     webeval.refuse_second_paid_run()
     (tmp_path / "web.json").write_text("{}")
-    with pytest.raises(SystemExit):
+    with pytest.raises(SystemExit) as stopped:
         webeval.refuse_second_paid_run()
+    assert str(stopped.value) == "web.json already exists; delete it to run again"
