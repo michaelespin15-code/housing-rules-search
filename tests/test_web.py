@@ -1,5 +1,6 @@
 import base64
 import json
+import logging
 import time
 import types
 from datetime import datetime, timezone
@@ -387,3 +388,49 @@ def test_the_client_has_the_agreed_timeout_attempts_deadline_and_a_ledger_per_ne
     assert (client.timeout, client.attempts, client.deadline, client.key) == (6, 2, deadline, "sk-test-value")
     assert client.ledger.path == tmp_path / "spend-2026-12-19.json"
     assert web.make_client("sk-test-value", early, deadline).ledger.path == tmp_path / "spend-2026-12-20.json"
+
+
+REFUSED_FIELDS = {"status", "message", "notice"}
+
+
+def refusal_log_line(setup, monkeypatch, capsys, reply):
+    setup.client.replies = [reply]
+    monkeypatch.setattr(web.service, "ask", real_ask)
+    status, body, _ = call(event())
+    lines = [json.loads(line) for line in capsys.readouterr().out.splitlines() if line.strip()]
+    return status, body, lines[-1]
+
+
+@pytest.mark.parametrize("reply, who", [
+    (json.dumps({"supported": False}), "model"),
+    (json.dumps({"supported": True, "answer": "Yes.", "citations": [{"passage": "P1", "quote": "words that are not on that page at all"}]}), "code check"),
+    ("not json", "code check"),
+])
+def test_the_log_tells_a_model_refusal_from_a_code_check_refusal_and_the_reply_does_not(setup, monkeypatch, capsys, reply, who):
+    status, body, line = refusal_log_line(setup, monkeypatch, capsys, reply)
+    assert status == 200 and set(body) == REFUSED_FIELDS and body["status"] == "refused"
+    assert line["refused_by"] == who and QUESTION not in json.dumps(line)
+
+
+def test_a_blank_answer_is_logged_as_a_code_check_refusal(setup, monkeypatch, capsys):
+    blank = json.dumps({"supported": True, "answer": "  ", "citations": [{"passage": "P1", "quote": "The owner must return the deposit within 14 days."}]})
+    status, body, line = refusal_log_line(setup, monkeypatch, capsys, blank)
+    assert set(body) == REFUSED_FIELDS and line["refused_by"] == "code check"
+
+
+def test_an_answered_reply_has_exactly_the_contract_fields_and_logs_no_refusal(setup, monkeypatch, capsys):
+    good = json.dumps({"supported": True, "answer": "Fourteen days.", "citations": [{"passage": "P1", "quote": "The owner must return the deposit within 14 days."}]})
+    status, body, line = refusal_log_line(setup, monkeypatch, capsys, good)
+    assert set(body) == {"status", "answer", "sources", "notice"} and body["status"] == "answered"
+    assert line["refused_by"] is None
+
+
+def test_the_shared_answer_is_not_changed_by_the_handler(setup, monkeypatch):
+    refused = {"status": "refused", "message": "m", "notice": "n", "refused_by": "model"}
+    monkeypatch.setattr(web.service, "ask", lambda *a, **k: refused)
+    assert call(event())[1] == {"status": "refused", "message": "m", "notice": "n"}
+    assert refused["refused_by"] == "model"
+
+
+def test_boto3_credential_lines_are_not_logged_on_lambda():
+    assert logging.getLogger("botocore").level == logging.WARNING

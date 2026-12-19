@@ -74,3 +74,13 @@ def test_blank_answer_is_refused(pages, fake_sources):
     result = ask(QUESTION, index, FakeClient([raw]), fake_sources)
     assert result["status"] == "refused" and result["message"] == REFUSAL
     assert "sources" not in result and "answer" not in result
+
+
+def test_a_refusal_says_who_refused(pages, fake_sources):
+    index = build_index(pages)
+    by_model = ask(QUESTION, index, FakeClient([json.dumps({"supported": False})]), fake_sources)
+    by_check = ask(QUESTION, index, FakeClient(["not json"]), fake_sources)
+    blank = json.dumps({"supported": True, "answer": " ",
+                        "citations": [{"passage": label_for(index, "guide-a", 2), "quote": DEPOSIT_QUOTE}]})
+    by_blank = ask(QUESTION, index, FakeClient([blank]), fake_sources)
+    assert [r["refused_by"] for r in (by_model, by_check, by_blank)] == ["model", "code check", "code check"]

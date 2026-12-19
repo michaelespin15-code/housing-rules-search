@@ -2,6 +2,7 @@ import base64
 import binascii
 import ipaddress
 import json
+import logging
 import os
 import time
 import types
@@ -29,6 +30,8 @@ HEADERS = {"content-type": "application/json", "cache-control": "no-store"}
 BAD_QUESTION = {"status": "error", "code": "bad_question"}
 UNAVAILABLE = {"status": "error", "code": "unavailable"}
 NOT_FOUND = {"status": "error", "code": "not_found"}
+
+logging.getLogger("botocore").setLevel(logging.WARNING)
 
 cached = {}
 
@@ -133,7 +136,7 @@ def answer(event, now, deadline):
     if scope:
         return 429, {"status": "limited", "scope": scope}, scope
     result = service.ask(question, loaded.index, make_client(loaded.key, now, deadline))
-    return 200, result, "documents" if result.get("status") == "refused" else None
+    return 200, {key: value for key, value in result.items() if key != "refused_by"}, result.get("refused_by")
 
 
 def respond(status, body):
