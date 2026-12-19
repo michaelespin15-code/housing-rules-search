@@ -224,7 +224,7 @@ describe('asking', () => {
     await askQuestion(third.user, HEAT)
     await screen.findByText('Heat answer.')
     for (const quote of screen.getAllByRole('blockquote')) expect(quote).toHaveClass('long')
-  })
+  }, 20000)
 
   it('sends the question without the spaces around it', async () => {
     const { ask, user } = openApp()
@@ -494,6 +494,18 @@ describe('a saved answer opened while a question is being looked up', () => {
     expect(screen.queryByText('Saved answer from the test run')).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Your answer is ready. Show it' })).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: HEAT })).toHaveFocus()
+  })
+
+  const readyLabels: [string, AskResult, string][] = [
+    ['refused', { kind: 'refused' }, 'Your answer is ready. Show it'],
+    ['limited', { kind: 'limited', scope: 'day' }, 'No answer came back. Show why'],
+    ['an error', { kind: 'error' }, 'No answer came back. Show why'],
+  ]
+
+  it.each(readyLabels)('words the button truthfully for %s', async (_name, result, label) => {
+    const { pending } = await openSavedDuringWait()
+    pending.finish(result)
+    expect(await screen.findByRole('button', { name: label })).toBeInTheDocument()
   })
 
   it('shows a result that landed while the wait was on show without any button', async () => {

@@ -38,6 +38,10 @@ type Action =
   | { type: 'open'; id: string }
   | { type: 'show' }
 
+function readyLabel(landed: Landed): string {
+  return landed.result.kind === 'answered' || landed.result.kind === 'refused' ? 'Your answer is ready. Show it' : 'No answer came back. Show why'
+}
+
 function resultView(landed: Landed, focus: boolean): View {
   return { kind: 'result', question: landed.question, result: landed.result, arrival: landed.arrival, focus }
 }
@@ -284,7 +288,7 @@ export function App({ ask = askServer }: { ask?: Ask }) {
               <button className="btn" type="button" onClick={() => {
                   dispatch({ type: 'show' })
                 }}>
-                Your answer is ready. Show it
+                {readyLabel(held)}
               </button>
             ) : null}
           </div>
