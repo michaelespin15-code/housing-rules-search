@@ -39,22 +39,89 @@ def squash(text):
     return re.sub(r"[^a-z0-9]", "", text.lower())
 
 
+CLOSERS = {")": "(", "]": "[", "\u201d": "\u201c"}
+SENTENCE_ENDS = ".?!"
+
+
+def squashed_with_owners(text):
+    """squash(text), and for each kept character the index of the text character it came from."""
+    kept, owners = [], []
+    for position, char in enumerate(text):
+        for letter in squash(char):
+            kept.append(letter)
+            owners.append(position)
+    return "".join(kept), owners
+
+
+def joins_digits(text, separator_at):
+    before, after = separator_at - 1, separator_at + 1
+    return text[separator_at] in ",." and before >= 0 and after < len(text) and text[before].isdigit() and text[after].isdigit()
+
+
+def grow_to_whole_words(text, first, last):
+    while True:
+        if first > 0 and text[first - 1].isalnum():
+            first -= 1
+        elif first > 1 and joins_digits(text, first - 1) and text[first].isdigit():
+            first -= 2
+        elif last + 1 < len(text) and text[last + 1].isalnum():
+            last += 1
+        elif last + 2 < len(text) and joins_digits(text, last + 1) and text[last].isdigit():
+            last += 2
+        else:
+            return first, last
+
+
+def unclosed(words, closer):
+    return words.count(CLOSERS[closer]) > words.count(closer)
+
+
+def add_closing_marks(text, first, last):
+    ended = False
+    while last + 1 < len(text):
+        char = text[last + 1]
+        if char in CLOSERS and unclosed(text[first:last + 1], char):
+            last += 1
+        elif char in SENTENCE_ENDS and not ended:
+            ended = True
+            last += 1
+        else:
+            return last
+    return last
+
+
+def spacing_between(page_gap, quote_gap):
+    if not page_gap.strip() and not quote_gap.strip():
+        return " " if quote_gap else ""
+    return re.sub(r"\s+", " ", page_gap)
+
+
+def joined_core(quote, page_text, wanted, found):
+    page_owners = squashed_with_owners(page_text)[1][found:found + len(wanted)]
+    quote_owners = squashed_with_owners(quote)[1]
+    core = [page_text[page_owners[0]]]
+    for step in range(1, len(wanted)):
+        page_gap = page_text[page_owners[step - 1] + 1:page_owners[step]]
+        quote_gap = quote[quote_owners[step - 1] + 1:quote_owners[step]]
+        core.append(spacing_between(page_gap, quote_gap))
+        core.append(page_text[page_owners[step]])
+    return "".join(core), page_owners[0], page_owners[-1]
+
+
 def document_words(quote, page_text):
     """The page's own characters for a quote the check matched by letters and digits only."""
     wanted = squash(quote)
-    kept = [(position, char) for position, char in enumerate(page_text.lower()) if squash(char)]
-    found = "".join(char for _, char in kept).find(wanted) if wanted else -1
+    found = squashed_with_owners(page_text)[0].find(wanted) if wanted else -1
     if found < 0:
         return quote
-    first, last = kept[found][0], kept[found + len(wanted) - 1][0]
-    if first > 0 and page_text[first - 1] == "$":
-        first -= 1
-    if page_text[last + 1:last + 2] in ("%", "\u00b0"):
-        last += 1
-    if page_text[last + 1:last + 2] in (".", "?", "!"):
-        last += 1
-    words = re.sub(r"\s+", " ", page_text[first:last + 1])
-    return quote if re.sub(r"\s", "", words) == re.sub(r"\s", "", quote) else words
+    core, first, last = joined_core(quote, page_text, wanted, found)
+    start, end = grow_to_whole_words(page_text, first, last)
+    if start > 0 and page_text[start - 1] == "$":
+        start -= 1
+    if page_text[end + 1:end + 2] in ("%", "\u00b0"):
+        end += 1
+    end = add_closing_marks(page_text, start, end)
+    return page_text[start:first] + core + page_text[last + 1:end + 1]
 
 
 def parse_reply(raw):

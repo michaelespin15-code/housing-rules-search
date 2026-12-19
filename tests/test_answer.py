@@ -152,3 +152,60 @@ def test_a_citation_carries_the_documents_own_characters_but_the_saved_quotes_ar
     result = answer_question("deposit?", hits_for(pages), FakeClient([reply(citations=[{"passage": "P2", "quote": quote}])]), fake_sources)
     assert result["citations"][0]["quote"] == "The owner must return the deposit within 14 days after the tenant moves out"
     assert result["quotes"] == [quote]
+
+
+def test_document_words_takes_whole_numbers_and_words():
+    assert document_words("5 days", "Notice within 15 days of the move.") == "15 days"
+    assert document_words("1", "The deposit is $1,500 at most.") == "$1,500"
+    assert document_words("2", "Rent rose 2.5 percent last year.") == "2.5"
+    assert document_words("5 percent", "Rent rose 2.5 percent last year.") == "2.5 percent"
+    assert document_words("caf", "The caf\u00e9 opens at nine.") == "caf\u00e9"
+    assert document_words("1", "Add 1\u00bd cups of rice.") == "1\u00bd"
+    assert document_words("5,000", "It costs 5,000.00 in all.") == "5,000.00"
+
+
+def test_document_words_does_not_cross_a_comma_or_period_that_ends_a_sentence():
+    assert document_words("is 5", "The fee is 5, then more.") == "is 5"
+    assert document_words("is 5", "The fee is 5. Then more.") == "is 5."
+
+
+def test_document_words_closes_a_bracket_or_quote_it_opened():
+    assert document_words("the form (RTP-8", "File the form (RTP-8) with the clerk.") == "the form (RTP-8)"
+    assert document_words("the form (RTP-8) with", "File the form (RTP-8) with the clerk.") == "the form (RTP-8) with"
+    assert document_words("RTP-8", "File the form (RTP-8) with the clerk.") == "RTP-8"
+    assert document_words("the term held in trust", "Use the term \u201cheld in trust\u201d by the owner.") == "the term \u201cheld in trust\u201d"
+    assert document_words("see the list", "Pay now [see the list] or later.") == "see the list"
+    assert document_words("a list [see the list", "Pay a list [see the list] or later.") == "a list [see the list]"
+
+
+def test_document_words_takes_a_period_and_a_closer_in_the_pages_order():
+    assert document_words("Pay (see the rule", "Pay (see the rule.) Then wait.") == "Pay (see the rule.)"
+    assert document_words("see the rule", "Pay (see the rule.) Then wait.") == "see the rule."
+    assert document_words("said yes", "He said \u201cyes.\u201d Then left.") == "said \u201cyes.\u201d"
+    assert document_words("said yes", "He said \u201cyes\u201d. Then left.") == "said \u201cyes\u201d."
+    assert document_words("said yes", "He said \u201cyes\u201d.. Then left.") == "said \u201cyes\u201d."
+
+
+def test_document_words_does_not_shift_after_a_character_that_changes_length_in_lower_case():
+    page = "\u0130stanbul office. The owner must return the deposit, unless agreed."
+    assert document_words("The owner must return the deposit", page) == "The owner must return the deposit"
+    assert document_words("istanbul office", page) == "\u0130stanbul office."
+    many = "\u0130" * 30 + " The rent is due."
+    assert document_words("The rent is due", many) == "The rent is due."
+
+
+def test_document_words_uses_the_quotes_spacing_where_the_page_has_only_whitespace_or_nothing():
+    assert document_words("residential tenants rights guide", "Residential T enants Rights Guide here") == "Residential Tenants Rights Guide"
+    assert document_words("residential tenants' rights guide", "The Residential T enants\u2019 Rights Guide here") == "Residential Tenants\u2019 Rights Guide"
+    assert document_words("the owner must", "Theownermust return") == "The owner must"
+    assert document_words("the owner must", "The  owner\n must return") == "The owner must"
+
+
+def test_document_words_uses_the_pages_characters_where_the_page_has_punctuation():
+    assert document_words("end next", "The end. Next step.") == "end. Next"
+    assert document_words("end next", "The end Next step.") == "end Next"
+
+
+def test_document_words_never_raises_for_an_empty_or_missing_quote():
+    assert document_words("", LATE_PAGE) == ""
+    assert document_words("!!!", LATE_PAGE) == "!!!"
