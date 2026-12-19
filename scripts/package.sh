@@ -20,21 +20,33 @@ for needed in chunks.jsonl vectors.npy; do
   fi
 done
 
-stage=$(mktemp -d)
-trap 'rm -r "$stage"' EXIT
+if [ -d "$out" ]; then
+  echo "package.sh: $out is a directory; give a file name for the zip" >&2
+  exit 1
+fi
+if [ ! -d "$(dirname "$out")" ]; then
+  echo "package.sh: the folder for $out does not exist" >&2
+  exit 1
+fi
+
+work=$(mktemp -d)
+trap 'rm -r "$work"' EXIT
+stage=$work/stage
+mkdir "$stage"
 
 "$python_bin" -m pip install --quiet --no-deps --only-binary=:all: --target "$stage" \
   --platform "$platform" --implementation cp --python-version 3.13 --abi cp313 \
   "numpy==$NUMPY_VERSION" "tzdata==$TZDATA_VERSION"
 
 rm -r "$stage/bin"
-cp -r "$repo/housing_search" "$stage/housing_search"
+mkdir "$stage/housing_search"
+cp "$repo"/housing_search/*.py "$stage/housing_search/"
 cp "$repo/sources.json" "$stage/sources.json"
 mkdir "$stage/index_0"
 cp "$index_dir/chunks.jsonl" "$index_dir/vectors.npy" "$stage/index_0/"
 find "$stage" -name __pycache__ -type d -prune -exec rm -r {} +
 
-"$python_bin" - "$stage" "$out" <<'PY'
+"$python_bin" - "$stage" "$work/package.zip" <<'PY'
 import os
 import sys
 import zipfile
@@ -43,13 +55,12 @@ stage, out = sys.argv[1:]
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 names = sorted(os.path.relpath(os.path.join(folder, name), stage)
                for folder, _, files in os.walk(stage) for name in files)
-temporary = out + ".partial"
-with zipfile.ZipFile(temporary, "w", zipfile.ZIP_DEFLATED) as archive:
+with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
     for name in names:
         entry = zipfile.ZipInfo(name, FIXED_TIME)
         entry.external_attr = 0o644 << 16
         entry.compress_type = zipfile.ZIP_DEFLATED
         with open(os.path.join(stage, name), "rb") as handle:
             archive.writestr(entry, handle.read())
-os.replace(temporary, out)
 PY
+mv "$work/package.zip" "$out"

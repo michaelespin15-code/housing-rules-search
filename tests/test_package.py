@@ -1,5 +1,6 @@
 import hashlib
 import os
+import shutil
 import socket
 import subprocess
 import sys
@@ -100,4 +101,50 @@ def test_a_missing_index_file_stops_the_build_with_its_name(tmp_path, missing):
     done = build(index, tmp_path / "out.zip")
     assert done.returncode != 0
     assert missing in done.stderr
+    assert not (tmp_path / "out.zip").exists()
+
+
+def copy_of_repo(destination):
+    (destination / "scripts").mkdir(parents=True)
+    shutil.copy(SCRIPT, destination / "scripts" / "package.sh")
+    shutil.copy(ROOT / "sources.json", destination)
+    shutil.copytree(ROOT / "housing_search", destination / "housing_search", ignore=shutil.ignore_patterns("__pycache__"))
+    return destination
+
+
+def test_only_python_files_of_the_package_are_copied(tmp_path):
+    repo = copy_of_repo(tmp_path / "repo")
+    for planted in (".env", "spend.json", "notes.txt", "contract.pdf"):
+        (repo / "housing_search" / planted).write_text("private")
+    index = write_index(tmp_path / "index_0")
+    done = subprocess.run(["bash", str(repo / "scripts" / "package.sh"), str(index), str(tmp_path / "out.zip")],
+                          capture_output=True, text=True, env={**os.environ, "PYTHON": sys.executable}, timeout=300)
+    assert done.returncode == 0, done.stderr
+    names = names_in(tmp_path / "out.zip")
+    assert "housing_search/web.py" in names
+    assert [name for name in names if name.startswith("housing_search/") and not name.endswith(".py")] == []
+
+
+def test_an_output_path_that_is_a_directory_is_named_as_one(tmp_path):
+    index = write_index(tmp_path / "index_0")
+    (tmp_path / "folder").mkdir()
+    done = build(index, tmp_path / "folder")
+    assert done.returncode != 0
+    assert "package.sh:" in done.stderr and "is a directory" in done.stderr and "folder" in done.stderr
+    assert list(tmp_path.rglob("*.partial")) == []
+
+
+def test_an_output_folder_that_does_not_exist_stops_the_build_with_its_name(tmp_path):
+    index = write_index(tmp_path / "index_0")
+    done = build(index, tmp_path / "nowhere" / "out.zip")
+    assert done.returncode != 0
+    assert "package.sh:" in done.stderr and "nowhere" in done.stderr
+    assert list(tmp_path.rglob("*.partial")) == []
+
+
+def test_no_partial_file_is_left_after_a_failed_build(tmp_path):
+    index = write_index(tmp_path / "index_0")
+    done = build(index, tmp_path / "out.zip", platform="not_a_platform")
+    assert done.returncode != 0
+    assert list(tmp_path.rglob("*.partial")) == []
     assert not (tmp_path / "out.zip").exists()

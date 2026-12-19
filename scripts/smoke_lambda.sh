@@ -9,20 +9,39 @@ repo=$(cd "$(dirname "$0")/.." && pwd)
 work=$(mktemp -d)
 containers=()
 
-stop_containers() {
-  if [ "${#containers[@]}" -gt 0 ]; then docker stop "${containers[@]}" >/dev/null; fi
+clean_up() {
+  local status=$?
+  if [ "${#containers[@]}" -gt 0 ]; then
+    if [ "$status" -ne 0 ]; then
+      for id in "${containers[@]}"; do echo "--- logs of $id" >&2; docker logs "$id" >&2 || true; done
+    fi
+    docker stop "${containers[@]}" >/dev/null || true
+    docker rm "${containers[@]}" >/dev/null || true
+  fi
   rm -r "$work"
 }
-trap stop_containers EXIT
+trap clean_up EXIT
 
 unzip -q "$zip_file" -d "$work/task"
 cp "$repo/tests/lambda_smoke/fakehandler.py" "$work/task/"
 chmod -R a+rX "$work/task"
 
 start_function() {
-  docker run -d --rm -p 127.0.0.1::8080 -v "$work/task:/var/task:ro" \
+  local id
+  id=$(docker create -p 127.0.0.1::8080 -v "$work/task:/var/task:ro" \
     -e HOUSING_SEARCH_DATA=/var/task -e DAILY_LIMIT=200 -e OPENAI_KEY_PARAM=key -e SALT_PARAM=salt -e TABLE=counter \
-    -e AWS_DEFAULT_REGION=us-east-1 "$image" "$1"
+    -e AWS_DEFAULT_REGION=us-east-1 "$image" "$1")
+  containers+=("$id")
+  docker start "$id" >/dev/null
+}
+
+require_running() {
+  for id in "${containers[@]}"; do
+    if [ "$(docker inspect -f '{{.State.Running}}' "$id")" != "true" ]; then
+      echo "smoke_lambda.sh: the function in container $id stopped at start" >&2
+      exit 1
+    fi
+  done
 }
 
 invoke() {
@@ -55,13 +74,14 @@ timed() {
   elapsed=$(python3 -c "import sys; print(round($(date +%s.%N) - $started, 2))")
 }
 
-real=$(start_function housing_search.web.handler)
-containers+=("$real")
-fake=$(start_function fakehandler.handler)
-containers+=("$fake")
+start_function housing_search.web.handler
+start_function fakehandler.handler
+real=${containers[0]}
+fake=${containers[1]}
+sleep "${SMOKE_START_WAIT:-3}"
+require_running
 real_port=$(docker port "$real" 8080/tcp | head -1 | sed 's/.*://')
 fake_port=$(docker port "$fake" 8080/tcp | head -1 | sed 's/.*://')
-sleep 3
 
 echo "machine: $(docker exec "$fake" uname -m)"
 docker exec -e PYTHONPATH=/var/task "$fake" /var/lang/bin/python3 -c \
