@@ -72,6 +72,11 @@ housing-search eval && housing-search report
 
 `docker build -t housing-search .` builds the same command line.
 
+## Hosting
+
+`infra/` describes hosting for a small public page that sends questions to this search code: a one-time CloudShell script (`bootstrap.sh`) that makes the state bucket, a deploy role only `main` can assume and a $5 cost alert, Terraform (`main.tf`) for the function, its counter table and CloudFront, and `.github/workflows/deploy.yml`. It is validated, not applied: nothing has been deployed from it.
+The page keeps no question text. The function log holds one JSON line per request, and CloudFront access logs are off.
+
 ## Limits
 
 - The check proves a quote is on a retrieved page. It does not prove the quote supports the claim. Example: asked about a monthly pet fee (the documents say nothing about fees) hybrid answered "cannot charge a monthly pet fee" and quoted the pets page, 3 runs out of 3.

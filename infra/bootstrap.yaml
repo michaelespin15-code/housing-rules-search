@@ -1,0 +1,423 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Run once. The state and index bucket, the GitHub sign-in provider, the deploy role with its permissions boundary, and a monthly cost alert.
+
+Parameters:
+  BudgetEmail:
+    Type: String
+    Description: Where the cost alert is sent. Typed when the stack is created, never kept in the repository.
+    AllowedPattern: "[^@\\s]+@[^@\\s]+\\.[^@\\s]+"
+    ConstraintDescription: Enter an email address.
+  CreateOidcProvider:
+    Type: String
+    Description: Say false only when this account already has the GitHub sign-in provider, because an account can hold one.
+    AllowedValues: ["true", "false"]
+    Default: "true"
+
+Conditions:
+  MakeOidcProvider: !Equals [!Ref CreateOidcProvider, "true"]
+
+Resources:
+  StateBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_18
+            comment: Access logs would record every request for the state and index files and cost more than they protect.
+          - id: CKV_AWS_144
+            comment: One copy in one Region is enough for state that Terraform can rebuild and an index the workflow can rebuild.
+          - id: CKV_AWS_145
+            comment: Server-side encryption with the S3 key. A customer key adds a monthly fee and no reader this bucket does not already trust.
+          - id: CKV2_AWS_62
+            comment: Nothing listens for events from this bucket.
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      VersioningConfiguration:
+        Status: Enabled
+      LifecycleConfiguration:
+        Rules:
+          - Id: drop-old-versions
+            Status: Enabled
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 90
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 7
+
+  StateBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref StateBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: RefuseUnencryptedTransport
+            Effect: Deny
+            Principal: "*"
+            Action: s3:*
+            Resource:
+              - !GetAtt StateBucket.Arn
+              - !Sub "${StateBucket.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: false
+
+  GithubProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: MakeOidcProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList:
+        - sts.amazonaws.com
+
+  BoundaryPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: housing-boundary
+      Description: The most any role made by the deploy role can ever do.
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: ReadTheTwoSettings
+            Effect: Allow
+            Action: ssm:GetParameter
+            Resource: !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/housing-search/*"
+          - Sid: CountQuestions
+            Effect: Allow
+            Action: dynamodb:UpdateItem
+            Resource: !Sub "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/housing-*"
+          - Sid: WriteOwnLog
+            Effect: Allow
+            Action:
+              - logs:CreateLogStream
+              - logs:PutLogEvents
+            Resource: !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/housing-*:*"
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: housing-deploy
+      Description: Assumed by the GitHub workflow on main to deploy the housing question page.
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - MakeOidcProvider
+                - !Ref GithubProvider
+                - !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com"
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: repo:michaelespin15-code@264898131/housing-rules-search@1503437077:ref:refs/heads/main
+
+  StoragePolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: housing-deploy-storage
+      Roles: [!Ref DeployRole]
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: StateFile
+            Effect: Allow
+            Action:
+              - s3:GetObject
+              - s3:PutObject
+            Resource: !Sub "${StateBucket.Arn}/state/housing.tfstate"
+          - Sid: StateLockFile
+            Effect: Allow
+            Action:
+              - s3:GetObject
+              - s3:PutObject
+              - s3:DeleteObject
+            Resource: !Sub "${StateBucket.Arn}/state/housing.tfstate.tflock"
+          - Sid: ListStateAndIndex
+            Effect: Allow
+            Action: s3:ListBucket
+            Resource: !GetAtt StateBucket.Arn
+            Condition:
+              StringLike:
+                s3:prefix:
+                  - state/*
+                  - index/*
+          - Sid: IndexFiles
+            Effect: Allow
+            Action:
+              - s3:GetObject
+              - s3:PutObject
+              - s3:AbortMultipartUpload
+            Resource: !Sub "${StateBucket.Arn}/index/*"
+          - Sid: SiteBucketSettings
+            Effect: Allow
+            Action:
+              - s3:CreateBucket
+              - s3:DeleteBucket
+              - s3:ListBucket
+              - s3:GetBucket*
+              - s3:GetAccelerateConfiguration
+              - s3:GetEncryptionConfiguration
+              - s3:GetLifecycleConfiguration
+              - s3:GetReplicationConfiguration
+              - s3:PutBucketPolicy
+              - s3:DeleteBucketPolicy
+              - s3:PutBucketPublicAccessBlock
+              - s3:PutEncryptionConfiguration
+              - s3:PutBucketOwnershipControls
+              - s3:PutBucketTagging
+            Resource: !Sub "arn:${AWS::Partition}:s3:::housing-site-*"
+          - Sid: SiteFiles
+            Effect: Allow
+            Action:
+              - s3:PutObject
+              - s3:DeleteObject
+              - s3:AbortMultipartUpload
+            Resource: !Sub "arn:${AWS::Partition}:s3:::housing-site-*/*"
+
+  EdgePolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_111
+            comment: CloudFront has no resource type for creating a distribution or a policy, so AWS allows only a star there. The distribution create is tied to the project tag, and every later change is tied to the resource tag or the policy ARN.
+    Properties:
+      ManagedPolicyName: housing-deploy-edge
+      Roles: [!Ref DeployRole]
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: CloudFrontCreateWithTag
+            Effect: Allow
+            Action: cloudfront:CreateDistribution
+            Resource: "*"
+            Condition:
+              StringEquals:
+                aws:RequestTag/project: housing
+          - Sid: CloudFrontTagOnCreate
+            Effect: Allow
+            Action: cloudfront:TagResource
+            Resource: !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/*"
+            Condition:
+              StringEquals:
+                aws:RequestTag/project: housing
+          - Sid: CloudFrontOwnDistribution
+            Effect: Allow
+            Action:
+              - cloudfront:GetDistribution
+              - cloudfront:GetDistributionConfig
+              - cloudfront:UpdateDistribution
+              - cloudfront:DeleteDistribution
+              - cloudfront:CreateInvalidation
+              - cloudfront:GetInvalidation
+            Resource: !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/*"
+            Condition:
+              StringEquals:
+                aws:ResourceTag/project: housing
+          - Sid: CloudFrontReadTags
+            Effect: Allow
+            Action: cloudfront:ListTagsForResource
+            Resource: !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/*"
+          - Sid: CloudFrontPolicyCreate
+            Effect: Allow
+            Action:
+              - cloudfront:CreateOriginAccessControl
+              - cloudfront:CreateResponseHeadersPolicy
+              - cloudfront:CreateOriginRequestPolicy
+            Resource: "*"
+          - Sid: CloudFrontPolicyManage
+            Effect: Allow
+            Action:
+              - cloudfront:GetOriginAccessControl
+              - cloudfront:UpdateOriginAccessControl
+              - cloudfront:DeleteOriginAccessControl
+              - cloudfront:GetResponseHeadersPolicy
+              - cloudfront:UpdateResponseHeadersPolicy
+              - cloudfront:DeleteResponseHeadersPolicy
+              - cloudfront:GetOriginRequestPolicy
+              - cloudfront:UpdateOriginRequestPolicy
+              - cloudfront:DeleteOriginRequestPolicy
+            Resource:
+              - !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:origin-access-control/*"
+              - !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:response-headers-policy/*"
+              - !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:origin-request-policy/*"
+
+  ComputePolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: housing-deploy-compute
+      Roles: [!Ref DeployRole]
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: LambdaFunction
+            Effect: Allow
+            Action:
+              - lambda:CreateFunction
+              - lambda:DeleteFunction
+              - lambda:GetFunction
+              - lambda:GetFunctionConfiguration
+              - lambda:GetFunctionCodeSigningConfig
+              - lambda:GetFunctionUrlConfig
+              - lambda:GetPolicy
+              - lambda:ListVersionsByFunction
+              - lambda:ListTags
+              - lambda:RemovePermission
+              - lambda:TagResource
+              - lambda:UntagResource
+              - lambda:UpdateFunctionCode
+              - lambda:UpdateFunctionConfiguration
+              - lambda:DeleteFunctionUrlConfig
+            Resource: !Sub "arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:housing-*"
+          - Sid: LambdaUrlWithSignedRequestsOnly
+            Effect: Allow
+            Action:
+              - lambda:CreateFunctionUrlConfig
+              - lambda:UpdateFunctionUrlConfig
+            Resource: !Sub "arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:housing-*"
+            Condition:
+              StringEquals:
+                lambda:FunctionUrlAuthType: AWS_IAM
+          - Sid: LambdaPermissionForCloudFrontOnly
+            Effect: Allow
+            Action: lambda:AddPermission
+            Resource: !Sub "arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:housing-*"
+            Condition:
+              StringEquals:
+                lambda:Principal: cloudfront.amazonaws.com
+          - Sid: LogGroup
+            Effect: Allow
+            Action:
+              - logs:CreateLogGroup
+              - logs:DeleteLogGroup
+              - logs:PutRetentionPolicy
+              - logs:DeleteRetentionPolicy
+              - logs:TagResource
+              - logs:UntagResource
+              - logs:ListTagsForResource
+              - logs:ListTagsLogGroup
+            Resource:
+              - !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/housing-*"
+              - !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/housing-*:*"
+          - Sid: FindLogGroup
+            Effect: Allow
+            Action: logs:DescribeLogGroups
+            Resource: !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:*"
+          - Sid: CounterTable
+            Effect: Allow
+            Action:
+              - dynamodb:CreateTable
+              - dynamodb:DeleteTable
+              - dynamodb:DescribeTable
+              - dynamodb:UpdateTable
+              - dynamodb:DescribeContinuousBackups
+              - dynamodb:DescribeTimeToLive
+              - dynamodb:UpdateTimeToLive
+              - dynamodb:ListTagsOfResource
+              - dynamodb:TagResource
+              - dynamodb:UntagResource
+            Resource: !Sub "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/housing-*"
+
+  RolesPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: housing-deploy-roles
+      Roles: [!Ref DeployRole]
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: CreateRuntimeRoleWithBoundary
+            Effect: Allow
+            Action: iam:CreateRole
+            Resource: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/housing-ask-*"
+            Condition:
+              StringEquals:
+                iam:PermissionsBoundary: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:policy/housing-boundary"
+          - Sid: ManageRuntimeRole
+            Effect: Allow
+            Action:
+              - iam:DeleteRole
+              - iam:GetRole
+              - iam:UpdateAssumeRolePolicy
+              - iam:PutRolePolicy
+              - iam:GetRolePolicy
+              - iam:DeleteRolePolicy
+              - iam:ListRolePolicies
+              - iam:ListAttachedRolePolicies
+              - iam:ListInstanceProfilesForRole
+              - iam:TagRole
+              - iam:UntagRole
+            Resource: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/housing-ask-*"
+          - Sid: HandRuntimeRoleToLambda
+            Effect: Allow
+            Action: iam:PassRole
+            Resource: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/housing-ask-runtime"
+            Condition:
+              StringEquals:
+                iam:PassedToService: lambda.amazonaws.com
+          - Sid: ReadTheOpenAiKeyToBuildTheIndex
+            Effect: Allow
+            Action: ssm:GetParameter
+            Resource: !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/housing-search/openai-key"
+          - Sid: NeverTouchTheSignInSetup
+            Effect: Deny
+            Action: iam:*
+            Resource:
+              - !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/housing-deploy"
+              - !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:policy/housing-deploy-*"
+              - !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:policy/housing-boundary"
+              - !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com"
+
+  MonthlyBudget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetName: housing-monthly
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: 5
+          Unit: USD
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 80
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref BudgetEmail
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 100
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref BudgetEmail
+
+Outputs:
+  RoleArn:
+    Description: Goes in the GitHub secret AWS_ROLE_ARN.
+    Value: !GetAtt DeployRole.Arn
+  BucketName:
+    Description: Goes in the GitHub variable AWS_BUCKET.
+    Value: !Ref StateBucket
+  Region:
+    Description: Goes in the GitHub variable AWS_REGION.
+    Value: !Ref AWS::Region

@@ -6,3 +6,8 @@ __pycache__/
 web/node_modules
 web/dist
 *.tsbuildinfo
+infra/.terraform/
+*.tfplan
+tfplan
+*.tfstate
+*.tfstate.backup
