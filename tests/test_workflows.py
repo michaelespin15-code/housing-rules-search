@@ -183,3 +183,45 @@ def test_no_step_prints_the_account_id_or_the_role():
                     if step["uses"].startswith("aws-actions/configure-aws-credentials@"):
                         assert step["with"]["mask-aws-account-id"] is True
                         assert step["with"]["role-to-assume"] == "${{ secrets.AWS_ROLE_ARN }}"
+
+
+def run_lines(job):
+    return [line for step in job.get("steps", []) for line in step.get("run", "").replace("\\\n", " ").splitlines()]
+
+
+def test_a_step_never_prints_the_plan_or_the_apply_output_whole():
+    allowed = (
+        r'terraform (plan|apply) .*> "\$RUNNER_TEMP/(plan|apply)\.txt" 2>&1; then$',
+        r"grep -A8 'Error:' \"\$RUNNER_TEMP/(plan|apply)\.txt\" \|\| true$",
+        r"grep -E '\^\(Plan:\|No changes\)' \"\$RUNNER_TEMP/plan\.txt\"$",
+        r"grep -E '\^Apply complete' \"\$RUNNER_TEMP/apply\.txt\"$",
+    )
+    seen = 0
+    for name, document in every_workflow():
+        for job_name, job in document["jobs"].items():
+            for line in run_lines(job):
+                if re.search(r"plan\.txt|apply\.txt|tfplan|terraform show", line) or re.search(r"terraform (plan|apply)", line):
+                    seen += 1
+                    assert any(re.search(pattern, line.strip()) for pattern in allowed), (name, job_name, line)
+            for step in job.get("steps", []):
+                if step.get("uses", "").startswith("actions/upload-artifact@"):
+                    assert not re.search(r"RUNNER_TEMP|plan|apply|tfplan", str(step["with"]["path"])), (name, job_name)
+    assert seen >= 6
+
+
+def test_no_job_with_an_identity_token_uses_a_cache():
+    checked = 0
+    for name, job_name, job in token_jobs():
+        for step in job["steps"]:
+            checked += 1
+            assert "cache" not in step.get("uses", "").lower(), (name, job_name, step)
+            assert not any("cache" in str(key).lower() for key in step.get("with", {})), (name, job_name, step)
+            assert "cache" not in step.get("run", "").lower() or "cache-control" in step["run"].lower(), (name, job_name, step)
+    assert checked >= 10
+
+
+def test_the_pinned_download_action_names_its_release():
+    lines = [line for path in sorted(WORKFLOWS.glob("*.yml")) for line in path.read_text().splitlines() if "actions/download-artifact@" in line]
+    assert len(lines) == 2
+    for line in lines:
+        assert line.strip().endswith("actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0")
