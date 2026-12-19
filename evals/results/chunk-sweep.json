@@ -1,0 +1,27 @@
+{
+ "split": "dev",
+ "top": 5,
+ "by_chunk_words": {
+  "0": {
+   "chunks": 121,
+   "keyword": 14,
+   "vector": 19,
+   "hybrid": 18,
+   "of": 19
+  },
+  "250": {
+   "chunks": 225,
+   "keyword": 12,
+   "vector": 18,
+   "hybrid": 17,
+   "of": 19
+  },
+  "120": {
+   "chunks": 443,
+   "keyword": 12,
+   "vector": 17,
+   "hybrid": 15,
+   "of": 19
+  }
+ }
+}
