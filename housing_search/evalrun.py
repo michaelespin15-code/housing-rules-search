@@ -124,7 +124,8 @@ def rate_over_runs(flags_by_run):
 
 
 def summarize_method(questions, records, retrieval, method, runs):
-    by_key = {(r["run"], r["id"]): r for r in records if r["method"] == method}
+    wanted = {q["id"] for q in questions}
+    by_key = {(r["run"], r["id"]): r for r in records if r["method"] == method and r["id"] in wanted}
     answerable = [q for q in questions if not is_refusal(q)]
     refusals = [q for q in questions if is_refusal(q)]
     keyed = [q for q in answerable if q.get("answer_contains")]

@@ -6698,9 +6698,9 @@
       "low": 0.1,
       "high": 0.2
      },
-     "unfinished": -93,
-     "seconds_per_answer": 1.66,
-     "dollars_per_answer": 0.000447
+     "unfinished": 0,
+     "seconds_per_answer": 1.79,
+     "dollars_per_answer": 0.000475
     },
     "vector": {
      "answerable": 10,
@@ -6729,9 +6729,9 @@
       "low": 0.0,
       "high": 0.0
      },
-     "unfinished": -93,
-     "seconds_per_answer": 1.63,
-     "dollars_per_answer": 0.000422
+     "unfinished": 0,
+     "seconds_per_answer": 1.68,
+     "dollars_per_answer": 0.000428
     },
     "hybrid": {
      "answerable": 10,
@@ -6760,9 +6760,9 @@
       "low": 0.0,
       "high": 0.0
      },
-     "unfinished": -93,
-     "seconds_per_answer": 1.64,
-     "dollars_per_answer": 0.00045
+     "unfinished": 0,
+     "seconds_per_answer": 1.77,
+     "dollars_per_answer": 0.000471
     }
    }
   },
@@ -6796,9 +6796,9 @@
       "low": 0.1053,
       "high": 0.2105
      },
-     "unfinished": -48,
-     "seconds_per_answer": 1.66,
-     "dollars_per_answer": 0.000447
+     "unfinished": 0,
+     "seconds_per_answer": 1.59,
+     "dollars_per_answer": 0.000433
     },
     "vector": {
      "answerable": 19,
@@ -6827,9 +6827,9 @@
       "low": 0.0,
       "high": 0.0
      },
-     "unfinished": -48,
-     "seconds_per_answer": 1.63,
-     "dollars_per_answer": 0.000422
+     "unfinished": 0,
+     "seconds_per_answer": 1.61,
+     "dollars_per_answer": 0.000418
     },
     "hybrid": {
      "answerable": 19,
@@ -6858,9 +6858,9 @@
       "low": 0.0526,
       "high": 0.1579
      },
-     "unfinished": -48,
-     "seconds_per_answer": 1.64,
-     "dollars_per_answer": 0.00045
+     "unfinished": 0,
+     "seconds_per_answer": 1.58,
+     "dollars_per_answer": 0.000438
     }
    }
   },
